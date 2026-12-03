@@ -1,0 +1,2392 @@
+[
+  {
+    "id": "c242",
+    "name": "Fiji",
+    "iso2": "FJ",
+    "continent": "Oceania",
+    "capital": "Suva",
+    "languages": [
+      "en",
+      "fj",
+      "hi",
+      "ur"
+    ],
+    "currency": [
+      "FJD"
+    ]
+  },
+  {
+    "id": "c834",
+    "name": "Tanzania",
+    "iso2": "TZ",
+    "continent": "África",
+    "capital": "Dodoma",
+    "languages": [
+      "sw",
+      "en"
+    ],
+    "currency": [
+      "TZS"
+    ]
+  },
+  {
+    "id": "c732",
+    "name": "W. Sahara",
+    "iso2": "EH",
+    "continent": "África",
+    "capital": "El Aaiún",
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "MAD",
+      "DZD",
+      "MRU"
+    ]
+  },
+  {
+    "id": "c124",
+    "name": "Canada",
+    "iso2": "CA",
+    "continent": "América do Norte",
+    "capital": "Ottawa",
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "currency": [
+      "CAD"
+    ]
+  },
+  {
+    "id": "c840",
+    "name": "United States of America",
+    "iso2": "US",
+    "continent": "América do Norte",
+    "capital": "Washington D.C.",
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "USD",
+      "USN"
+    ]
+  },
+  {
+    "id": "c398",
+    "name": "Kazakhstan",
+    "iso2": "KZ",
+    "continent": "Ásia",
+    "capital": "Astana",
+    "languages": [
+      "kk",
+      "ru"
+    ],
+    "currency": [
+      "KZT"
+    ]
+  },
+  {
+    "id": "c860",
+    "name": "Uzbekistan",
+    "iso2": "UZ",
+    "continent": "Ásia",
+    "capital": "Tashkent",
+    "languages": [
+      "uz",
+      "ru"
+    ],
+    "currency": [
+      "UZS"
+    ]
+  },
+  {
+    "id": "c598",
+    "name": "Papua New Guinea",
+    "iso2": "PG",
+    "continent": "Oceania",
+    "capital": "Port Moresby",
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "PGK"
+    ]
+  },
+  {
+    "id": "c360",
+    "name": "Indonesia",
+    "iso2": "ID",
+    "continent": "Ásia",
+    "capital": "Jakarta",
+    "languages": [
+      "id"
+    ],
+    "currency": [
+      "IDR"
+    ]
+  },
+  {
+    "id": "c032",
+    "name": "Argentina",
+    "iso2": "AR",
+    "continent": "América do Sul",
+    "capital": "Buenos Aires",
+    "languages": [
+      "es",
+      "gn"
+    ],
+    "currency": [
+      "ARS"
+    ]
+  },
+  {
+    "id": "c152",
+    "name": "Chile",
+    "iso2": "CL",
+    "continent": "América do Sul",
+    "capital": "Santiago",
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "CLP",
+      "CLF"
+    ]
+  },
+  {
+    "id": "c180",
+    "name": "Dem. Rep. Congo",
+    "iso2": "CD",
+    "continent": "África",
+    "capital": "Kinshasa",
+    "languages": [
+      "fr",
+      "ln",
+      "kg",
+      "sw",
+      "lu"
+    ],
+    "currency": [
+      "CDF"
+    ]
+  },
+  {
+    "id": "c706",
+    "name": "Somalia",
+    "iso2": "SO",
+    "continent": "África",
+    "capital": "Mogadishu",
+    "languages": [
+      "so",
+      "ar"
+    ],
+    "currency": [
+      "SOS"
+    ]
+  },
+  {
+    "id": "c404",
+    "name": "Kenya",
+    "iso2": "KE",
+    "continent": "África",
+    "capital": "Nairobi",
+    "languages": [
+      "en",
+      "sw"
+    ],
+    "currency": [
+      "KES"
+    ]
+  },
+  {
+    "id": "c729",
+    "name": "Sudan",
+    "iso2": "SD",
+    "continent": "África",
+    "capital": "Khartoum",
+    "languages": [
+      "ar",
+      "en"
+    ],
+    "currency": [
+      "SDG"
+    ]
+  },
+  {
+    "id": "c148",
+    "name": "Chad",
+    "iso2": "TD",
+    "continent": "África",
+    "capital": "N'Djamena",
+    "languages": [
+      "fr",
+      "ar"
+    ],
+    "currency": [
+      "XAF"
+    ]
+  },
+  {
+    "id": "c332",
+    "name": "Haiti",
+    "iso2": "HT",
+    "continent": "América do Norte",
+    "capital": "Port-au-Prince",
+    "languages": [
+      "fr",
+      "ht"
+    ],
+    "currency": [
+      "HTG",
+      "USD"
+    ]
+  },
+  {
+    "id": "c214",
+    "name": "Dominican Rep.",
+    "iso2": "DO",
+    "continent": "América do Norte",
+    "capital": "Santo Domingo",
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "DOP"
+    ]
+  },
+  {
+    "id": "c643",
+    "name": "Russia",
+    "iso2": "RU",
+    "continent": "Ásia",
+    "capital": "Moscow",
+    "languages": [
+      "ru"
+    ],
+    "currency": [
+      "RUB"
+    ]
+  },
+  {
+    "id": "c044",
+    "name": "Bahamas",
+    "iso2": "BS",
+    "continent": "América do Norte",
+    "capital": "Nassau",
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "BSD"
+    ]
+  },
+  {
+    "id": "c238",
+    "name": "Falkland Is.",
+    "iso2": "FK",
+    "continent": "América do Sul",
+    "capital": "Stanley",
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "FKP"
+    ]
+  },
+  {
+    "id": "c578",
+    "name": "Norway",
+    "iso2": "NO",
+    "continent": "Europa",
+    "capital": "Oslo",
+    "languages": [
+      "no",
+      "nb",
+      "nn"
+    ],
+    "currency": [
+      "NOK"
+    ]
+  },
+  {
+    "id": "c304",
+    "name": "Greenland",
+    "iso2": "GL",
+    "continent": "América do Norte",
+    "capital": "Nuuk",
+    "languages": [
+      "kl"
+    ],
+    "currency": [
+      "DKK"
+    ]
+  },
+  {
+    "id": "c260",
+    "name": "Fr. S. Antarctic Lands",
+    "iso2": null,
+    "continent": null,
+    "capital": null,
+    "languages": [],
+    "currency": []
+  },
+  {
+    "id": "c626",
+    "name": "Timor-Leste",
+    "iso2": null,
+    "continent": null,
+    "capital": null,
+    "languages": [],
+    "currency": []
+  },
+  {
+    "id": "c710",
+    "name": "South Africa",
+    "iso2": "ZA",
+    "continent": "África",
+    "capital": "Pretoria",
+    "languages": [
+      "af",
+      "en",
+      "nr",
+      "st",
+      "ss",
+      "tn",
+      "ts",
+      "ve",
+      "xh",
+      "zu"
+    ],
+    "currency": [
+      "ZAR"
+    ]
+  },
+  {
+    "id": "c426",
+    "name": "Lesotho",
+    "iso2": "LS",
+    "continent": "África",
+    "capital": "Maseru",
+    "languages": [
+      "en",
+      "st"
+    ],
+    "currency": [
+      "LSL",
+      "ZAR"
+    ]
+  },
+  {
+    "id": "c484",
+    "name": "Mexico",
+    "iso2": "MX",
+    "continent": "América do Norte",
+    "capital": "Mexico City",
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "MXN"
+    ]
+  },
+  {
+    "id": "c858",
+    "name": "Uruguay",
+    "iso2": "UY",
+    "continent": "América do Sul",
+    "capital": "Montevideo",
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "UYU",
+      "UYI"
+    ]
+  },
+  {
+    "id": "c076",
+    "name": "Brazil",
+    "iso2": "BR",
+    "continent": "América do Sul",
+    "capital": "Brasília",
+    "languages": [
+      "pt"
+    ],
+    "currency": [
+      "BRL"
+    ]
+  },
+  {
+    "id": "c068",
+    "name": "Bolivia",
+    "iso2": "BO",
+    "continent": "América do Sul",
+    "capital": "Sucre",
+    "languages": [
+      "es",
+      "ay",
+      "qu"
+    ],
+    "currency": [
+      "BOB",
+      "BOV"
+    ]
+  },
+  {
+    "id": "c604",
+    "name": "Peru",
+    "iso2": "PE",
+    "continent": "América do Sul",
+    "capital": "Lima",
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "PEN"
+    ]
+  },
+  {
+    "id": "c170",
+    "name": "Colombia",
+    "iso2": "CO",
+    "continent": "América do Sul",
+    "capital": "Bogotá",
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "COP"
+    ]
+  },
+  {
+    "id": "c591",
+    "name": "Panama",
+    "iso2": "PA",
+    "continent": "América do Norte",
+    "capital": "Panama City",
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "PAB",
+      "USD"
+    ]
+  },
+  {
+    "id": "c188",
+    "name": "Costa Rica",
+    "iso2": "CR",
+    "continent": "América do Norte",
+    "capital": "San José",
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "CRC"
+    ]
+  },
+  {
+    "id": "c558",
+    "name": "Nicaragua",
+    "iso2": "NI",
+    "continent": "América do Norte",
+    "capital": "Managua",
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "NIO"
+    ]
+  },
+  {
+    "id": "c340",
+    "name": "Honduras",
+    "iso2": "HN",
+    "continent": "América do Norte",
+    "capital": "Tegucigalpa",
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "HNL"
+    ]
+  },
+  {
+    "id": "c222",
+    "name": "El Salvador",
+    "iso2": "SV",
+    "continent": "América do Norte",
+    "capital": "San Salvador",
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "USD",
+      "SVC"
+    ]
+  },
+  {
+    "id": "c320",
+    "name": "Guatemala",
+    "iso2": "GT",
+    "continent": "América do Norte",
+    "capital": "Guatemala City",
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "GTQ"
+    ]
+  },
+  {
+    "id": "c084",
+    "name": "Belize",
+    "iso2": "BZ",
+    "continent": "América do Norte",
+    "capital": "Belmopan",
+    "languages": [
+      "en",
+      "es"
+    ],
+    "currency": [
+      "BZD"
+    ]
+  },
+  {
+    "id": "c862",
+    "name": "Venezuela",
+    "iso2": "VE",
+    "continent": "América do Sul",
+    "capital": "Caracas",
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "VES"
+    ]
+  },
+  {
+    "id": "c328",
+    "name": "Guyana",
+    "iso2": "GY",
+    "continent": "América do Sul",
+    "capital": "Georgetown",
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "GYD"
+    ]
+  },
+  {
+    "id": "c740",
+    "name": "Suriname",
+    "iso2": "SR",
+    "continent": "América do Sul",
+    "capital": "Paramaribo",
+    "languages": [
+      "nl"
+    ],
+    "currency": [
+      "SRD"
+    ]
+  },
+  {
+    "id": "c250",
+    "name": "France",
+    "iso2": "FR",
+    "continent": "Europa",
+    "capital": "Paris",
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "c218",
+    "name": "Ecuador",
+    "iso2": "EC",
+    "continent": "América do Sul",
+    "capital": "Quito",
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "USD"
+    ]
+  },
+  {
+    "id": "c630",
+    "name": "Puerto Rico",
+    "iso2": "PR",
+    "continent": "América do Norte",
+    "capital": "San Juan",
+    "languages": [
+      "es",
+      "en"
+    ],
+    "currency": [
+      "USD"
+    ]
+  },
+  {
+    "id": "c388",
+    "name": "Jamaica",
+    "iso2": "JM",
+    "continent": "América do Norte",
+    "capital": "Kingston",
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "JMD"
+    ]
+  },
+  {
+    "id": "c192",
+    "name": "Cuba",
+    "iso2": "CU",
+    "continent": "América do Norte",
+    "capital": "Havana",
+    "languages": [
+      "es"
+    ],
+    "currency": [
+      "CUP"
+    ]
+  },
+  {
+    "id": "c716",
+    "name": "Zimbabwe",
+    "iso2": "ZW",
+    "continent": "África",
+    "capital": "Harare",
+    "languages": [
+      "en",
+      "sn",
+      "nd"
+    ],
+    "currency": [
+      "ZWG",
+      "USD",
+      "ZAR",
+      "BWP",
+      "GBP",
+      "AUD",
+      "CNY",
+      "INR",
+      "JPY"
+    ]
+  },
+  {
+    "id": "c072",
+    "name": "Botswana",
+    "iso2": "BW",
+    "continent": "África",
+    "capital": "Gaborone",
+    "languages": [
+      "en",
+      "tn"
+    ],
+    "currency": [
+      "BWP"
+    ]
+  },
+  {
+    "id": "c516",
+    "name": "Namibia",
+    "iso2": "NA",
+    "continent": "África",
+    "capital": "Windhoek",
+    "languages": [
+      "en",
+      "af"
+    ],
+    "currency": [
+      "NAD",
+      "ZAR"
+    ]
+  },
+  {
+    "id": "c686",
+    "name": "Senegal",
+    "iso2": "SN",
+    "continent": "África",
+    "capital": "Dakar",
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "XOF"
+    ]
+  },
+  {
+    "id": "c466",
+    "name": "Mali",
+    "iso2": "ML",
+    "continent": "África",
+    "capital": "Bamako",
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "XOF"
+    ]
+  },
+  {
+    "id": "c478",
+    "name": "Mauritania",
+    "iso2": "MR",
+    "continent": "África",
+    "capital": "Nouakchott",
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "MRU"
+    ]
+  },
+  {
+    "id": "c204",
+    "name": "Benin",
+    "iso2": "BJ",
+    "continent": "África",
+    "capital": "Porto-Novo",
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "XOF"
+    ]
+  },
+  {
+    "id": "c562",
+    "name": "Niger",
+    "iso2": "NE",
+    "continent": "África",
+    "capital": "Niamey",
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "XOF"
+    ]
+  },
+  {
+    "id": "c566",
+    "name": "Nigeria",
+    "iso2": "NG",
+    "continent": "África",
+    "capital": "Abuja",
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "NGN"
+    ]
+  },
+  {
+    "id": "c120",
+    "name": "Cameroon",
+    "iso2": "CM",
+    "continent": "África",
+    "capital": "Yaoundé",
+    "languages": [
+      "en",
+      "fr"
+    ],
+    "currency": [
+      "XAF"
+    ]
+  },
+  {
+    "id": "c768",
+    "name": "Togo",
+    "iso2": "TG",
+    "continent": "África",
+    "capital": "Lomé",
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "XOF"
+    ]
+  },
+  {
+    "id": "c288",
+    "name": "Ghana",
+    "iso2": "GH",
+    "continent": "África",
+    "capital": "Accra",
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "GHS"
+    ]
+  },
+  {
+    "id": "c384",
+    "name": "Côte d'Ivoire",
+    "iso2": "CI",
+    "continent": "África",
+    "capital": "Yamoussoukro",
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "XOF"
+    ]
+  },
+  {
+    "id": "c324",
+    "name": "Guinea",
+    "iso2": "GN",
+    "continent": "África",
+    "capital": "Conakry",
+    "languages": [
+      "fr",
+      "ff"
+    ],
+    "currency": [
+      "GNF"
+    ]
+  },
+  {
+    "id": "c624",
+    "name": "Guinea-Bissau",
+    "iso2": "GW",
+    "continent": "África",
+    "capital": "Bissau",
+    "languages": [
+      "pt"
+    ],
+    "currency": [
+      "XOF"
+    ]
+  },
+  {
+    "id": "c430",
+    "name": "Liberia",
+    "iso2": "LR",
+    "continent": "África",
+    "capital": "Monrovia",
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "LRD"
+    ]
+  },
+  {
+    "id": "c694",
+    "name": "Sierra Leone",
+    "iso2": "SL",
+    "continent": "África",
+    "capital": "Freetown",
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "SLE"
+    ]
+  },
+  {
+    "id": "c854",
+    "name": "Burkina Faso",
+    "iso2": "BF",
+    "continent": "África",
+    "capital": "Ouagadougou",
+    "languages": [
+      "fr",
+      "ff"
+    ],
+    "currency": [
+      "XOF"
+    ]
+  },
+  {
+    "id": "c140",
+    "name": "Central African Rep.",
+    "iso2": "CF",
+    "continent": "África",
+    "capital": "Bangui",
+    "languages": [
+      "fr",
+      "sg"
+    ],
+    "currency": [
+      "XAF"
+    ]
+  },
+  {
+    "id": "c178",
+    "name": "Congo",
+    "iso2": null,
+    "continent": null,
+    "capital": null,
+    "languages": [],
+    "currency": []
+  },
+  {
+    "id": "c266",
+    "name": "Gabon",
+    "iso2": "GA",
+    "continent": "África",
+    "capital": "Libreville",
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "XAF"
+    ]
+  },
+  {
+    "id": "c226",
+    "name": "Eq. Guinea",
+    "iso2": "GQ",
+    "continent": "África",
+    "capital": "Malabo",
+    "languages": [
+      "es",
+      "fr"
+    ],
+    "currency": [
+      "XAF"
+    ]
+  },
+  {
+    "id": "c894",
+    "name": "Zambia",
+    "iso2": "ZM",
+    "continent": "África",
+    "capital": "Lusaka",
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "ZMW"
+    ]
+  },
+  {
+    "id": "c454",
+    "name": "Malawi",
+    "iso2": "MW",
+    "continent": "África",
+    "capital": "Lilongwe",
+    "languages": [
+      "en",
+      "ny"
+    ],
+    "currency": [
+      "MWK"
+    ]
+  },
+  {
+    "id": "c508",
+    "name": "Mozambique",
+    "iso2": "MZ",
+    "continent": "África",
+    "capital": "Maputo",
+    "languages": [
+      "pt"
+    ],
+    "currency": [
+      "MZN"
+    ]
+  },
+  {
+    "id": "c748",
+    "name": "eSwatini",
+    "iso2": "SZ",
+    "continent": "África",
+    "capital": "Lobamba",
+    "languages": [
+      "en",
+      "ss"
+    ],
+    "currency": [
+      "SZL"
+    ]
+  },
+  {
+    "id": "c024",
+    "name": "Angola",
+    "iso2": "AO",
+    "continent": "África",
+    "capital": "Luanda",
+    "languages": [
+      "pt"
+    ],
+    "currency": [
+      "AOA"
+    ]
+  },
+  {
+    "id": "c108",
+    "name": "Burundi",
+    "iso2": "BI",
+    "continent": "África",
+    "capital": "Gitega",
+    "languages": [
+      "fr",
+      "rn"
+    ],
+    "currency": [
+      "BIF"
+    ]
+  },
+  {
+    "id": "c376",
+    "name": "Israel",
+    "iso2": "IL",
+    "continent": "Ásia",
+    "capital": "Jerusalem",
+    "languages": [
+      "he",
+      "ar"
+    ],
+    "currency": [
+      "ILS"
+    ]
+  },
+  {
+    "id": "c422",
+    "name": "Lebanon",
+    "iso2": "LB",
+    "continent": "Ásia",
+    "capital": "Beirut",
+    "languages": [
+      "ar",
+      "fr"
+    ],
+    "currency": [
+      "LBP"
+    ]
+  },
+  {
+    "id": "c450",
+    "name": "Madagascar",
+    "iso2": "MG",
+    "continent": "África",
+    "capital": "Antananarivo",
+    "languages": [
+      "fr",
+      "mg"
+    ],
+    "currency": [
+      "MGA"
+    ]
+  },
+  {
+    "id": "c275",
+    "name": "Palestine",
+    "iso2": "PS",
+    "continent": "Ásia",
+    "capital": "Ramallah",
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "ILS"
+    ]
+  },
+  {
+    "id": "c270",
+    "name": "Gambia",
+    "iso2": "GM",
+    "continent": "África",
+    "capital": "Banjul",
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "GMD"
+    ]
+  },
+  {
+    "id": "c788",
+    "name": "Tunisia",
+    "iso2": "TN",
+    "continent": "África",
+    "capital": "Tunis",
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "TND"
+    ]
+  },
+  {
+    "id": "c012",
+    "name": "Algeria",
+    "iso2": "DZ",
+    "continent": "África",
+    "capital": "Algiers",
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "DZD"
+    ]
+  },
+  {
+    "id": "c400",
+    "name": "Jordan",
+    "iso2": "JO",
+    "continent": "Ásia",
+    "capital": "Amman",
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "JOD"
+    ]
+  },
+  {
+    "id": "c784",
+    "name": "United Arab Emirates",
+    "iso2": "AE",
+    "continent": "Ásia",
+    "capital": "Abu Dhabi",
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "AED"
+    ]
+  },
+  {
+    "id": "c634",
+    "name": "Qatar",
+    "iso2": "QA",
+    "continent": "Ásia",
+    "capital": "Doha",
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "QAR"
+    ]
+  },
+  {
+    "id": "c414",
+    "name": "Kuwait",
+    "iso2": "KW",
+    "continent": "Ásia",
+    "capital": "Kuwait City",
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "KWD"
+    ]
+  },
+  {
+    "id": "c368",
+    "name": "Iraq",
+    "iso2": "IQ",
+    "continent": "Ásia",
+    "capital": "Baghdad",
+    "languages": [
+      "ar",
+      "ku"
+    ],
+    "currency": [
+      "IQD"
+    ]
+  },
+  {
+    "id": "c512",
+    "name": "Oman",
+    "iso2": "OM",
+    "continent": "Ásia",
+    "capital": "Muscat",
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "OMR"
+    ]
+  },
+  {
+    "id": "c548",
+    "name": "Vanuatu",
+    "iso2": "VU",
+    "continent": "Oceania",
+    "capital": "Port Vila",
+    "languages": [
+      "bi",
+      "en",
+      "fr"
+    ],
+    "currency": [
+      "VUV"
+    ]
+  },
+  {
+    "id": "c116",
+    "name": "Cambodia",
+    "iso2": "KH",
+    "continent": "Ásia",
+    "capital": "Phnom Penh",
+    "languages": [
+      "km"
+    ],
+    "currency": [
+      "KHR"
+    ]
+  },
+  {
+    "id": "c764",
+    "name": "Thailand",
+    "iso2": "TH",
+    "continent": "Ásia",
+    "capital": "Bangkok",
+    "languages": [
+      "th"
+    ],
+    "currency": [
+      "THB"
+    ]
+  },
+  {
+    "id": "c418",
+    "name": "Laos",
+    "iso2": "LA",
+    "continent": "Ásia",
+    "capital": "Vientiane",
+    "languages": [
+      "lo"
+    ],
+    "currency": [
+      "LAK"
+    ]
+  },
+  {
+    "id": "c104",
+    "name": "Myanmar",
+    "iso2": "MM",
+    "continent": "Ásia",
+    "capital": "Naypyidaw",
+    "languages": [
+      "my"
+    ],
+    "currency": [
+      "MMK"
+    ]
+  },
+  {
+    "id": "c704",
+    "name": "Vietnam",
+    "iso2": "VN",
+    "continent": "Ásia",
+    "capital": "Hanoi",
+    "languages": [
+      "vi"
+    ],
+    "currency": [
+      "VND"
+    ]
+  },
+  {
+    "id": "c408",
+    "name": "North Korea",
+    "iso2": "KP",
+    "continent": "Ásia",
+    "capital": "Pyongyang",
+    "languages": [
+      "ko"
+    ],
+    "currency": [
+      "KPW"
+    ]
+  },
+  {
+    "id": "c410",
+    "name": "South Korea",
+    "iso2": "KR",
+    "continent": "Ásia",
+    "capital": "Seoul",
+    "languages": [
+      "ko"
+    ],
+    "currency": [
+      "KRW"
+    ]
+  },
+  {
+    "id": "c496",
+    "name": "Mongolia",
+    "iso2": "MN",
+    "continent": "Ásia",
+    "capital": "Ulan Bator",
+    "languages": [
+      "mn"
+    ],
+    "currency": [
+      "MNT"
+    ]
+  },
+  {
+    "id": "c356",
+    "name": "India",
+    "iso2": "IN",
+    "continent": "Ásia",
+    "capital": "New Delhi",
+    "languages": [
+      "hi",
+      "en"
+    ],
+    "currency": [
+      "INR"
+    ]
+  },
+  {
+    "id": "c050",
+    "name": "Bangladesh",
+    "iso2": "BD",
+    "continent": "Ásia",
+    "capital": "Dhaka",
+    "languages": [
+      "bn"
+    ],
+    "currency": [
+      "BDT"
+    ]
+  },
+  {
+    "id": "c064",
+    "name": "Bhutan",
+    "iso2": "BT",
+    "continent": "Ásia",
+    "capital": "Thimphu",
+    "languages": [
+      "dz"
+    ],
+    "currency": [
+      "BTN",
+      "INR"
+    ]
+  },
+  {
+    "id": "c524",
+    "name": "Nepal",
+    "iso2": "NP",
+    "continent": "Ásia",
+    "capital": "Kathmandu",
+    "languages": [
+      "ne"
+    ],
+    "currency": [
+      "NPR"
+    ]
+  },
+  {
+    "id": "c586",
+    "name": "Pakistan",
+    "iso2": "PK",
+    "continent": "Ásia",
+    "capital": "Islamabad",
+    "languages": [
+      "en",
+      "ur"
+    ],
+    "currency": [
+      "PKR"
+    ]
+  },
+  {
+    "id": "c004",
+    "name": "Afghanistan",
+    "iso2": "AF",
+    "continent": "Ásia",
+    "capital": "Kabul",
+    "languages": [
+      "ps",
+      "fa",
+      "uz",
+      "tk"
+    ],
+    "currency": [
+      "AFN"
+    ]
+  },
+  {
+    "id": "c762",
+    "name": "Tajikistan",
+    "iso2": "TJ",
+    "continent": "Ásia",
+    "capital": "Dushanbe",
+    "languages": [
+      "tg",
+      "ru"
+    ],
+    "currency": [
+      "TJS"
+    ]
+  },
+  {
+    "id": "c417",
+    "name": "Kyrgyzstan",
+    "iso2": "KG",
+    "continent": "Ásia",
+    "capital": "Bishkek",
+    "languages": [
+      "ky",
+      "ru"
+    ],
+    "currency": [
+      "KGS"
+    ]
+  },
+  {
+    "id": "c795",
+    "name": "Turkmenistan",
+    "iso2": "TM",
+    "continent": "Ásia",
+    "capital": "Ashgabat",
+    "languages": [
+      "tk",
+      "ru"
+    ],
+    "currency": [
+      "TMT"
+    ]
+  },
+  {
+    "id": "c364",
+    "name": "Iran",
+    "iso2": "IR",
+    "continent": "Ásia",
+    "capital": "Tehran",
+    "languages": [
+      "fa"
+    ],
+    "currency": [
+      "IRR"
+    ]
+  },
+  {
+    "id": "c760",
+    "name": "Syria",
+    "iso2": "SY",
+    "continent": "Ásia",
+    "capital": "Damascus",
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "SYP"
+    ]
+  },
+  {
+    "id": "c051",
+    "name": "Armenia",
+    "iso2": "AM",
+    "continent": "Ásia",
+    "capital": "Yerevan",
+    "languages": [
+      "hy",
+      "ru"
+    ],
+    "currency": [
+      "AMD"
+    ]
+  },
+  {
+    "id": "c752",
+    "name": "Sweden",
+    "iso2": "SE",
+    "continent": "Europa",
+    "capital": "Stockholm",
+    "languages": [
+      "sv"
+    ],
+    "currency": [
+      "SEK"
+    ]
+  },
+  {
+    "id": "c112",
+    "name": "Belarus",
+    "iso2": "BY",
+    "continent": "Europa",
+    "capital": "Minsk",
+    "languages": [
+      "be",
+      "ru"
+    ],
+    "currency": [
+      "BYN"
+    ]
+  },
+  {
+    "id": "c804",
+    "name": "Ukraine",
+    "iso2": "UA",
+    "continent": "Europa",
+    "capital": "Kyiv",
+    "languages": [
+      "uk"
+    ],
+    "currency": [
+      "UAH"
+    ]
+  },
+  {
+    "id": "c616",
+    "name": "Poland",
+    "iso2": "PL",
+    "continent": "Europa",
+    "capital": "Warsaw",
+    "languages": [
+      "pl"
+    ],
+    "currency": [
+      "PLN"
+    ]
+  },
+  {
+    "id": "c040",
+    "name": "Austria",
+    "iso2": "AT",
+    "continent": "Europa",
+    "capital": "Vienna",
+    "languages": [
+      "de"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "c348",
+    "name": "Hungary",
+    "iso2": "HU",
+    "continent": "Europa",
+    "capital": "Budapest",
+    "languages": [
+      "hu"
+    ],
+    "currency": [
+      "HUF"
+    ]
+  },
+  {
+    "id": "c498",
+    "name": "Moldova",
+    "iso2": "MD",
+    "continent": "Europa",
+    "capital": "Chișinău",
+    "languages": [
+      "ro"
+    ],
+    "currency": [
+      "MDL"
+    ]
+  },
+  {
+    "id": "c642",
+    "name": "Romania",
+    "iso2": "RO",
+    "continent": "Europa",
+    "capital": "Bucharest",
+    "languages": [
+      "ro"
+    ],
+    "currency": [
+      "RON"
+    ]
+  },
+  {
+    "id": "c440",
+    "name": "Lithuania",
+    "iso2": "LT",
+    "continent": "Europa",
+    "capital": "Vilnius",
+    "languages": [
+      "lt"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "c428",
+    "name": "Latvia",
+    "iso2": "LV",
+    "continent": "Europa",
+    "capital": "Riga",
+    "languages": [
+      "lv"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "c233",
+    "name": "Estonia",
+    "iso2": "EE",
+    "continent": "Europa",
+    "capital": "Tallinn",
+    "languages": [
+      "et"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "c276",
+    "name": "Germany",
+    "iso2": "DE",
+    "continent": "Europa",
+    "capital": "Berlin",
+    "languages": [
+      "de"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "c100",
+    "name": "Bulgaria",
+    "iso2": "BG",
+    "continent": "Europa",
+    "capital": "Sofia",
+    "languages": [
+      "bg"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "c300",
+    "name": "Greece",
+    "iso2": "GR",
+    "continent": "Europa",
+    "capital": "Athens",
+    "languages": [
+      "el"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "c792",
+    "name": "Turkey",
+    "iso2": "TR",
+    "continent": "Ásia",
+    "capital": "Ankara",
+    "languages": [
+      "tr"
+    ],
+    "currency": [
+      "TRY"
+    ]
+  },
+  {
+    "id": "c008",
+    "name": "Albania",
+    "iso2": "AL",
+    "continent": "Europa",
+    "capital": "Tirana",
+    "languages": [
+      "sq"
+    ],
+    "currency": [
+      "ALL"
+    ]
+  },
+  {
+    "id": "c191",
+    "name": "Croatia",
+    "iso2": "HR",
+    "continent": "Europa",
+    "capital": "Zagreb",
+    "languages": [
+      "hr"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "c756",
+    "name": "Switzerland",
+    "iso2": "CH",
+    "continent": "Europa",
+    "capital": "Bern",
+    "languages": [
+      "de",
+      "fr",
+      "it"
+    ],
+    "currency": [
+      "CHF",
+      "CHE",
+      "CHW"
+    ]
+  },
+  {
+    "id": "c442",
+    "name": "Luxembourg",
+    "iso2": "LU",
+    "continent": "Europa",
+    "capital": "Luxembourg",
+    "languages": [
+      "fr",
+      "de",
+      "lb"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "c056",
+    "name": "Belgium",
+    "iso2": "BE",
+    "continent": "Europa",
+    "capital": "Brussels",
+    "languages": [
+      "nl",
+      "fr",
+      "de"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "c528",
+    "name": "Netherlands",
+    "iso2": "NL",
+    "continent": "Europa",
+    "capital": "Amsterdam",
+    "languages": [
+      "nl"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "c620",
+    "name": "Portugal",
+    "iso2": "PT",
+    "continent": "Europa",
+    "capital": "Lisbon",
+    "languages": [
+      "pt"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "c724",
+    "name": "Spain",
+    "iso2": "ES",
+    "continent": "Europa",
+    "capital": "Madrid",
+    "languages": [
+      "es",
+      "eu",
+      "ca",
+      "gl",
+      "oc"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "c372",
+    "name": "Ireland",
+    "iso2": "IE",
+    "continent": "Europa",
+    "capital": "Dublin",
+    "languages": [
+      "ga",
+      "en"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "c540",
+    "name": "New Caledonia",
+    "iso2": "NC",
+    "continent": "Oceania",
+    "capital": "Nouméa",
+    "languages": [
+      "fr"
+    ],
+    "currency": [
+      "XPF"
+    ]
+  },
+  {
+    "id": "c090",
+    "name": "Solomon Is.",
+    "iso2": "SB",
+    "continent": "Oceania",
+    "capital": "Honiara",
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "SBD"
+    ]
+  },
+  {
+    "id": "c554",
+    "name": "New Zealand",
+    "iso2": "NZ",
+    "continent": "Oceania",
+    "capital": "Wellington",
+    "languages": [
+      "en",
+      "mi"
+    ],
+    "currency": [
+      "NZD"
+    ]
+  },
+  {
+    "id": "c036",
+    "name": "Australia",
+    "iso2": "AU",
+    "continent": "Oceania",
+    "capital": "Canberra",
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "AUD"
+    ]
+  },
+  {
+    "id": "c144",
+    "name": "Sri Lanka",
+    "iso2": "LK",
+    "continent": "Ásia",
+    "capital": "Colombo",
+    "languages": [
+      "si",
+      "ta"
+    ],
+    "currency": [
+      "LKR"
+    ]
+  },
+  {
+    "id": "c156",
+    "name": "China",
+    "iso2": "CN",
+    "continent": "Ásia",
+    "capital": "Beijing",
+    "languages": [
+      "zh"
+    ],
+    "currency": [
+      "CNY"
+    ]
+  },
+  {
+    "id": "c158",
+    "name": "Taiwan",
+    "iso2": "TW",
+    "continent": "Ásia",
+    "capital": "Taipei",
+    "languages": [
+      "zh"
+    ],
+    "currency": [
+      "TWD"
+    ]
+  },
+  {
+    "id": "c380",
+    "name": "Italy",
+    "iso2": "IT",
+    "continent": "Europa",
+    "capital": "Rome",
+    "languages": [
+      "it"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "c208",
+    "name": "Denmark",
+    "iso2": "DK",
+    "continent": "Europa",
+    "capital": "Copenhagen",
+    "languages": [
+      "da"
+    ],
+    "currency": [
+      "DKK"
+    ]
+  },
+  {
+    "id": "c826",
+    "name": "United Kingdom",
+    "iso2": "GB",
+    "continent": "Europa",
+    "capital": "London",
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "GBP"
+    ]
+  },
+  {
+    "id": "c352",
+    "name": "Iceland",
+    "iso2": "IS",
+    "continent": "Europa",
+    "capital": "Reykjavik",
+    "languages": [
+      "is"
+    ],
+    "currency": [
+      "ISK"
+    ]
+  },
+  {
+    "id": "c031",
+    "name": "Azerbaijan",
+    "iso2": "AZ",
+    "continent": "Ásia",
+    "capital": "Baku",
+    "languages": [
+      "az"
+    ],
+    "currency": [
+      "AZN"
+    ]
+  },
+  {
+    "id": "c268",
+    "name": "Georgia",
+    "iso2": "GE",
+    "continent": "Ásia",
+    "capital": "Tbilisi",
+    "languages": [
+      "ka"
+    ],
+    "currency": [
+      "GEL"
+    ]
+  },
+  {
+    "id": "c608",
+    "name": "Philippines",
+    "iso2": "PH",
+    "continent": "Ásia",
+    "capital": "Manila",
+    "languages": [
+      "en",
+      "tl"
+    ],
+    "currency": [
+      "PHP"
+    ]
+  },
+  {
+    "id": "c458",
+    "name": "Malaysia",
+    "iso2": "MY",
+    "continent": "Ásia",
+    "capital": "Kuala Lumpur",
+    "languages": [
+      "ms"
+    ],
+    "currency": [
+      "MYR"
+    ]
+  },
+  {
+    "id": "c096",
+    "name": "Brunei",
+    "iso2": "BN",
+    "continent": "Ásia",
+    "capital": "Bandar Seri Begawan",
+    "languages": [
+      "ms"
+    ],
+    "currency": [
+      "BND"
+    ]
+  },
+  {
+    "id": "c705",
+    "name": "Slovenia",
+    "iso2": "SI",
+    "continent": "Europa",
+    "capital": "Ljubljana",
+    "languages": [
+      "sl"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "c246",
+    "name": "Finland",
+    "iso2": "FI",
+    "continent": "Europa",
+    "capital": "Helsinki",
+    "languages": [
+      "fi",
+      "sv"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "c703",
+    "name": "Slovakia",
+    "iso2": "SK",
+    "continent": "Europa",
+    "capital": "Bratislava",
+    "languages": [
+      "sk"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "c203",
+    "name": "Czechia",
+    "iso2": "CZ",
+    "continent": "Europa",
+    "capital": "Prague",
+    "languages": [
+      "cs"
+    ],
+    "currency": [
+      "CZK"
+    ]
+  },
+  {
+    "id": "c232",
+    "name": "Eritrea",
+    "iso2": "ER",
+    "continent": "África",
+    "capital": "Asmara",
+    "languages": [
+      "ti",
+      "ar",
+      "en"
+    ],
+    "currency": [
+      "ERN"
+    ]
+  },
+  {
+    "id": "c392",
+    "name": "Japan",
+    "iso2": "JP",
+    "continent": "Ásia",
+    "capital": "Tokyo",
+    "languages": [
+      "ja"
+    ],
+    "currency": [
+      "JPY"
+    ]
+  },
+  {
+    "id": "c600",
+    "name": "Paraguay",
+    "iso2": "PY",
+    "continent": "América do Sul",
+    "capital": "Asunción",
+    "languages": [
+      "es",
+      "gn"
+    ],
+    "currency": [
+      "PYG"
+    ]
+  },
+  {
+    "id": "c887",
+    "name": "Yemen",
+    "iso2": "YE",
+    "continent": "Ásia",
+    "capital": "Sana'a",
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "YER"
+    ]
+  },
+  {
+    "id": "c682",
+    "name": "Saudi Arabia",
+    "iso2": "SA",
+    "continent": "Ásia",
+    "capital": "Riyadh",
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "SAR"
+    ]
+  },
+  {
+    "id": "c010",
+    "name": "Antarctica",
+    "iso2": "AQ",
+    "continent": "Antártida",
+    "capital": "",
+    "languages": [],
+    "currency": []
+  },
+  {
+    "id": "cundefined",
+    "name": "N. Cyprus",
+    "iso2": null,
+    "continent": null,
+    "capital": null,
+    "languages": [],
+    "currency": []
+  },
+  {
+    "id": "c196",
+    "name": "Cyprus",
+    "iso2": "CY",
+    "continent": "Europa",
+    "capital": "Nicosia",
+    "languages": [
+      "el",
+      "tr",
+      "hy"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "c504",
+    "name": "Morocco",
+    "iso2": "MA",
+    "continent": "África",
+    "capital": "Rabat",
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "MAD"
+    ]
+  },
+  {
+    "id": "c818",
+    "name": "Egypt",
+    "iso2": "EG",
+    "continent": "África",
+    "capital": "Cairo",
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "EGP"
+    ]
+  },
+  {
+    "id": "c434",
+    "name": "Libya",
+    "iso2": "LY",
+    "continent": "África",
+    "capital": "Tripoli",
+    "languages": [
+      "ar"
+    ],
+    "currency": [
+      "LYD"
+    ]
+  },
+  {
+    "id": "c231",
+    "name": "Ethiopia",
+    "iso2": "ET",
+    "continent": "África",
+    "capital": "Addis Ababa",
+    "languages": [
+      "am"
+    ],
+    "currency": [
+      "ETB"
+    ]
+  },
+  {
+    "id": "c262",
+    "name": "Djibouti",
+    "iso2": "DJ",
+    "continent": "África",
+    "capital": "Djibouti",
+    "languages": [
+      "fr",
+      "ar"
+    ],
+    "currency": [
+      "DJF"
+    ]
+  },
+  {
+    "id": "cundefined",
+    "name": "Somaliland",
+    "iso2": null,
+    "continent": null,
+    "capital": null,
+    "languages": [],
+    "currency": []
+  },
+  {
+    "id": "c800",
+    "name": "Uganda",
+    "iso2": "UG",
+    "continent": "África",
+    "capital": "Kampala",
+    "languages": [
+      "en",
+      "sw"
+    ],
+    "currency": [
+      "UGX"
+    ]
+  },
+  {
+    "id": "c646",
+    "name": "Rwanda",
+    "iso2": "RW",
+    "continent": "África",
+    "capital": "Kigali",
+    "languages": [
+      "rw",
+      "en",
+      "fr"
+    ],
+    "currency": [
+      "RWF"
+    ]
+  },
+  {
+    "id": "c070",
+    "name": "Bosnia and Herz.",
+    "iso2": "BA",
+    "continent": "Europa",
+    "capital": "Sarajevo",
+    "languages": [
+      "bs",
+      "hr",
+      "sr"
+    ],
+    "currency": [
+      "BAM"
+    ]
+  },
+  {
+    "id": "c807",
+    "name": "Macedonia",
+    "iso2": "MK",
+    "continent": "Europa",
+    "capital": "Skopje",
+    "languages": [
+      "mk"
+    ],
+    "currency": [
+      "MKD"
+    ]
+  },
+  {
+    "id": "c688",
+    "name": "Serbia",
+    "iso2": "RS",
+    "continent": "Europa",
+    "capital": "Belgrade",
+    "languages": [
+      "sr"
+    ],
+    "currency": [
+      "RSD"
+    ]
+  },
+  {
+    "id": "c499",
+    "name": "Montenegro",
+    "iso2": "ME",
+    "continent": "Europa",
+    "capital": "Podgorica",
+    "languages": [
+      "sr",
+      "bs",
+      "sq",
+      "hr"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "cundefined",
+    "name": "Kosovo",
+    "iso2": "XK",
+    "continent": "Europa",
+    "capital": "Pristina",
+    "languages": [
+      "sq",
+      "sr"
+    ],
+    "currency": [
+      "EUR"
+    ]
+  },
+  {
+    "id": "c780",
+    "name": "Trinidad and Tobago",
+    "iso2": "TT",
+    "continent": "América do Norte",
+    "capital": "Port of Spain",
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "TTD"
+    ]
+  },
+  {
+    "id": "c728",
+    "name": "S. Sudan",
+    "iso2": "SS",
+    "continent": "África",
+    "capital": "Juba",
+    "languages": [
+      "en"
+    ],
+    "currency": [
+      "SSP"
+    ]
+  }
+]

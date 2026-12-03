@@ -1,0 +1,218 @@
+[
+  {
+    "id": "matematica.numero_primo",
+    "termo": "Número Primo",
+    "area": "Matemática",
+    "nivel_introducao": "Básico",
+    "definicao_simples": "Um número natural maior que 1 que só pode ser dividido exatamente por 1 e por ele mesmo.",
+    "definicao_expandida": "Números primos são os 'átomos' da aritmética: todo número natural maior que 1 pode ser escrito como um produto único de números primos (Teorema Fundamental da Aritmética). Exemplos: 2, 3, 5, 7, 11, 13... O número 2 é o único primo par. A busca por primos cada vez maiores segue sendo um dos grandes temas da matemática, com aplicações práticas em criptografia (é isso que protege senhas e transações bancárias online).",
+    "exemplo_cotidiano": "A criptografia que protege o seu cartão de crédito ao comprar online depende da dificuldade de fatorar números grandes em seus primos.",
+    "termos_relacionados": ["matematica.divisibilidade"],
+    "imagem": {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Sieve_of_Eratosthenes_animation.gif",
+      "descricao": "Crivo de Eratóstenes: método visual da Grécia Antiga para encontrar números primos.",
+      "credito": "Wikimedia Commons (domínio público)"
+    }
+  },
+  {
+    "id": "matematica.divisibilidade",
+    "termo": "Divisibilidade",
+    "area": "Matemática",
+    "nivel_introducao": "Básico",
+    "definicao_simples": "Propriedade de um número ser dividido exatamente (sem resto) por outro.",
+    "definicao_expandida": "Dizemos que 'a é divisível por b' quando existe um número inteiro k tal que a = b × k. A partir da divisibilidade construímos os conceitos de múltiplo, divisor, MDC (Máximo Divisor Comum) e MMC (Mínimo Múltiplo Comum), fundamentais para simplificar frações e resolver problemas de repartição.",
+    "exemplo_cotidiano": "Dividir 12 doces igualmente entre 3, 4 ou 6 amigos sem sobrar nenhum — isso só é possível porque 12 é divisível por 3, 4 e 6.",
+    "termos_relacionados": ["matematica.numero_primo"],
+    "imagem": null
+  },
+  {
+    "id": "matematica.equacao",
+    "termo": "Equação",
+    "area": "Matemática",
+    "nivel_introducao": "Intermediário",
+    "definicao_simples": "Uma igualdade matemática que contém uma ou mais incógnitas (valores desconhecidos) a serem descobertos.",
+    "definicao_expandida": "Resolver uma equação é encontrar o(s) valor(es) da incógnita que tornam a igualdade verdadeira. Equações do 1º grau têm a incógnita elevada a expoente 1 (ex.: 2x + 3 = 7); equações do 2º grau envolvem x² (ex.: x² - 5x + 6 = 0) e podem ter até duas soluções reais.",
+    "exemplo_cotidiano": "Calcular quantos meses faltam para juntar dinheiro suficiente para uma compra, sabendo quanto você guarda por mês, é resolver uma equação do 1º grau.",
+    "termos_relacionados": ["matematica.funcoes"],
+    "imagem": null
+  },
+  {
+    "id": "matematica.teorema_pitagoras",
+    "termo": "Teorema de Pitágoras",
+    "area": "Matemática",
+    "nivel_introducao": "Intermediário",
+    "definicao_simples": "Em todo triângulo retângulo, o quadrado da hipotenusa é igual à soma dos quadrados dos catetos (a² = b² + c²).",
+    "definicao_expandida": "Atribuído à escola pitagórica (Grécia, séc. VI a.C.), embora povos como os babilônios já conhecessem casos particulares antes disso. É uma das relações mais usadas em geometria, engenharia, navegação e computação gráfica — sempre que é preciso calcular a menor distância entre dois pontos.",
+    "exemplo_cotidiano": "Um técnico de TV mede a diagonal de uma tela (ex.: '55 polegadas') usando essencialmente o Teorema de Pitágoras sobre a largura e a altura do retângulo.",
+    "termos_relacionados": ["matematica.geometria.plana"],
+    "imagem": {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pythagorean.svg",
+      "descricao": "Representação geométrica clássica do Teorema de Pitágoras.",
+      "credito": "Wikimedia Commons (domínio público)"
+    }
+  },
+  {
+    "id": "matematica.funcoes",
+    "termo": "Função",
+    "area": "Matemática",
+    "nivel_introducao": "Avançado",
+    "definicao_simples": "Uma relação em que cada valor de entrada (x) está associado a exatamente um valor de saída (y).",
+    "definicao_expandida": "Funções descrevem como uma grandeza depende de outra — por exemplo, como a distância percorrida por um carro depende do tempo. São representadas por fórmulas (y = f(x)), tabelas ou gráficos. O estudo de funções é a porta de entrada para o Cálculo.",
+    "exemplo_cotidiano": "O preço de uma corrida de aplicativo é uma função da distância percorrida e do tempo do trajeto.",
+    "termos_relacionados": ["matematica.equacao", "matematica.calculo.derivadas"],
+    "imagem": null
+  },
+  {
+    "id": "matematica.derivada",
+    "termo": "Derivada",
+    "area": "Matemática",
+    "nivel_introducao": "Especialista/Aplicado",
+    "definicao_simples": "A taxa de variação instantânea de uma função — o quão rápido ela está mudando em um ponto específico.",
+    "definicao_expandida": "A derivada mede a inclinação da reta tangente ao gráfico de uma função em um ponto. Foi desenvolvida por Newton e Leibniz, de forma independente, no século XVII, e é a base do Cálculo Diferencial. Em física, a derivada da posição em relação ao tempo é a velocidade; a derivada da velocidade é a aceleração.",
+    "exemplo_cotidiano": "O velocímetro do seu carro mostra, a cada instante, a derivada da posição em relação ao tempo — ou seja, a velocidade instantânea.",
+    "termos_relacionados": ["matematica.funcoes"],
+    "imagem": null
+  },
+  {
+    "id": "historia.revolucao_agricola",
+    "termo": "Revolução Agrícola (Neolítica)",
+    "area": "História",
+    "nivel_introducao": "Fundamentos",
+    "definicao_simples": "Processo, iniciado há cerca de 12 mil anos, em que grupos humanos passaram do nomadismo (caça e coleta) para a agricultura e a vida sedentária.",
+    "definicao_expandida": "A domesticação de plantas e animais permitiu o surgimento de aldeias fixas, o acúmulo de excedentes alimentares, o crescimento populacional e, mais tarde, as primeiras cidades e civilizações. É considerada uma das transformações mais profundas da história humana, comparável em impacto à Revolução Industrial.",
+    "exemplo_cotidiano": "Toda vez que você compra pão, está se beneficiando de uma cadeia que começou com a domesticação do trigo há milênios.",
+    "termos_relacionados": ["historia.pre_historia"],
+    "imagem": {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Neolithic_founder_crops_(cropped).jpg",
+      "descricao": "Espécies de plantas domesticadas na origem da agricultura no Crescente Fértil.",
+      "credito": "Wikimedia Commons (domínio público)"
+    }
+  },
+  {
+    "id": "historia.democracia_ateniense",
+    "termo": "Democracia Ateniense",
+    "area": "História",
+    "nivel_introducao": "Básico",
+    "definicao_simples": "Sistema político da Atenas antiga (séc. V a.C.) em que cidadãos participavam diretamente das decisões públicas na Assembleia (Ekklesía).",
+    "definicao_expandida": "Diferente da democracia representativa atual, era uma democracia direta — mas com participação restrita: mulheres, escravizados e estrangeiros (metecos) eram excluídos da cidadania. Ainda assim, é considerada o berço histórico da ideia de governo pelo povo, tendo influenciado profundamente os sistemas políticos ocidentais.",
+    "exemplo_cotidiano": "Quando você vota em um referendo ou plebiscito, está participando de uma forma de democracia direta, com raízes nesse modelo ateniense.",
+    "termos_relacionados": ["historia.antiguidade.grecia"],
+    "imagem": {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Pnyx02.JPG",
+      "descricao": "A Pnyx, colina de Atenas onde se reunia a Assembleia (Ekklesía) da democracia ateniense.",
+      "credito": "Wikimedia Commons (domínio público)"
+    }
+  },
+  {
+    "id": "historia.feudalismo",
+    "termo": "Feudalismo",
+    "area": "História",
+    "nivel_introducao": "Intermediário",
+    "definicao_simples": "Sistema social, político e econômico predominante na Europa medieval, baseado em relações de posse de terra (feudos) e vassalagem.",
+    "definicao_expandida": "Estruturava-se em torno da relação entre senhores feudais (nobres, donos da terra), vassalos (que recebiam terras em troca de fidelidade e serviços militares) e servos (camponeses presos à terra, que trabalhavam em troca de proteção). A economia era predominantemente agrária e local, com pouca circulação de moeda.",
+    "exemplo_cotidiano": "A ideia de 'dever lealdade a alguém em troca de proteção' ainda aparece hoje em analogias sobre relações de dependência hierárquica.",
+    "termos_relacionados": ["historia.idade_media"],
+    "imagem": {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Ceres_castle,_medieval_illustration.jpg",
+      "descricao": "Ilustração medieval representando um castelo feudal.",
+      "credito": "Wikimedia Commons (domínio público)"
+    }
+  },
+  {
+    "id": "historia.revolucao_francesa",
+    "termo": "Revolução Francesa",
+    "area": "História",
+    "nivel_introducao": "Avançado",
+    "definicao_simples": "Movimento revolucionário na França (1789–1799) que derrubou a monarquia absolutista e o Antigo Regime.",
+    "definicao_expandida": "Motivada por crise financeira, desigualdade social entre os três estados (clero, nobreza e povo) e pelas ideias iluministas de liberdade, igualdade e soberania popular. Resultou na Declaração dos Direitos do Homem e do Cidadão (1789) e teve profundo impacto na política moderna em todo o mundo, inspirando movimentos republicanos e constitucionalistas.",
+    "exemplo_cotidiano": "O lema 'Liberdade, Igualdade, Fraternidade', criado na Revolução Francesa, ainda é o lema oficial da República Francesa hoje.",
+    "termos_relacionados": ["filosofia.iluminismo"],
+    "imagem": {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Prise_de_la_Bastille.jpg",
+      "descricao": "Gravura de época retratando a Tomada da Bastilha, em 14 de julho de 1789.",
+      "credito": "Wikimedia Commons (domínio público)"
+    }
+  },
+  {
+    "id": "historia.revolucao_industrial",
+    "termo": "Revolução Industrial",
+    "area": "História",
+    "nivel_introducao": "Avançado",
+    "definicao_simples": "Processo de transformação da produção artesanal para a produção mecanizada em fábricas, iniciado na Inglaterra no século XVIII.",
+    "definicao_expandida": "Impulsionada pela máquina a vapor e por inovações têxteis, mudou radicalmente a economia (nascimento do capitalismo industrial), a organização social (surgimento da classe operária urbana) e a relação do ser humano com o tempo e o trabalho. Trouxe ganhos de produtividade sem precedentes, mas também condições de trabalho precárias que motivaram as primeiras lutas trabalhistas.",
+    "exemplo_cotidiano": "O relógio de ponto e a jornada de trabalho de 8 horas são heranças diretas dos debates sobre condições de trabalho da era industrial.",
+    "termos_relacionados": ["historia.revolucao_francesa"],
+    "imagem": {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Steam_engine_(PSF).jpg",
+      "descricao": "Diagrama técnico de época de uma máquina a vapor, símbolo da Revolução Industrial.",
+      "credito": "Wikimedia Commons (domínio público)"
+    }
+  },
+  {
+    "id": "filosofia.mythos_logos",
+    "termo": "Mythos e Logos",
+    "area": "Filosofia",
+    "nivel_introducao": "Fundamentos",
+    "definicao_simples": "Mythos é a explicação do mundo por meio de narrativas e deuses; Logos é a explicação racional, baseada em argumentos.",
+    "definicao_expandida": "A passagem do mythos ao logos, ocorrida na Grécia antiga a partir do séc. VI a.C., costuma ser apontada como o nascimento da filosofia: em vez de explicar um raio como ação de Zeus (mito), pensadores como Tales de Mileto passaram a buscar explicações naturais e racionais para os fenômenos.",
+    "exemplo_cotidiano": "Explicar uma doença por 'castigo divino' é raciocínio mítico; explicar por vírus e bactérias é raciocínio lógico-racional (logos).",
+    "termos_relacionados": ["filosofia.origens.pre_socraticos"],
+    "imagem": null
+  },
+  {
+    "id": "filosofia.maieutica",
+    "termo": "Maiêutica",
+    "area": "Filosofia",
+    "nivel_introducao": "Básico",
+    "definicao_simples": "Método socrático de ensino baseado em perguntas sucessivas que ajudam a pessoa a 'dar à luz' (parir) suas próprias ideias.",
+    "definicao_expandida": "Sócrates comparava seu método ao ofício de sua mãe, parteira: ele não 'entregava' o conhecimento pronto, mas fazia perguntas que levavam o interlocutor a examinar suas próprias crenças, muitas vezes revelando contradições (o que ficou conhecido como 'ironia socrática'). É a base do chamado 'método socrático' usado até hoje no ensino.",
+    "exemplo_cotidiano": "Um bom professor que, em vez de dar a resposta, pergunta 'e por que você acha isso?' está aplicando a maiêutica.",
+    "termos_relacionados": ["filosofia.socrates_platao"],
+    "imagem": {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/David_-_The_Death_of_Socrates.jpg",
+      "descricao": "'A Morte de Sócrates', pintura de Jacques-Louis David (1787).",
+      "credito": "Wikimedia Commons (domínio público)"
+    }
+  },
+  {
+    "id": "filosofia.alegoria_caverna",
+    "termo": "Alegoria da Caverna",
+    "area": "Filosofia",
+    "nivel_introducao": "Básico",
+    "definicao_simples": "Mito criado por Platão para representar a jornada do conhecimento: sair da ilusão das sombras em direção à luz da verdade.",
+    "definicao_expandida": "No mito, prisioneiros vivem acorrentados numa caverna vendo apenas sombras projetadas na parede, que tomam por realidade. Um deles se liberta, sai da caverna e descobre o mundo real, iluminado pelo sol (símbolo do Bem/da verdade). Ao voltar para contar aos outros, é ridicularizado. A alegoria ilustra a Teoria das Ideias de Platão e o papel do filósofo como alguém que busca a verdade além das aparências.",
+    "exemplo_cotidiano": "Comparações modernas com 'bolhas de informação' nas redes sociais frequentemente remetem à Alegoria da Caverna.",
+    "termos_relacionados": ["filosofia.socrates_platao"],
+    "imagem": {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/An_Illustration_of_The_Allegory_of_the_Cave%2C_from_Plato%E2%80%99s_Republic.jpg",
+      "descricao": "Ilustração da Alegoria da Caverna, de 'A República' de Platão.",
+      "credito": "Wikimedia Commons (domínio público)"
+    }
+  },
+  {
+    "id": "filosofia.racionalismo_empirismo",
+    "termo": "Racionalismo e Empirismo",
+    "area": "Filosofia",
+    "nivel_introducao": "Avançado",
+    "definicao_simples": "Duas correntes da filosofia moderna sobre a origem do conhecimento: a razão (racionalismo) ou a experiência sensível (empirismo).",
+    "definicao_expandida": "Racionalistas como Descartes defendiam que ideias inatas e a razão são a base segura do conhecimento ('Penso, logo existo'). Empiristas como Hume e Locke defendiam que todo conhecimento vem da experiência sensorial — a mente nasceria como uma 'tábula rasa'. Esse debate moldou diretamente o método científico moderno e ainda ecoa em discussões sobre inteligência artificial (o que pode ser 'aprendido' vs. o que é inato).",
+    "exemplo_cotidiano": "Debates sobre se bebês nascem com noções de 'certo e errado' ou aprendem tudo por experiência remetem a essa disputa filosófica.",
+    "termos_relacionados": ["filosofia.epistemologia.metodo_cientifico"],
+    "imagem": {
+      "url": "https://commons.wikimedia.org/wiki/Special:FilePath/Frans_Hals_-_Portret_van_Ren%C3%A9_Descartes.jpg",
+      "descricao": "Retrato de René Descartes, atribuído a Frans Hals.",
+      "credito": "Wikimedia Commons (domínio público)"
+    }
+  },
+  {
+    "id": "filosofia.livre_arbitrio",
+    "termo": "Livre-arbítrio",
+    "area": "Filosofia",
+    "nivel_introducao": "Especialista/Aplicado",
+    "definicao_simples": "A capacidade de um agente escolher livremente entre alternativas, sem ser totalmente determinado por causas anteriores.",
+    "definicao_expandida": "O debate sobre livre-arbítrio versus determinismo pergunta se nossas escolhas são realmente livres ou se são o resultado inevitável de leis físicas, biológicas e sociais anteriores (como sugeriria uma visão mecanicista do universo newtoniano). A questão tem implicações éticas diretas: se não há livre-arbítrio, faz sentido responsabilizar moralmente alguém por seus atos?",
+    "exemplo_cotidiano": "Discussões jurídicas sobre 'redução de pena por vulnerabilidade social' tocam indiretamente nesse debate: o quanto as circunstâncias determinam as escolhas de alguém?",
+    "termos_relacionados": ["filosofia.etica.livre_arbitrio"],
+    "imagem": null
+  }
+]

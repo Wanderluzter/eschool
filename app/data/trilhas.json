@@ -1,0 +1,284 @@
+{
+  "Matemática": {
+    "nome": "Matemática — do zero ao avançado",
+    "cor": "#2563eb",
+    "temas": [
+      {
+        "id": "matematica.numeros_naturais",
+        "area": "Matemática",
+        "subarea": "Aritmética",
+        "nivel": "Fundamentos",
+        "pre_requisitos": [],
+        "objetivos_aprendizagem": ["Compreender o conjunto dos números naturais", "Realizar operações básicas: soma, subtração, multiplicação, divisão"],
+        "conceitos_chave": ["número natural", "operação", "sucessor"],
+        "conexoes_interdisciplinares": [],
+        "tempo_estimado": "60min"
+      },
+      {
+        "id": "matematica.divisibilidade",
+        "area": "Matemática",
+        "subarea": "Aritmética",
+        "nivel": "Básico",
+        "pre_requisitos": ["matematica.numeros_naturais"],
+        "objetivos_aprendizagem": ["Identificar múltiplos e divisores", "Reconhecer números primos e compostos", "Calcular MDC e MMC"],
+        "conceitos_chave": ["múltiplo", "divisor", "número primo", "MDC", "MMC"],
+        "conexoes_interdisciplinares": [],
+        "tempo_estimado": "90min"
+      },
+      {
+        "id": "matematica.fracoes",
+        "area": "Matemática",
+        "subarea": "Aritmética",
+        "nivel": "Básico",
+        "pre_requisitos": ["matematica.divisibilidade"],
+        "objetivos_aprendizagem": ["Interpretar frações como parte de um todo", "Somar, subtrair, multiplicar e dividir frações"],
+        "conceitos_chave": ["fração", "numerador", "denominador", "fração equivalente"],
+        "conexoes_interdisciplinares": [],
+        "tempo_estimado": "90min"
+      },
+      {
+        "id": "matematica.algebra.equacoes_1grau",
+        "area": "Matemática",
+        "subarea": "Álgebra",
+        "nivel": "Intermediário",
+        "pre_requisitos": ["matematica.fracoes"],
+        "objetivos_aprendizagem": ["Traduzir situações-problema em equações", "Resolver equações do 1º grau com uma incógnita"],
+        "conceitos_chave": ["incógnita", "equação", "igualdade"],
+        "conexoes_interdisciplinares": ["fisica.mecanica.leis_newton"],
+        "tempo_estimado": "90min"
+      },
+      {
+        "id": "matematica.algebra.equacoes_2grau",
+        "area": "Matemática",
+        "subarea": "Álgebra",
+        "nivel": "Intermediário",
+        "pre_requisitos": ["matematica.algebra.equacoes_1grau"],
+        "objetivos_aprendizagem": ["Resolver equações do 2º grau por fatoração e por Bhaskara", "Interpretar geometricamente as raízes"],
+        "conceitos_chave": ["equação quadrática", "discriminante", "raiz"],
+        "conexoes_interdisciplinares": ["fisica.mecanica.cinematica"],
+        "tempo_estimado": "120min"
+      },
+      {
+        "id": "matematica.geometria.plana",
+        "area": "Matemática",
+        "subarea": "Geometria",
+        "nivel": "Intermediário",
+        "pre_requisitos": ["matematica.fracoes"],
+        "objetivos_aprendizagem": ["Calcular áreas e perímetros de figuras planas", "Aplicar o Teorema de Pitágoras"],
+        "conceitos_chave": ["área", "perímetro", "teorema de Pitágoras"],
+        "conexoes_interdisciplinares": ["artes.perspectiva"],
+        "tempo_estimado": "120min"
+      },
+      {
+        "id": "matematica.funcoes",
+        "area": "Matemática",
+        "subarea": "Álgebra/Funções",
+        "nivel": "Avançado",
+        "pre_requisitos": ["matematica.algebra.equacoes_2grau"],
+        "objetivos_aprendizagem": ["Compreender o conceito de função", "Analisar funções afins e quadráticas e seus gráficos"],
+        "conceitos_chave": ["função", "domínio", "imagem", "gráfico"],
+        "conexoes_interdisciplinares": ["fisica.mecanica.cinematica", "economia.oferta_demanda"],
+        "tempo_estimado": "120min"
+      },
+      {
+        "id": "matematica.calculo.derivadas",
+        "area": "Matemática",
+        "subarea": "Cálculo",
+        "nivel": "Especialista/Aplicado",
+        "pre_requisitos": ["matematica.funcoes"],
+        "objetivos_aprendizagem": ["Compreender a ideia de taxa de variação instantânea", "Calcular derivadas de funções simples"],
+        "conceitos_chave": ["derivada", "limite", "taxa de variação"],
+        "conexoes_interdisciplinares": ["fisica.mecanica.leis_newton", "filosofia.epistemologia.metodo_cientifico"],
+        "tempo_estimado": "150min"
+      }
+    ]
+  },
+  "História": {
+    "nome": "História — civilizações e transformações",
+    "cor": "#b45309",
+    "temas": [
+      {
+        "id": "historia.pre_historia",
+        "area": "História",
+        "subarea": "Pré-História",
+        "nivel": "Fundamentos",
+        "pre_requisitos": [],
+        "objetivos_aprendizagem": ["Distinguir Paleolítico e Neolítico", "Entender a Revolução Agrícola como ponto de virada"],
+        "conceitos_chave": ["nomadismo", "sedentarização", "Revolução Agrícola"],
+        "conexoes_interdisciplinares": ["geografia.paisagem"],
+        "tempo_estimado": "60min"
+      },
+      {
+        "id": "historia.antiguidade.mesopotamia_egito",
+        "area": "História",
+        "subarea": "Antiguidade Oriental",
+        "nivel": "Básico",
+        "pre_requisitos": ["historia.pre_historia"],
+        "objetivos_aprendizagem": ["Identificar características das civilizações fluviais", "Reconhecer a origem da escrita"],
+        "conceitos_chave": ["civilização fluvial", "escrita cuneiforme", "hieróglifo"],
+        "conexoes_interdisciplinares": ["geografia.paisagem"],
+        "tempo_estimado": "90min"
+      },
+      {
+        "id": "historia.antiguidade.grecia",
+        "area": "História",
+        "subarea": "Antiguidade Clássica",
+        "nivel": "Básico",
+        "pre_requisitos": ["historia.antiguidade.mesopotamia_egito"],
+        "objetivos_aprendizagem": ["Compreender a democracia ateniense", "Reconhecer o nascimento da filosofia grega"],
+        "conceitos_chave": ["polis", "democracia", "cidadania restrita"],
+        "conexoes_interdisciplinares": ["filosofia.origens.pre_socraticos"],
+        "tempo_estimado": "90min"
+      },
+      {
+        "id": "historia.antiguidade.roma",
+        "area": "História",
+        "subarea": "Antiguidade Clássica",
+        "nivel": "Intermediário",
+        "pre_requisitos": ["historia.antiguidade.grecia"],
+        "objetivos_aprendizagem": ["Entender a transição República–Império", "Avaliar o legado jurídico romano"],
+        "conceitos_chave": ["república", "império", "direito romano"],
+        "conexoes_interdisciplinares": ["sociologia.direito_cidadania"],
+        "tempo_estimado": "90min"
+      },
+      {
+        "id": "historia.idade_media",
+        "area": "História",
+        "subarea": "Medieval",
+        "nivel": "Intermediário",
+        "pre_requisitos": ["historia.antiguidade.roma"],
+        "objetivos_aprendizagem": ["Caracterizar o feudalismo", "Entender o papel da Igreja na Europa medieval"],
+        "conceitos_chave": ["feudalismo", "servidão", "cristandade"],
+        "conexoes_interdisciplinares": ["filosofia.medieval.fe_razao"],
+        "tempo_estimado": "90min"
+      },
+      {
+        "id": "historia.revolucao_cientifica",
+        "area": "História",
+        "subarea": "Moderna",
+        "nivel": "Avançado",
+        "pre_requisitos": ["historia.idade_media"],
+        "objetivos_aprendizagem": ["Entender a ruptura do modelo geocêntrico para o heliocêntrico", "Relacionar método científico e Revolução Científica"],
+        "conceitos_chave": ["heliocentrismo", "método científico", "Iluminismo (raízes)"],
+        "conexoes_interdisciplinares": ["filosofia.epistemologia.metodo_cientifico", "fisica.mecanica.leis_newton"],
+        "tempo_estimado": "120min"
+      },
+      {
+        "id": "historia.revolucao_francesa",
+        "area": "História",
+        "subarea": "Moderna",
+        "nivel": "Avançado",
+        "pre_requisitos": ["historia.revolucao_cientifica"],
+        "objetivos_aprendizagem": ["Explicar as causas da Revolução Francesa", "Avaliar seu legado para a política moderna"],
+        "conceitos_chave": ["Antigo Regime", "Iluminismo", "liberdade/igualdade/fraternidade"],
+        "conexoes_interdisciplinares": ["filosofia.iluminismo", "sociologia.direito_cidadania"],
+        "tempo_estimado": "120min"
+      },
+      {
+        "id": "historia.revolucao_industrial",
+        "area": "História",
+        "subarea": "Moderna/Contemporânea",
+        "nivel": "Avançado",
+        "pre_requisitos": ["historia.revolucao_francesa"],
+        "objetivos_aprendizagem": ["Relacionar energia a vapor e transformação produtiva", "Avaliar impactos sociais (urbanização, classe operária)"],
+        "conceitos_chave": ["máquina a vapor", "capitalismo industrial", "classe operária"],
+        "conexoes_interdisciplinares": ["fisica.termodinamica", "sociologia.desigualdade"],
+        "tempo_estimado": "120min"
+      }
+    ]
+  },
+  "Filosofia": {
+    "nome": "Filosofia — do espanto à argumentação",
+    "cor": "#7c3aed",
+    "temas": [
+      {
+        "id": "filosofia.o_que_e_filosofia",
+        "area": "Filosofia",
+        "subarea": "Introdução",
+        "nivel": "Fundamentos",
+        "pre_requisitos": [],
+        "objetivos_aprendizagem": ["Distinguir mito e filosofia (mythos x logos)", "Reconhecer o espanto como origem da pergunta filosófica"],
+        "conceitos_chave": ["mythos", "logos", "espanto filosófico"],
+        "conexoes_interdisciplinares": ["historia.antiguidade.grecia"],
+        "tempo_estimado": "60min"
+      },
+      {
+        "id": "filosofia.origens.pre_socraticos",
+        "area": "Filosofia",
+        "subarea": "Filosofia Antiga",
+        "nivel": "Básico",
+        "pre_requisitos": ["filosofia.o_que_e_filosofia"],
+        "objetivos_aprendizagem": ["Conhecer a busca pelo 'arché' dos pré-socráticos", "Comparar Heráclito e Parmênides sobre mudança e permanência"],
+        "conceitos_chave": ["arché", "physis", "devir"],
+        "conexoes_interdisciplinares": ["historia.antiguidade.grecia"],
+        "tempo_estimado": "90min"
+      },
+      {
+        "id": "filosofia.socrates_platao",
+        "area": "Filosofia",
+        "subarea": "Filosofia Antiga",
+        "nivel": "Básico",
+        "pre_requisitos": ["filosofia.origens.pre_socraticos"],
+        "objetivos_aprendizagem": ["Compreender o método socrático (maiêutica)", "Entender a Teoria das Ideias de Platão"],
+        "conceitos_chave": ["maiêutica", "mundo das ideias", "alegoria da caverna"],
+        "conexoes_interdisciplinares": [],
+        "tempo_estimado": "90min"
+      },
+      {
+        "id": "filosofia.aristoteles",
+        "area": "Filosofia",
+        "subarea": "Filosofia Antiga",
+        "nivel": "Intermediário",
+        "pre_requisitos": ["filosofia.socrates_platao"],
+        "objetivos_aprendizagem": ["Compreender a lógica e as categorias aristotélicas", "Entender a ética das virtudes e o meio-termo"],
+        "conceitos_chave": ["lógica silogística", "virtude", "meio-termo"],
+        "conexoes_interdisciplinares": ["matematica.numeros_naturais"],
+        "tempo_estimado": "120min"
+      },
+      {
+        "id": "filosofia.medieval.fe_razao",
+        "area": "Filosofia",
+        "subarea": "Filosofia Medieval",
+        "nivel": "Intermediário",
+        "pre_requisitos": ["filosofia.aristoteles"],
+        "objetivos_aprendizagem": ["Entender a relação entre fé e razão em Agostinho e Tomás de Aquino"],
+        "conceitos_chave": ["escolástica", "fé", "razão"],
+        "conexoes_interdisciplinares": ["historia.idade_media"],
+        "tempo_estimado": "90min"
+      },
+      {
+        "id": "filosofia.epistemologia.metodo_cientifico",
+        "area": "Filosofia",
+        "subarea": "Epistemologia",
+        "nivel": "Avançado",
+        "pre_requisitos": ["filosofia.medieval.fe_razao"],
+        "objetivos_aprendizagem": ["Comparar racionalismo (Descartes) e empirismo (Hume)", "Entender o papel do método científico no conhecimento"],
+        "conceitos_chave": ["racionalismo", "empirismo", "dúvida metódica"],
+        "conexoes_interdisciplinares": ["historia.revolucao_cientifica", "matematica.calculo.derivadas"],
+        "tempo_estimado": "120min"
+      },
+      {
+        "id": "filosofia.iluminismo",
+        "area": "Filosofia",
+        "subarea": "Filosofia Moderna",
+        "nivel": "Avançado",
+        "pre_requisitos": ["filosofia.epistemologia.metodo_cientifico"],
+        "objetivos_aprendizagem": ["Entender a crítica iluminista à autoridade tradicional", "Relacionar Kant e a ideia de autonomia da razão"],
+        "conceitos_chave": ["Iluminismo", "autonomia", "contrato social"],
+        "conexoes_interdisciplinares": ["historia.revolucao_francesa"],
+        "tempo_estimado": "120min"
+      },
+      {
+        "id": "filosofia.etica.livre_arbitrio",
+        "area": "Filosofia",
+        "subarea": "Ética/Metafísica",
+        "nivel": "Especialista/Aplicado",
+        "pre_requisitos": ["filosofia.iluminismo"],
+        "objetivos_aprendizagem": ["Discutir livre-arbítrio versus determinismo", "Avaliar implicações éticas do determinismo físico"],
+        "conceitos_chave": ["livre-arbítrio", "determinismo", "responsabilidade moral"],
+        "conexoes_interdisciplinares": ["fisica.mecanica.leis_newton"],
+        "tempo_estimado": "120min"
+      }
+    ]
+  }
+}

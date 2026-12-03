@@ -1,0 +1,54 @@
+{
+  "matematica.numeros_naturais": [
+    { "tipo": "multipla_escolha", "nivel": "Fundamentos", "enunciado": "Qual das opções abaixo é um número natural?", "opcoes": ["-3", "2.5", "7", "1/2"], "resposta": "7", "explicacao": "Números naturais são 0, 1, 2, 3, 4... — não incluem negativos nem frações." }
+  ],
+  "matematica.divisibilidade": [
+    { "tipo": "multipla_escolha", "nivel": "Básico", "enunciado": "Qual é o MDC (Máximo Divisor Comum) entre 12 e 18?", "opcoes": ["3", "6", "9", "36"], "resposta": "6", "explicacao": "Divisores de 12: 1,2,3,4,6,12. Divisores de 18: 1,2,3,6,9,18. O maior divisor comum é 6." },
+    { "tipo": "dissertativa_curta", "nivel": "Básico", "enunciado": "Explique, com suas palavras, por que 1 não é considerado um número primo.", "resposta": null, "explicacao": "Por definição, um número primo tem exatamente dois divisores distintos (1 e ele mesmo). O número 1 tem apenas um divisor (ele mesmo), então não se encaixa na definição." }
+  ],
+  "matematica.fracoes": [
+    { "tipo": "problema", "nivel": "Básico", "enunciado": "Uma pizza foi dividida em 8 pedaços iguais. Se você comeu 3 pedaços, que fração da pizza você comeu? Simplifique se possível.", "resposta": "3/8", "explicacao": "3 pedaços de um total de 8 = 3/8. Como 3 e 8 não têm divisores comuns além de 1, a fração já está simplificada." }
+  ],
+  "matematica.algebra.equacoes_1grau": [
+    { "tipo": "problema", "nivel": "Intermediário", "enunciado": "Resolva: 3x + 5 = 20", "resposta": "x = 5", "explicacao": "3x + 5 = 20 → 3x = 15 → x = 5." }
+  ],
+  "matematica.algebra.equacoes_2grau": [
+    { "tipo": "problema", "nivel": "Intermediário", "enunciado": "Resolva a equação x² - 5x + 6 = 0 usando fatoração ou Bhaskara.", "resposta": "x = 2 ou x = 3", "explicacao": "Buscamos dois números que somam 5 e multiplicam 6: 2 e 3. Logo (x-2)(x-3)=0 → x=2 ou x=3." }
+  ],
+  "matematica.geometria.plana": [
+    { "tipo": "problema", "nivel": "Intermediário", "enunciado": "Um triângulo retângulo tem catetos de 3 cm e 4 cm. Qual é a medida da hipotenusa?", "resposta": "5 cm", "explicacao": "Pelo Teorema de Pitágoras: h² = 3² + 4² = 9+16 = 25 → h = 5." }
+  ],
+  "matematica.funcoes": [
+    { "tipo": "dissertativa_curta", "nivel": "Avançado", "enunciado": "Dada f(x) = 2x + 1, calcule f(3) e explique o que esse valor representa.", "resposta": "f(3) = 7", "explicacao": "Substituindo x por 3: f(3) = 2(3)+1 = 7. Isso representa o valor de saída (imagem) da função quando a entrada é 3." }
+  ],
+  "matematica.calculo.derivadas": [
+    { "tipo": "dissertativa_longa", "nivel": "Especialista/Aplicado", "enunciado": "Explique, com um exemplo do cotidiano, o que significa a derivada de uma função posição em relação ao tempo.", "resposta": null, "explicacao": "A derivada da posição em relação ao tempo é a velocidade instantânea — por exemplo, o valor mostrado no velocímetro de um carro em um dado momento, e não a velocidade média de toda a viagem." }
+  ],
+  "historia.pre_historia": [
+    { "tipo": "multipla_escolha", "nivel": "Fundamentos", "enunciado": "O que caracteriza principalmente a transição do Paleolítico para o Neolítico?", "opcoes": ["Invenção da escrita", "Domesticação de plantas e animais / sedentarização", "Criação da democracia", "Uso do ferro"], "resposta": "Domesticação de plantas e animais / sedentarização", "explicacao": "A Revolução Agrícola (Neolítica) marca a passagem do nomadismo para a vida sedentária baseada na agricultura e pecuária." }
+  ],
+  "historia.antiguidade.grecia": [
+    { "tipo": "dissertativa_curta", "nivel": "Básico", "enunciado": "Cite uma diferença entre a democracia ateniense e a democracia representativa atual.", "resposta": null, "explicacao": "Exemplos possíveis: em Atenas a democracia era direta (cidadãos votavam diretamente as leis) e a cidadania era restrita a homens livres, excluindo mulheres, estrangeiros e escravizados." }
+  ],
+  "historia.idade_media": [
+    { "tipo": "multipla_escolha", "nivel": "Intermediário", "enunciado": "No sistema feudal, qual era a principal obrigação do servo em relação ao senhor feudal?", "opcoes": ["Pagar impostos em moeda", "Trabalhar a terra e entregar parte da produção", "Servir no exército profissional", "Administrar o feudo"], "resposta": "Trabalhar a terra e entregar parte da produção", "explicacao": "O servo trabalhava a terra do senhor feudal em troca de proteção e do direito de cultivar uma parte para sua própria subsistência." }
+  ],
+  "historia.revolucao_francesa": [
+    { "tipo": "estudo_de_fonte", "nivel": "Avançado", "enunciado": "O lema da Revolução Francesa era 'Liberdade, Igualdade, Fraternidade'. Explique, com um exemplo histórico, uma tensão entre 'liberdade' e 'igualdade' durante o processo revolucionário.", "resposta": null, "explicacao": "Um exemplo clássico: o Período do Terror (1793-94), quando em nome da defesa da igualdade revolucionária, liberdades individuais foram amplamente restringidas e milhares foram executados." }
+  ],
+  "historia.revolucao_industrial": [
+    { "tipo": "dissertativa_longa", "nivel": "Avançado", "enunciado": "Compare um ganho e um custo social da Revolução Industrial.", "resposta": null, "explicacao": "Ganho possível: aumento expressivo da produtividade e disponibilidade de bens. Custo possível: condições precárias de trabalho, jornadas exaustivas e trabalho infantil nas primeiras fábricas." }
+  ],
+  "filosofia.o_que_e_filosofia": [
+    { "tipo": "dissertativa_curta", "nivel": "Fundamentos", "enunciado": "Dê um exemplo de uma pergunta 'mítica' e a mesma pergunta reformulada de forma 'filosófica/racional'.", "resposta": null, "explicacao": "Ex.: 'Por que chove?' — resposta mítica: 'porque o deus da chuva está triste'; resposta filosófica/racional: buscar uma explicação causal e natural para o fenômeno." }
+  ],
+  "filosofia.socrates_platao": [
+    { "tipo": "debate", "nivel": "Básico", "enunciado": "Na Alegoria da Caverna, por que o prisioneiro libertado é ridicularizado ao voltar para contar o que viu? O que isso sugere sobre a relação entre conhecimento e conforto com o que já se acredita?", "resposta": null, "explicacao": "Ponto central: o novo conhecimento desafia crenças estabelecidas e pode ser rejeitado por gerar desconforto — Platão sugere que buscar a verdade tem um custo social." }
+  ],
+  "filosofia.epistemologia.metodo_cientifico": [
+    { "tipo": "dissertativa_longa", "nivel": "Avançado", "enunciado": "Explique com suas palavras a diferença entre racionalismo e empirismo, usando um exemplo prático de como cada corrente explicaria a origem do conhecimento matemático.", "resposta": null, "explicacao": "Racionalista: verdades matemáticas seriam conhecidas pela razão pura, independentemente da experiência. Empirista: mesmo o conhecimento matemático teria origem, em algum nível, em generalizações a partir da experiência sensível." }
+  ],
+  "filosofia.etica.livre_arbitrio": [
+    { "tipo": "debate", "nivel": "Especialista/Aplicado", "enunciado": "Se todo evento físico (incluindo os do cérebro) é causado por eventos anteriores segundo leis da física, ainda faz sentido responsabilizar moralmente alguém por suas escolhas? Argumente dos dois lados.", "resposta": null, "explicacao": "Não há resposta única — o objetivo é articular bem os dois lados: (a) determinismo enfraquece a base da responsabilidade moral; (b) mesmo em um universo determinista, a responsabilidade pode ser redefinida em termos de capacidade de resposta a razões (compatibilismo)." }
+  ]
+}

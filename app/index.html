@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Eschool — Enciclopédia de Aprendizado</title>
+<link rel="stylesheet" href="css/style.css" />
+</head>
+<body>
+
+<header class="topbar">
+  <a class="brand" href="#/inicio">
+    <span class="brand-icon">🎓</span>
+    <span class="brand-name">Eschool</span>
+  </a>
+  <nav class="topnav">
+    <a href="#/inicio" data-route="inicio">Início</a>
+    <a href="#/trilhas" data-route="trilhas">Trilhas</a>
+    <a href="#/glossario" data-route="glossario">Glossário</a>
+    <a href="#/ferramentas" data-route="ferramentas">Ferramentas</a>
+    <a href="#/sobre" data-route="sobre">Sobre</a>
+  </nav>
+  <div class="topbar-actions">
+    <button id="btn-open-notepad" class="icon-btn" title="Bloco de notas">📝</button>
+    <button id="btn-open-settings" class="icon-btn" title="Configurações">⚙️</button>
+    <button id="btn-open-chat" class="chat-fab-inline" title="Abrir chat">💬 Chat</button>
+  </div>
+</header>
+
+<main id="view" class="view"></main>
+
+<!-- Botão flutuante de chat (visível em qualquer tela) -->
+<button id="chat-fab" class="chat-fab" title="Perguntar a um agente">💬</button>
+
+<!-- Painel de chat global -->
+<aside id="chat-panel" class="side-panel chat-panel hidden">
+  <div class="panel-header">
+    <div class="panel-header-title">
+      <select id="chat-agent-select"></select>
+    </div>
+    <div class="panel-header-actions">
+      <label class="tiny-toggle" title="Modo socrático vs. direto">
+        <input type="checkbox" id="chat-socratic-toggle" checked />
+        <span>Socrático</span>
+      </label>
+      <button id="chat-clear-btn" class="icon-btn" title="Limpar conversa">🗑️</button>
+      <button id="chat-close-btn" class="icon-btn" title="Fechar">✕</button>
+    </div>
+  </div>
+  <div id="chat-messages" class="chat-messages"></div>
+  <div id="chat-context-banner" class="chat-context-banner hidden"></div>
+  <form id="chat-form" class="chat-input-row">
+    <input id="chat-input" type="text" placeholder="Pergunte algo ao agente…" autocomplete="off" />
+    <button type="submit" id="chat-send-btn">Enviar</button>
+  </form>
+</aside>
+
+<!-- Painel de bloco de notas -->
+<aside id="notepad-panel" class="side-panel notepad-panel hidden">
+  <div class="panel-header">
+    <div class="panel-header-title"><strong>📝 Bloco de notas</strong></div>
+    <div class="panel-header-actions">
+      <span id="notepad-save-status" class="save-status"></span>
+      <button id="notepad-close-btn" class="icon-btn" title="Fechar">✕</button>
+    </div>
+  </div>
+  <textarea id="notepad-textarea" placeholder="Suas anotações ficam salvas automaticamente neste navegador…"></textarea>
+</aside>
+
+<!-- Painel de configurações -->
+<aside id="settings-panel" class="side-panel settings-panel hidden">
+  <div class="panel-header">
+    <div class="panel-header-title"><strong>⚙️ Configurações</strong></div>
+    <div class="panel-header-actions">
+      <button id="settings-close-btn" class="icon-btn" title="Fechar">✕</button>
+    </div>
+  </div>
+  <div class="settings-body">
+    <p class="settings-intro">O chat usa a <strong>OpenRouter</strong> para conversar com os agentes. Cole abaixo sua própria chave de API — ela fica salva apenas neste navegador (localStorage) e é enviada só para a OpenRouter, nunca para outro servidor.</p>
+    <label class="settings-label">Chave de API da OpenRouter</label>
+    <input id="settings-api-key" type="password" placeholder="sk-or-v1-…" />
+    <label class="settings-label">Modelo</label>
+    <input id="settings-model" type="text" placeholder="openai/gpt-4o-mini" />
+    <p class="settings-hint">Você pode usar qualquer identificador de modelo suportado pela OpenRouter (ex.: <code>openai/gpt-4o-mini</code>, <code>anthropic/claude-3.5-sonnet</code>, <code>meta-llama/llama-3.1-8b-instruct:free</code>).</p>
+    <button id="settings-save-btn" class="primary-btn">Salvar</button>
+    <p id="settings-status" class="save-status"></p>
+    <hr/>
+    <p class="settings-hint">Não tem uma chave ainda? Crie uma gratuitamente em <a href="https://openrouter.ai/keys" target="_blank" rel="noopener">openrouter.ai/keys</a>. Alguns modelos marcados como <code>:free</code> não cobram nada para testar.</p>
+  </div>
+</aside>
+
+<div id="overlay" class="overlay hidden"></div>
+
+<script src="js/agents.js"></script>
+<script src="js/openrouter.js"></script>
+<script src="js/data.js"></script>
+<script src="js/notepad.js"></script>
+<script src="js/chat.js"></script>
+<script src="js/settings.js"></script>
+<script src="js/tools/calculator.js"></script>
+<script src="js/tools/worldmap.js"></script>
+<script src="js/tools/periodic.js"></script>
+<script src="js/glossary.js"></script>
+<script src="js/trilhas.js"></script>
+<script src="js/app.js"></script>
+</body>
+</html>
