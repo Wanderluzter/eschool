@@ -130,6 +130,8 @@
     await window.Eschool.data.ready;
     const hash = window.location.hash.replace(/^#\/?/, '');
     const parts = hash.split('/').filter(Boolean).map(decodeURIComponent);
+    // o Globo ocupa a tela toda, abaixo da barra do topo
+    document.body.classList.toggle('modo-globo', parts[0] === 'globo');
 
     if (parts.length === 0 || parts[0] === 'inicio') {
       renderHome();

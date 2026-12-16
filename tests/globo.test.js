@@ -6,6 +6,8 @@ const T = require('../app/js/globo/tempo.js');
 const F = require('../app/js/globo/fronteiras.js');
 const topojson = require('../app/vendor/topojson-client.min.js');
 const N = require('../app/js/globo/nomes.js');
+const S = require('../app/js/globo/solar.js');
+const O = require('../app/js/globo/oceanos.js');
 
 let ok = 0;
 function teste(nome, fn) { fn(); ok++; console.log('ok -', nome); }
@@ -93,6 +95,51 @@ teste('nomes em português', () => {
   assert.strictEqual(nomes.nome('Xiongnu'), 'Xiongnu');
   // sem Intl, cai no dicionário ou no nome original
   assert.strictEqual(N.criar(paises, null).nome('Republic of Turkey'), 'República de Turkey');
+});
+
+teste('órbitas: a Terra e os planetas ficam onde a astronomia diz', () => {
+  const solar = lerJSON('sistema-solar.json');
+  const corpo = id => solar.corpos.find(c => c.id === id);
+  const terraJ2000 = S.posicao(corpo('terra').orbita, new Date(Date.UTC(2000, 0, 1, 12)));
+  assert.ok(Math.abs(S.longitude(terraJ2000) - 100.4) < 0.5, 'longitude da Terra em J2000');
+  assert.ok(Math.abs(Math.hypot(terraJ2000.x, terraJ2000.y, terraJ2000.z) - 0.9833) < 0.002, 'distância da Terra em J2000');
+  // em oposição, o planeta e a Terra ficam do mesmo lado do Sol (mesma longitude heliocêntrica)
+  for (const [id, data] of [['marte', Date.UTC(2020, 9, 13)], ['jupiter', Date.UTC(2023, 10, 3)]]) {
+    const dt = new Date(data);
+    const diff = Math.abs(S.longitude(S.posicao(corpo('terra').orbita, dt)) - S.longitude(S.posicao(corpo(id).orbita, dt)));
+    assert.ok(Math.min(diff, 360 - diff) < 2, `oposição de ${id}`);
+  }
+  // ordem dos planetas pela distância média e órbitas fechadas
+  const planetas = solar.corpos.filter(c => c.orbita);
+  assert.deepStrictEqual(planetas.map(c => c.id), ['mercurio', 'venus', 'terra', 'marte', 'jupiter', 'saturno', 'urano', 'netuno']);
+  for (let i = 1; i < planetas.length; i++) assert.ok(planetas[i].orbita.a[0] > planetas[i - 1].orbita.a[0]);
+  const pts = S.orbitaCompleta(corpo('marte').orbita, new Date(), 90);
+  const r = pts.map(p => Math.hypot(p.x, p.y, p.z));
+  assert.ok(Math.min(...r) > 1.38 && Math.max(...r) < 1.67, 'Marte entre periélio e afélio');
+  for (const c of solar.corpos) assert.ok(c.nome && c.dados && c.texto && c.cor, `ficha completa de ${c.id}`);
+});
+
+teste('oceanos: o clique na água cai no oceano certo', () => {
+  const casos = [[-150, 0, 'pacifico'], [170, 30, 'pacifico'], [-30, 0, 'atlantico'], [-90, 25, 'atlantico'], [-40, 45, 'atlantico'],
+    [70, -10, 'indico'], [38, 20, 'indico'], [0, 80, 'artico'], [100, -65, 'austral'], [51, 42, 'caspio'], [-80, -20, 'pacifico']];
+  for (const [lon, lat, esperado] of casos) assert.strictEqual(O.oceanoEm(lon, lat), esperado, `${lon},${lat}`);
+  const oc = lerJSON('oceanos-continentes.json');
+  const ids = oc.oceanos.map(o => o.id);
+  for (const [lon, lat] of [[-150, 0], [-30, 0], [70, -10], [0, 80], [100, -65], [51, 42]]) assert.ok(ids.includes(O.oceanoEm(lon, lat)));
+  for (const o of oc.oceanos) assert.ok(o.nome && o.rotulo && Object.keys(o.secoes).length, `ficha de ${o.id}`);
+  for (const c of [...lerJSON('eras.json').continentes, 'Antártida']) assert.ok(oc.continentes[c] && oc.continentes[c].centro, `ficha de ${c}`);
+});
+
+teste('dados dos países: população e PIB do Banco Mundial e bandeiras', () => {
+  const pd = lerJSON('paises-dados.json');
+  const br = pd.paises.c076;
+  const valor = (serie, ano) => serie[1 + ano - serie[0]];
+  assert.strictEqual(br.pop[0], 1960);
+  assert.ok(valor(br.pop, 2020) > 200e6 && valor(br.pop, 2020) < 220e6, 'população do Brasil em 2020');
+  assert.ok(valor(br.pib, 2020) > 1e6 && valor(br.pib, 2020) < 3e6, 'PIB do Brasil em 2020, em milhões de US$');
+  assert.ok(Object.keys(pd.paises).length > 150);
+  const bandeiras = path.join(__dirname, '../app/assets/bandeiras');
+  assert.ok(fs.existsSync(path.join(bandeiras, 'br.svg')) && fs.existsSync(path.join(bandeiras, 'jp.svg')));
 });
 
 console.log(`\n${ok} testes passaram`);

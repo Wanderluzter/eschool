@@ -59,7 +59,9 @@ app/
       tempo.js             escala da linha do tempo (log no tempo profundo, linear na história)
       fronteiras.js        decodifica as fronteiras históricas e diz quais existiam em cada ano
       nomes.js             nomes em português para os Estados (dicionário + Intl.DisplayNames)
-      view.js              aba Globo: globo 3D em canvas, linha do tempo, painel e IA
+      solar.js             posição dos planetas numa data (elementos keplerianos do JPL)
+      oceanos.js           diz em que oceano fica um ponto de água (para o clique no globo)
+      view.js              aba Globo: globo 3D em tela cheia, linha do tempo, fichas, Sistema Solar e IA
     tools/
       calculator.js       calculadora
       worldmap.js          mapa mundi navegável (SVG real, gerado a partir do Natural Earth)
@@ -78,8 +80,12 @@ app/
       eras.json            eras do planeta e panoramas por continente (texto do Eschool)
       eventos.json         ~215 eventos com data e lugar, da formação da Terra até hoje (texto do Eschool)
       land-110m.json, countries-110m.json   litoral e países atuais (world-atlas / Natural Earth)
+      paises-dados.json    população e PIB por país e ano, de 1960 em diante (Banco Mundial; scripts/gen_globo_paises.js)
+      oceanos-continentes.json   fichas dos oceanos e continentes (texto do Eschool)
+      sistema-solar.json   dados dos planetas (NASA) e elementos das órbitas (JPL)
   vendor/                  d3-array, d3-geo e topojson-client (ISC), ver LICENCAS.md
   assets/
+    bandeiras/<iso2>.svg   bandeiras dos países (flag-icons, MIT)
     world-map.svg          mapa mundi em SVG (177 países, projeção Natural Earth)
 ```
 
@@ -113,13 +119,13 @@ app/
 - Calculadora científica básica.
 - Mapa mundi real e navegável em 2D (clique em qualquer país para ver capital, continente, idioma e moeda).
 - Tabela periódica interativa com os 118 elementos.
-- **Globo da história** (aba Globo, `#/globo`): o planeta em 3D que você gira e aproxima, com uma linha do tempo arrastável da formação da Terra (4,54 bilhões de anos atrás) até 2024. Ao arrastar, o globo e o painel mudam na hora, do macro ao micro: a era do planeta, o panorama de cada continente, os Estados e povos com fronteira registrada naquele ano (de 3400 a.C. em diante) e os eventos com lugar no mapa. Clique num Estado, num país ou num ponto vermelho para ver os detalhes; com a chave da OpenRouter, a IA descreve o que acontecia naquele lugar e época (marcado como texto da IA e guardado no navegador).
+- **Globo da história** (aba Globo, `#/globo`): o planeta em 3D que você gira e aproxima, com uma linha do tempo arrastável da formação da Terra (4,54 bilhões de anos atrás) até 2024. Ao arrastar, o globo e o painel mudam na hora, do macro ao micro: a era do planeta, o panorama de cada continente, os Estados e povos com fronteira registrada naquele ano (de 3400 a.C. em diante) e os eventos com lugar no mapa. A página inteira é o globo, com a linha do tempo flutuando embaixo e o texto à direita. Dá para filtrar por continente e mostrar os nomes dos oceanos. Clique num Estado, país, oceano, continente ou ponto vermelho para abrir uma ficha: bandeira, população e PIB do ano (Banco Mundial, de 1960 em diante), capital, moeda e idiomas e, com a chave da OpenRouter, clima, população, fauna, flora, economia, governo e política daquele lugar naquela época (marcado como texto da IA e guardado no navegador). O botão **Sistema solar** mostra o Sol e os oito planetas em visão heliocêntrica, com as órbitas reais (elípticas e inclinadas) e a posição de cada planeta na data, que você pode acelerar; clique num planeta para ver gravidade, atmosfera, temperatura, luas e mais.
 
 ## O que ainda não existe (próximos passos)
 
 - Lições escritas e revisadas para todos os 171 temas (hoje são 6; os demais usam lição gerada por IA).
 - Diagnóstico inicial que posiciona você em cada matéria antes do primeiro tema.
-- Globo da história, próximas versões: posição real dos continentes no tempo profundo (reconstruções paleogeográficas, como GPlates/PALEOMAP), relevo e textura em WebGL, muito mais eventos locais (por exemplo, importados do Wikidata) e fronteiras de povos sem Estado.
+- Globo da história, próximas versões: posição real dos continentes no tempo profundo (reconstruções paleogeográficas, como GPlates/PALEOMAP), relevo e textura em WebGL, luas e planetas anões no Sistema Solar, população histórica antes de 1960 com fonte citável, muito mais eventos locais (por exemplo, importados do Wikidata) e fronteiras de povos sem Estado.
 - Backend/persistência em nuvem (hoje tudo fica local no navegador via `localStorage`).
 
 A especificação completa do produto (visão, arquitetura de agentes, modelo de dados) está no documento `spec-projeto-aprendizado-agentes.md`, mantido no Claude Project "Eschool".
@@ -130,12 +136,23 @@ A especificação completa do produto (visão, arquitetura de agentes, modelo de
 - **Litoral e países atuais:** [world-atlas](https://github.com/topojson/world-atlas) (ISC), derivado do Natural Earth (domínio público).
 - **Bibliotecas:** d3-array, d3-geo e topojson-client (ISC), copiadas em `app/vendor/` (ver `app/vendor/LICENCAS.md`).
 - **Eras, panoramas e eventos:** escritos para o Eschool, com datas aproximadas para os tempos antigos.
+- **População e PIB:** [Banco Mundial](https://data.worldbank.org/) (indicadores SP.POP.TOTL e NY.GDP.MKTP.CD, licença [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses)), baixados dos pacotes [datasets/population](https://github.com/datasets/population) e [datasets/gdp](https://github.com/datasets/gdp). O PIB está em dólares correntes de cada ano.
+- **Bandeiras:** [flag-icons](https://github.com/lipis/flag-icons) 7.8.0 (MIT), copiadas em `app/assets/bandeiras/`.
+- **Oceanos e continentes:** fichas escritas para o Eschool, com números arredondados. O oceano de um clique é decidido por limites aproximados (`app/js/globo/oceanos.js`).
+- **Sistema Solar:** dados arredondados do [NASA Planetary Fact Sheet](https://nssdc.gsfc.nasa.gov/planetary/factsheet/) (domínio público) e elementos keplerianos aproximados do JPL ([Standish](https://ssd.jpl.nasa.gov/planets/approx_pos.html)), válidos de 1800 a 2050; fora disso as posições são ilustrativas. Para caber na tela, as distâncias são comprimidas (raiz quadrada) e os tamanhos dos planetas não estão em escala.
 
 Para regenerar `app/data/historia/fronteiras.json` a partir do arquivo original do Cliopatria (`cliopatria.geojson`, dentro do zip do repositório):
 
 ```bash
 npm install --no-save mapshaper d3-geo topojson-client world-atlas
 node scripts/gen_historia_fronteiras.js caminho/para/cliopatria.geojson
+```
+
+Para regenerar `app/data/historia/paises-dados.json` e as bandeiras (CSVs `data/population.csv` e `data/gdp.csv` dos repositórios datasets/population e datasets/gdp):
+
+```bash
+npm install --no-save i18n-iso-countries flag-icons
+node scripts/gen_globo_paises.js caminho/para/population.csv caminho/para/gdp.csv
 ```
 
 ## Como os dados em app/data/ e app/assets/world-map.svg foram gerados
