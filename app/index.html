@@ -15,6 +15,8 @@
   </a>
   <nav class="topnav">
     <a href="#/inicio" data-route="inicio">Início</a>
+    <a href="#/enciclopedia" data-route="enciclopedia">Enciclopédia</a>
+    <a href="#/progresso" data-route="progresso">Progresso</a>
     <a href="#/trilhas" data-route="trilhas">Trilhas</a>
     <a href="#/glossario" data-route="glossario">Glossário</a>
     <a href="#/ferramentas" data-route="ferramentas">Ferramentas</a>
@@ -76,7 +78,7 @@
     </div>
   </div>
   <div class="settings-body">
-    <p class="settings-intro">O chat usa a <strong>OpenRouter</strong> para conversar com os agentes. Cole abaixo sua própria chave de API — ela fica salva apenas neste navegador (localStorage) e é enviada só para a OpenRouter, nunca para outro servidor.</p>
+    <p class="settings-intro">O chat, a geração de lições e de perguntas e a correção das respostas abertas usam a <strong>OpenRouter</strong>. Cole abaixo sua própria chave de API — ela fica salva apenas neste navegador (localStorage) e é enviada só para a OpenRouter, nunca para outro servidor.</p>
     <label class="settings-label">Chave de API da OpenRouter</label>
     <input id="settings-api-key" type="password" placeholder="sk-or-v1-…" />
     <label class="settings-label">Modelo</label>
@@ -93,6 +95,12 @@
 
 <script src="js/agents.js"></script>
 <script src="js/openrouter.js"></script>
+<script src="js/markdown.js"></script>
+<script src="js/quiz/engine.js"></script>
+<script src="js/analise.js"></script>
+<script src="js/store.js"></script>
+<script src="js/ia.js"></script>
+<script src="js/ui.js"></script>
 <script src="js/data.js"></script>
 <script src="js/notepad.js"></script>
 <script src="js/chat.js"></script>
@@ -102,6 +110,9 @@
 <script src="js/tools/periodic.js"></script>
 <script src="js/glossary.js"></script>
 <script src="js/trilhas.js"></script>
+<script src="js/enciclopedia.js"></script>
+<script src="js/teste.js"></script>
+<script src="js/progresso.js"></script>
 <script src="js/app.js"></script>
 </body>
 </html>

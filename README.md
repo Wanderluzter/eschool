@@ -1,6 +1,6 @@
-# Eschool — Protótipo (App Web)
+# Eschool — enciclopédia de estudo e teste de conhecimento
 
-Protótipo funcional da plataforma de aprendizado multidisciplinar "Eschool": chat com agentes de IA, glossário navegável, trilhas de aprendizado e ferramentas de apoio (calculadora, mapa mundi, tabela periódica).
+O Eschool é um ambiente pessoal de aprendizado: uma enciclopédia com 14 matérias e 171 temas, lição por tema, testes com perguntas geradas por IA (múltipla escolha, várias corretas, verdadeiro ou falso, resposta curta e dissertativa) e uma análise do que você sabe em cinco camadas. Continua tendo o chat com agentes de IA, glossário, trilhas e as ferramentas de apoio (calculadora, mapa mundi, tabela periódica).
 
 Este app é **estático** (HTML/CSS/JS puro, sem build step) e roda inteiramente no seu navegador.
 
@@ -19,9 +19,9 @@ Depois abra **http://localhost:8000** no navegador.
 
 Alternativas: `npx serve .` (Node) ou a extensão "Live Server" do VS Code.
 
-## Configurando o chat (OpenRouter)
+## Configurando a IA (OpenRouter)
 
-O chat com os agentes (Orquestrador, Matemática, História, Filosofia) usa a API da **OpenRouter** para gerar respostas reais.
+O chat com os agentes, a geração de lições, a geração de perguntas e a correção das respostas abertas usam a API da **OpenRouter**. Sem chave, o app continua funcionando: as lições prontas e o banco de perguntas ficam disponíveis, e as respostas abertas são corrigidas por autoavaliação com a rubrica.
 
 1. Crie uma conta gratuita e uma chave de API em **https://openrouter.ai/keys**.
 2. No app, clique no ícone ⚙️ (Configurações) no topo da tela.
@@ -37,7 +37,17 @@ app/
   index.html            shell principal do app (nav, painéis globais)
   css/style.css         estilos
   js/
-    app.js              router (SPA baseada em hash)
+    app.js              router (SPA baseada em hash), início e sobre
+    enciclopedia.js      matérias, temas e página de lição (com geração por IA)
+    teste.js             fluxo do teste: formato, perguntas, correção, resultado
+    progresso.js         painel de progresso, revisões e backup
+    quiz/engine.js       tipos de pergunta, validação, correção local e seleção adaptativa
+    analise.js           análise em camadas, consolidação e revisão espaçada
+    ia.js                prompts de lição, de perguntas e de correção por rubrica
+    store.js             progresso, lições e perguntas geradas (localStorage), exportar/importar
+    data.js              carrega catálogo, lições e bancos de perguntas
+    markdown.js          renderizador de Markdown seguro para as lições
+    ui.js                pequenos componentes visuais compartilhados
     agents.js            prompts de sistema do orquestrador + agentes especialistas
     openrouter.js        integração client-side com a API da OpenRouter
     chat.js              painel de chat global
@@ -50,6 +60,8 @@ app/
       worldmap.js          mapa mundi navegável (SVG real, gerado a partir do Natural Earth)
       periodic.js          tabela periódica interativa
   data/
+    catalogo.json         matérias, áreas e temas (gerado por scripts/gen_catalogo.py)
+    licoes/<tema>.json     lições escritas e revisadas, com banco de perguntas
     trilhas.json          grafo de temas das 3 áreas piloto (Matemática, História, Filosofia)
     glossario.json         verbetes do glossário, com referências visuais
     atividades.json        banco de atividades por tema
@@ -60,8 +72,28 @@ app/
     world-map.svg          mapa mundi em SVG (177 países, projeção Natural Earth)
 ```
 
-## O que já funciona (protótipo)
+## Enciclopédia, testes e análise
 
+**Enciclopédia.** Cada matéria se divide em áreas, e cada área em temas ordenados com pré-requisitos e nível (Fundamentos a Especialista). Seis temas já têm lição escrita e revisada: equações do 1º grau, leis de Newton, metabolismo energético, Revolução Francesa, Sócrates e Platão, e juros simples e compostos. Nos demais, a IA escreve a lição completa a partir dos conceitos-chave do tema e ela fica salva no navegador, marcada como gerada por IA.
+
+**Testes.** Três formatos: rápido (5 objetivas), completo (8 perguntas de todos os tipos, com pelo menos 2 dissertativas) e dissertativo (3 abertas). As perguntas vêm da IA, geradas a partir da lição, ou do banco do tema. A dificuldade se ajusta durante o teste: acertou, a próxima sobe um degrau; errou, desce. Antes de responder, você diz quanta certeza tem (chutei, acho que sei, tenho certeza).
+
+**Correção.** Objetivas são corrigidas na hora. Respostas curtas aceitam variações de escrita e, quando não batem com o gabarito, vão para a IA. Dissertativas são corrigidas pela IA critério a critério da rubrica (0 a 4, com pesos), com pontos fortes, lacunas e equívocos. Sem chave, você mesmo avalia cada critério.
+
+**Cinco camadas de análise.** 1) nota por tipo de pergunta; 2) domínio por conceito; 3) nível de raciocínio pela taxonomia de Bloom (lembrar, compreender, aplicar, analisar, avaliar, criar), com o nível mais alto que você já domina; 4) confiança x acerto, separando domínio, acerto no chute, lacuna e erro convicto, com índice de calibração; 5) evolução no tempo, em que testes recentes pesam mais (meia-vida de 30 dias). O progresso agenda revisões espaçadas (1, 3, 7, 16, 35 e 90 dias).
+
+**Seus dados.** Tudo fica no `localStorage`. Em Progresso dá para exportar um backup em JSON e importar em outro navegador.
+
+### Como adicionar conteúdo
+
+- **Temas novos:** edite a lista em `scripts/gen_catalogo.py` e rode `python3 scripts/gen_catalogo.py app/data/catalogo.json`. Os ids dos temas existentes não mudam.
+- **Lição escrita à mão:** crie `app/data/licoes/<id-do-tema>.json` seguindo o formato das lições que já existem (`secoes` em Markdown, `conceitos`, `erros_comuns`, `conexoes`, `questoes`) e rode o gerador de novo para marcar o tema como "lição pronta".
+- **Testes automáticos:** `node tests/motor.test.js` confere todas as perguntas das lições, a correção, a rubrica, a calibração e a revisão espaçada.
+- **Formato das perguntas:** veja `FORMATO_QUESTOES` em `app/js/ia.js`. Todo item tem `tipo`, `enunciado`, `explicacao`, `conceitos`, `bloom` e `dificuldade` (1 a 5); dissertativas têm `resposta_esperada` e `rubrica`.
+
+## O que já funciona
+
+- Enciclopédia, testes, análise em camadas, progresso e revisões (seção acima).
 - Chat com 4 agentes (Orquestrador + Matemática + História + Filosofia), acessível em qualquer tela via botão flutuante 💬.
 - Modo socrático (padrão) vs. modo direto, alternável no próprio painel de chat.
 - Bloco de notas pessoal (📝), salvo automaticamente no navegador.
@@ -73,8 +105,8 @@ app/
 
 ## O que ainda não existe (próximos passos)
 
-- Demais áreas do conhecimento além das 3 piloto (ver spec, Seção 3.4).
-- Diagnóstico inicial adaptativo e acompanhamento de progresso do aprendiz.
+- Lições escritas e revisadas para todos os 171 temas (hoje são 6; os demais usam lição gerada por IA).
+- Diagnóstico inicial que posiciona você em cada matéria antes do primeiro tema.
 - Mapa mundi em 3D com filtro de época histórica (visão de futuro registrada na spec, Seção 10.6).
 - Backend/persistência em nuvem (hoje tudo fica local no navegador via `localStorage`).
 

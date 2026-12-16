@@ -23,7 +23,7 @@ function setModel(model) {
  * Envia uma conversa para a OpenRouter e retorna a resposta do assistente (texto completo).
  * messages: [{role:'system'|'user'|'assistant', content:'...'}]
  */
-async function chatCompletion(messages, { onChunk } = {}) {
+async function chatCompletion(messages, { onChunk, temperature, maxTokens } = {}) {
   const apiKey = getApiKey();
   if (!apiKey) {
     throw new Error('NO_API_KEY');
@@ -42,6 +42,8 @@ async function chatCompletion(messages, { onChunk } = {}) {
       model,
       messages,
       stream: !!onChunk,
+      ...(temperature != null ? { temperature } : {}),
+      ...(maxTokens ? { max_tokens: maxTokens } : {}),
     }),
   });
 

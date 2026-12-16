@@ -1,0 +1,55 @@
+{
+  "id": "financas.financas_pessoais.juros_simples_e_compostos",
+  "titulo": "Juros simples e compostos",
+  "resumo": "Juro é o preço do dinheiro no tempo: quem empresta recebe, quem pega emprestado paga. Entender a diferença entre juros simples e compostos explica por que investimentos de longo prazo crescem tanto e por que dívidas de cartão saem do controle.",
+  "fonte": "curada",
+  "secoes": [
+    {
+      "titulo": "Vocabulário básico",
+      "conteudo": "- **Capital (C)**: o valor inicial, emprestado ou investido.\n- **Taxa de juros (i)**: o percentual cobrado ou pago por período (ao mês, ao ano). Nas fórmulas, use a forma decimal: 2% = 0,02.\n- **Tempo (t ou n)**: número de períodos, **na mesma unidade da taxa**.\n- **Juros (J)**: o valor ganho ou pago.\n- **Montante (M)**: capital mais juros, M = C + J."
+    },
+    {
+      "titulo": "Juros simples",
+      "conteudo": "Nos juros simples, os juros de cada período são calculados **sempre sobre o capital inicial**. O crescimento é linear.\n\n**J = C · i · t** e **M = C · (1 + i·t)**\n\n**Exemplo.** R$ 1.000 a 2% ao mês por 5 meses: J = 1000 · 0,02 · 5 = R$ 100, M = R$ 1.100.\n\nNa prática, juros simples aparecem pouco no mercado; são usados em alguns atrasos de contas (multa e juros de mora pro rata) e em cálculos aproximados."
+    },
+    {
+      "titulo": "Juros compostos",
+      "conteudo": "Nos juros compostos, os juros de cada período **são incorporados ao capital** e passam a render juros também: os famosos \"juros sobre juros\". O crescimento é exponencial.\n\n**M = C · (1 + i)^n** e **J = M - C**\n\n**Exemplo.** R$ 1.000 a 2% ao mês por 5 meses:\n- Mês 1: 1000 · 1,02 = 1020,00\n- Mês 2: 1020 · 1,02 = 1040,40\n- Mês 3: 1061,21\n- Mês 4: 1082,43\n- Mês 5: 1104,08\n\nM ≈ R$ 1.104,08: R$ 4,08 a mais que nos juros simples. Parece pouco, mas a diferença cresce muito com o tempo. Em 10 anos (120 meses) a 2% ao mês, juros simples dariam R$ 3.400, e compostos, cerca de R$ 10.765."
+    },
+    {
+      "titulo": "Taxas equivalentes e a regra de 72",
+      "conteudo": "Nos juros compostos, **1% ao mês não é 12% ao ano**. A taxa anual equivalente é (1,01)^12 - 1 ≈ **12,68%** ao ano. Para converter: (1 + i_anual) = (1 + i_mensal)^12.\n\n**Regra de 72**: para estimar em quantos períodos um valor dobra, divida 72 pela taxa em porcentagem. A 6% ao ano, dobra em cerca de 72/6 = 12 anos. É uma aproximação útil para taxas entre 2% e 15%."
+    },
+    {
+      "titulo": "Na vida real: dívidas e investimentos",
+      "conteudo": "- **Cartão de crédito e cheque especial** cobram juros compostos altíssimos. No Brasil, o rotativo do cartão tem historicamente taxas acima de 10% ao mês, o que pode multiplicar uma dívida várias vezes em um ano. Prioridade número um: não entrar no rotativo, ou sair dele trocando por uma dívida mais barata.\n- **Investimentos** (poupança, Tesouro Direto, CDB) rendem juros compostos a seu favor. O fator mais poderoso é o **tempo**: começar cedo, mesmo com pouco, costuma valer mais do que investir mais tarde com valores maiores.\n- **Inflação**: o rendimento que importa é o **real**, descontada a inflação. Se um investimento rende 10% ao ano e a inflação é 6%, o ganho real é (1,10/1,06) - 1 ≈ 3,8%, não 4%.\n- Para comparar empréstimos, olhe o **CET (Custo Efetivo Total)**, que inclui taxas e seguros além dos juros."
+    }
+  ],
+  "conceitos": [
+    { "termo": "capital", "definicao": "Valor inicial emprestado ou investido." },
+    { "termo": "taxa de juros", "definicao": "Percentual pago por período sobre o capital; usado na forma decimal nas fórmulas." },
+    { "termo": "montante", "definicao": "Soma do capital com os juros ao final do período." },
+    { "termo": "juros simples", "definicao": "Juros calculados sempre sobre o capital inicial; crescimento linear: J = C·i·t." },
+    { "termo": "juros compostos", "definicao": "Juros incorporados ao capital a cada período; crescimento exponencial: M = C·(1+i)^n." },
+    { "termo": "taxa equivalente", "definicao": "Taxa em outro período que produz o mesmo montante sob juros compostos." },
+    { "termo": "taxa real", "definicao": "Rendimento descontado da inflação: (1 + nominal)/(1 + inflação) - 1." }
+  ],
+  "erros_comuns": [
+    "Usar taxa e tempo em unidades diferentes (taxa ao ano com tempo em meses).",
+    "Converter taxa mensal em anual multiplicando por 12 nos juros compostos.",
+    "Subtrair a inflação da taxa nominal em vez de dividir os fatores.",
+    "Usar a taxa em porcentagem (2) em vez de decimal (0,02) na fórmula."
+  ],
+  "conexoes": ["Matemática: funções exponenciais e logaritmos", "Matemática: porcentagem", "Inflação e poder de compra", "Renda fixa"],
+  "para_aprofundar": ["Banco Central do Brasil: Calculadora do Cidadão", "Cerbasi, G. Como organizar sua vida financeira"],
+  "questoes": [
+    { "tipo": "multipla_escolha", "enunciado": "Qual é o montante de R$ 2.000 aplicados a juros simples de 3% ao mês durante 4 meses?", "opcoes": ["R$ 2.060", "R$ 2.240", "R$ 2.251", "R$ 2.400"], "correta": 1, "explicacao": "J = 2000 · 0,03 · 4 = 240; M = 2240. R$ 2.251 seria (aproximadamente) juros compostos.", "conceitos": ["juros simples", "montante"], "bloom": "aplicar", "dificuldade": 1 },
+    { "tipo": "verdadeiro_falso", "enunciado": "Nos juros compostos, uma taxa de 1% ao mês equivale exatamente a 12% ao ano.", "resposta": false, "explicacao": "Equivale a (1,01)^12 - 1 ≈ 12,68% ao ano.", "conceitos": ["taxa equivalente", "juros compostos"], "bloom": "compreender", "dificuldade": 2 },
+    { "tipo": "resposta_curta", "enunciado": "Pela regra de 72, em quantos anos aproximadamente um investimento a 8% ao ano dobra de valor?", "resposta_esperada": "9", "aceitas": ["9 anos", "nove", "nove anos"], "explicacao": "72 / 8 = 9 anos.", "conceitos": ["juros compostos"], "bloom": "aplicar", "dificuldade": 2 },
+    { "tipo": "multipla_resposta", "enunciado": "Marque as afirmações corretas sobre juros compostos.", "opcoes": ["Os juros de cada período rendem juros nos períodos seguintes", "O crescimento é linear", "O efeito fica mais forte quanto maior o prazo", "Para o mesmo capital, taxa e prazo maior que 1 período, rendem mais que juros simples"], "corretas": [0, 2, 3], "explicacao": "O crescimento composto é exponencial, não linear.", "conceitos": ["juros compostos", "juros simples"], "bloom": "compreender", "dificuldade": 2 },
+    { "tipo": "multipla_escolha", "enunciado": "Um investimento rendeu 12% no ano e a inflação foi de 5%. Qual foi, aproximadamente, o ganho real?", "opcoes": ["7,0%", "6,7%", "17,6%", "2,4%"], "correta": 1, "explicacao": "(1,12 / 1,05) - 1 ≈ 0,0667 = 6,7%. Subtrair (12 - 5 = 7%) é só uma aproximação.", "conceitos": ["taxa real"], "bloom": "aplicar", "dificuldade": 4 },
+    { "tipo": "resposta_curta", "enunciado": "Quanto vale, em reais e arredondado ao centavo, o montante de R$ 500 a juros compostos de 10% ao mês após 2 meses?", "resposta_esperada": "605", "aceitas": ["605,00", "R$ 605", "R$ 605,00", "605.00"], "explicacao": "500 · 1,1^2 = 500 · 1,21 = 605.", "conceitos": ["juros compostos", "montante"], "bloom": "aplicar", "dificuldade": 2 },
+    { "tipo": "multipla_escolha", "enunciado": "Ana investe R$ 200 por mês dos 25 aos 35 anos e depois para. Bia investe R$ 200 por mês dos 35 aos 60. Com a mesma taxa razoável, é possível Ana terminar com mais dinheiro aos 60?", "opcoes": ["Não, porque Bia investiu por muito mais tempo", "Sim, porque o dinheiro de Ana rende por mais tempo sob juros compostos", "Só se a taxa for de juros simples", "Não, porque o valor total investido por Ana é menor"], "correta": 1, "explicacao": "Com taxas reais mais altas, o tempo extra de capitalização pode superar o aporte maior de Bia. Esse é o poder dos juros compostos.", "conceitos": ["juros compostos"], "bloom": "analisar", "dificuldade": 4 },
+    { "tipo": "dissertativa", "enunciado": "Explique a um amigo por que deixar a fatura do cartão no rotativo é tão perigoso, usando o conceito de juros compostos e um exemplo numérico simples.", "resposta_esperada": "No rotativo, a dívida não paga passa a ser cobrada com juros altíssimos, que são incorporados ao saldo todo mês: no mês seguinte você paga juros também sobre os juros (juros compostos). Exemplo: R$ 1.000 a 12% ao mês viram cerca de 1000 · 1,12^12 ≈ R$ 3.900 em um ano sem pagamento. Por isso o melhor é pagar a fatura inteira ou trocar a dívida por uma modalidade mais barata, comparando pelo CET.", "rubrica": [ { "criterio": "Explica corretamente a incorporação dos juros ao saldo (juros sobre juros)", "peso": 2 }, { "criterio": "Apresenta exemplo numérico coerente", "peso": 2 }, { "criterio": "Sugere uma atitude prática (pagar integral, trocar dívida, comparar CET)", "peso": 1 } ], "explicacao": "O perigo é a combinação de taxa alta com capitalização mensal.", "conceitos": ["juros compostos", "taxa de juros"], "bloom": "aplicar", "dificuldade": 3 }
+  ]
+}

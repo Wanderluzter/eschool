@@ -1,0 +1,66 @@
+{
+  "id": "matematica.algebra.equacoes_1grau",
+  "titulo": "Equações do 1º grau",
+  "resumo": "Uma equação do 1º grau é uma igualdade com uma incógnita de expoente 1, como 3x + 5 = 20. Saber resolvê-la é a porta de entrada da álgebra: é como transformar um problema em palavras numa conta que se resolve com passos seguros.",
+  "fonte": "curada",
+  "secoes": [
+    {
+      "titulo": "Intuição: a balança em equilíbrio",
+      "conteudo": "Pense numa balança de dois pratos em equilíbrio. De um lado há 3 caixas iguais e 5 bolinhas; do outro, 20 bolinhas. Quanto pesa cada caixa?\n\nA equação **3x + 5 = 20** diz exatamente isso: o lado esquerdo pesa o mesmo que o direito. Toda a técnica de resolução vem de uma ideia só: **se você fizer a mesma operação nos dois pratos, a balança continua equilibrada**. Tirando 5 bolinhas de cada lado, ficam 3 caixas = 15 bolinhas. Dividindo os dois lados por 3, cada caixa = 5 bolinhas."
+    },
+    {
+      "titulo": "Definições",
+      "conteudo": "- **Equação**: uma igualdade que contém pelo menos uma incógnita.\n- **Incógnita**: o valor desconhecido, normalmente representado por uma letra (x, y, n...).\n- **Equação do 1º grau com uma incógnita**: pode ser escrita na forma **ax + b = 0**, com a ≠ 0. O maior expoente da incógnita é 1.\n- **Membros**: o lado esquerdo do sinal de igual é o 1º membro; o direito, o 2º membro.\n- **Raiz ou solução**: o valor da incógnita que torna a igualdade verdadeira. A equação ax + b = 0 tem exatamente uma raiz: x = -b/a.\n- **Conjunto solução (S)**: o conjunto das raízes. Para 3x + 5 = 20, S = {5}."
+    },
+    {
+      "titulo": "Como resolver, passo a passo",
+      "conteudo": "1. **Elimine parênteses** aplicando a propriedade distributiva: 2(x - 3) = 2x - 6.\n2. **Elimine denominadores** multiplicando os dois membros pelo MMC dos denominadores.\n3. **Agrupe** os termos com x num membro e os números no outro. Ao \"passar\" um termo para o outro lado, o que você realmente faz é somar ou subtrair o mesmo valor dos dois lados, por isso o sinal troca.\n4. **Reduza** os termos semelhantes (some os x entre si e os números entre si).\n5. **Isole x** dividindo os dois membros pelo coeficiente de x.\n6. **Verifique**: substitua o valor encontrado na equação original. Se a igualdade for verdadeira, a solução está certa."
+    },
+    {
+      "titulo": "Exemplos resolvidos",
+      "conteudo": "**Exemplo 1.** 5x - 7 = 2x + 8\n- Subtraia 2x dos dois lados: 3x - 7 = 8\n- Some 7 aos dois lados: 3x = 15\n- Divida por 3: x = 5\n- Verificação: 5·5 - 7 = 18 e 2·5 + 8 = 18. Correto.\n\n**Exemplo 2.** 3(x + 2) = 2(x - 1) + 10\n- Distributiva: 3x + 6 = 2x - 2 + 10, ou seja, 3x + 6 = 2x + 8\n- 3x - 2x = 8 - 6, logo x = 2\n\n**Exemplo 3 (com frações).** x/2 + x/3 = 10\n- O MMC de 2 e 3 é 6. Multiplicando tudo por 6: 3x + 2x = 60\n- 5x = 60, logo x = 12\n- Verificação: 12/2 + 12/3 = 6 + 4 = 10."
+    },
+    {
+      "titulo": "Do problema em palavras à equação",
+      "conteudo": "O passo mais importante, e o mais difícil, é **traduzir** o problema.\n\n1. Leia e identifique o que é desconhecido. Dê um nome a isso (x).\n2. Escreva as outras quantidades em função de x.\n3. Encontre no texto a frase que diz que duas coisas são iguais. Ela vira o sinal de =.\n\n**Exemplo.** \"A soma de três números consecutivos é 72. Quais são?\"\n- Números: x, x + 1, x + 2\n- Equação: x + (x + 1) + (x + 2) = 72, então 3x + 3 = 72, 3x = 69, x = 23\n- Resposta: 23, 24 e 25.\n\n**Exemplo.** \"Um plano de celular cobra R$ 30 fixos mais R$ 0,50 por minuto. Uma conta foi de R$ 52. Quantos minutos foram usados?\"\n- 30 + 0,5x = 52, então 0,5x = 22 e x = 44 minutos."
+    },
+    {
+      "titulo": "Casos especiais",
+      "conteudo": "Às vezes, ao simplificar, o x desaparece:\n\n- **Nenhuma solução**: 2x + 1 = 2x + 5 leva a 1 = 5, que é falso. Não existe x que satisfaça. S = ∅.\n- **Infinitas soluções**: 2(x + 1) = 2x + 2 leva a 2 = 2, sempre verdadeiro. Qualquer número real é solução (identidade).\n\nNesses casos a igualdade, depois de simplificada, não é mais do 1º grau, porque o coeficiente de x virou zero."
+    },
+    {
+      "titulo": "Aplicações e conexões",
+      "conteudo": "Equações do 1º grau aparecem em toda parte: calcular quanto tempo um carro a velocidade constante leva para percorrer uma distância (Física, s = s0 + vt), descobrir o preço antes de um desconto, dividir uma conta, converter temperaturas (F = 1,8C + 32) ou achar o ponto de equilíbrio de um negócio (receita = custo).\n\nElas são também a base para **sistemas de equações**, **inequações** e **funções afins** (y = ax + b), cujo gráfico é uma reta: resolver ax + b = 0 é encontrar onde essa reta cruza o eixo x."
+    }
+  ],
+  "conceitos": [
+    { "termo": "equação", "definicao": "Igualdade matemática que contém pelo menos uma incógnita." },
+    { "termo": "incógnita", "definicao": "Valor desconhecido de uma equação, representado por uma letra." },
+    { "termo": "raiz", "definicao": "Valor da incógnita que torna a igualdade verdadeira; também chamada de solução." },
+    { "termo": "princípio da equivalência", "definicao": "Somar, subtrair, multiplicar ou dividir (por número diferente de zero) os dois membros pelo mesmo valor mantém a igualdade." },
+    { "termo": "isolar a variável", "definicao": "Aplicar operações inversas até que a incógnita fique sozinha em um dos membros." },
+    { "termo": "verificação", "definicao": "Substituir o valor encontrado na equação original para confirmar que a igualdade é verdadeira." }
+  ],
+  "erros_comuns": [
+    "Trocar o sinal de um termo que não mudou de lado. O sinal só muda quando o termo é somado ou subtraído dos dois membros.",
+    "Ao multiplicar pelo MMC, multiplicar só as frações e esquecer os termos inteiros.",
+    "Na distributiva com sinal negativo, esquecer de trocar o sinal do segundo termo: -(x - 3) = -x + 3, não -x - 3.",
+    "Dividir apenas um dos termos pelo coeficiente em vez do membro inteiro."
+  ],
+  "conexoes": ["Funções afins (gráfico da reta)", "Sistemas de equações lineares", "Física: movimento uniforme", "Educação financeira: juros simples"],
+  "para_aprofundar": ["Iezzi, G. et al. Fundamentos de Matemática Elementar", "Khan Academy: equações lineares"],
+  "questoes": [
+    { "tipo": "multipla_escolha", "enunciado": "Qual é a solução de 4x - 6 = 18?", "opcoes": ["x = 3", "x = 6", "x = 12", "x = 24"], "correta": 1, "explicacao": "4x = 18 + 6 = 24, logo x = 24/4 = 6. Quem marca 3 provavelmente subtraiu 6 em vez de somar.", "conceitos": ["isolar a variável"], "bloom": "aplicar", "dificuldade": 1 },
+    { "tipo": "verdadeiro_falso", "enunciado": "x = 2 é solução da equação 3x + 4 = 2x + 6.", "resposta": true, "explicacao": "Substituindo: 3·2 + 4 = 10 e 2·2 + 6 = 10. A igualdade é verdadeira.", "conceitos": ["raiz", "verificação"], "bloom": "lembrar", "dificuldade": 1 },
+    { "tipo": "multipla_escolha", "enunciado": "Ao resolver 7 - 2(x - 3) = 5, qual é a forma correta depois de aplicar a distributiva?", "opcoes": ["7 - 2x - 6 = 5", "7 - 2x + 6 = 5", "7 - 2x - 3 = 5", "5 - 2x = 5"], "correta": 1, "explicacao": "-2·(x - 3) = -2x + 6. O sinal negativo multiplica os dois termos do parêntese.", "conceitos": ["equação"], "bloom": "compreender", "dificuldade": 2 },
+    { "tipo": "resposta_curta", "enunciado": "Resolva: x/3 + x/6 = 9. Qual é o valor de x?", "resposta_esperada": "18", "aceitas": ["x = 18", "x=18"], "explicacao": "MMC = 6: 2x + x = 54, 3x = 54, x = 18.", "conceitos": ["isolar a variável"], "bloom": "aplicar", "dificuldade": 3 },
+    { "tipo": "multipla_resposta", "enunciado": "Marque todas as operações que mantêm uma equação equivalente à original.", "opcoes": ["Somar 5 aos dois membros", "Multiplicar os dois membros por 0", "Dividir os dois membros por -2", "Somar 3 só ao primeiro membro"], "corretas": [0, 2], "explicacao": "Qualquer operação feita nos dois membros mantém a igualdade, exceto multiplicar por zero (que transforma tudo em 0 = 0 e perde a informação). Operar em um membro só quebra a igualdade.", "conceitos": ["princípio da equivalência"], "bloom": "compreender", "dificuldade": 3 },
+    { "tipo": "resposta_curta", "enunciado": "A soma de três números pares consecutivos é 78. Qual é o maior deles?", "resposta_esperada": "28", "explicacao": "x + (x + 2) + (x + 4) = 78, 3x + 6 = 78, x = 24. Os números são 24, 26 e 28.", "conceitos": ["equação"], "bloom": "aplicar", "dificuldade": 3 },
+    { "tipo": "multipla_escolha", "enunciado": "A equação 3(x + 2) = 3x + 5 tem:", "opcoes": ["uma única solução, x = 1", "infinitas soluções", "nenhuma solução", "solução x = 0"], "correta": 2, "explicacao": "3x + 6 = 3x + 5 leva a 6 = 5, que é falso. Não existe x que satisfaça.", "conceitos": ["raiz"], "bloom": "analisar", "dificuldade": 4 },
+    { "tipo": "verdadeiro_falso", "enunciado": "Ao passar o termo +4 do primeiro para o segundo membro, ele vira -4 porque, na verdade, estamos subtraindo 4 dos dois membros.", "resposta": true, "explicacao": "A regra de \"passar trocando o sinal\" é um atalho do princípio da equivalência.", "conceitos": ["princípio da equivalência"], "bloom": "compreender", "dificuldade": 2 },
+    { "tipo": "multipla_escolha", "enunciado": "Um taxista cobra R$ 5,00 de bandeirada mais R$ 2,50 por km. Uma corrida custou R$ 40,00. Quantos km foram percorridos?", "opcoes": ["12 km", "14 km", "16 km", "18 km"], "correta": 1, "explicacao": "5 + 2,5x = 40, 2,5x = 35, x = 14.", "conceitos": ["equação", "isolar a variável"], "bloom": "aplicar", "dificuldade": 2 },
+    { "tipo": "dissertativa", "enunciado": "Um aluno resolveu 2x + 3 = 11 assim: \"2x = 11 + 3, então 2x = 14, então x = 7\". Identifique o erro, explique por que ele acontece e mostre a resolução correta.", "resposta_esperada": "O erro está em passar o +3 para o outro membro sem trocar o sinal. Para manter a igualdade, é preciso subtrair 3 dos dois membros: 2x + 3 - 3 = 11 - 3, logo 2x = 8 e x = 4. A verificação confirma: 2·4 + 3 = 11. O erro acontece quando se decora a regra de passar o termo sem entender o princípio de fazer a mesma operação nos dois lados.", "rubrica": [ { "criterio": "Identifica que o erro foi não trocar o sinal do 3 (deveria subtrair 3)", "peso": 2 }, { "criterio": "Explica o princípio da equivalência (mesma operação nos dois membros)", "peso": 2 }, { "criterio": "Apresenta a resolução correta x = 4, de preferência com verificação", "peso": 1 } ], "explicacao": "O sinal muda porque subtraímos 3 dos dois lados; a resposta correta é x = 4.", "conceitos": ["princípio da equivalência", "verificação"], "bloom": "avaliar", "dificuldade": 3 },
+    { "tipo": "dissertativa", "enunciado": "Crie um problema do cotidiano (com contexto real) que seja resolvido por uma equação do 1º grau cuja solução seja x = 8. Escreva a equação e resolva.", "resposta_esperada": "Exemplo: \"Comprei 3 cadernos iguais e paguei com R$ 50, recebendo R$ 26 de troco. Quanto custou cada caderno?\" Equação: 50 - 3x = 26, logo 3x = 24 e x = 8. Cada caderno custou R$ 8.", "rubrica": [ { "criterio": "O problema tem contexto coerente e realista", "peso": 1 }, { "criterio": "A equação traduz corretamente o problema", "peso": 2 }, { "criterio": "A resolução está correta e chega a x = 8", "peso": 2 } ], "explicacao": "Há infinitas respostas válidas; o que se avalia é a tradução correta do contexto para a equação.", "conceitos": ["equação"], "bloom": "criar", "dificuldade": 4 },
+    { "tipo": "resposta_curta", "enunciado": "Converta para Celsius a temperatura de 95 °F, usando F = 1,8C + 32.", "resposta_esperada": "35", "aceitas": ["35 °C", "35°C", "35 graus", "C = 35"], "explicacao": "95 = 1,8C + 32, 1,8C = 63, C = 35.", "conceitos": ["isolar a variável"], "bloom": "aplicar", "dificuldade": 3 }
+  ]
+}

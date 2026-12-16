@@ -1,0 +1,63 @@
+{
+  "id": "fisica.mecanica.leis_de_newton",
+  "titulo": "Leis de Newton",
+  "resumo": "As três leis de Newton descrevem como forças mudam o movimento dos corpos. Publicadas em 1687 nos Principia, elas explicam desde um carro freando até a órbita da Lua, e são a base da mecânica clássica.",
+  "fonte": "curada",
+  "secoes": [
+    {
+      "titulo": "Intuição: o que é uma força",
+      "conteudo": "Uma **força** é uma interação entre dois corpos que pode alterar o estado de movimento (ou deformar). Empurrar um carrinho, a Terra puxando uma maçã, o atrito freando uma bicicleta: tudo isso são forças.\n\nForça é uma **grandeza vetorial**: tem intensidade, direção e sentido. No Sistema Internacional, mede-se em **newtons (N)**. 1 N é a força que acelera uma massa de 1 kg em 1 m/s².\n\nAntes de Newton, a ideia dominante, herdada de Aristóteles, era que um corpo só se mantém em movimento enquanto algo o empurra. Galileu e depois Newton mostraram que é o contrário: é preciso força para **mudar** o movimento, não para mantê-lo."
+    },
+    {
+      "titulo": "1ª lei: princípio da inércia",
+      "conteudo": "> Todo corpo permanece em repouso ou em movimento retilíneo uniforme, a menos que uma força resultante não nula atue sobre ele.\n\n**Inércia** é a tendência de um corpo resistir a mudanças no seu estado de movimento. A medida da inércia é a **massa**: quanto maior a massa, mais difícil mudar a velocidade.\n\nExemplos:\n- No ônibus que freia de repente, seu corpo continua indo para frente.\n- Uma toalha puxada rápido sai debaixo dos pratos, que ficam no lugar.\n- No espaço, longe de outras forças, uma sonda segue em linha reta sem motor ligado.\n\nRepare: se a **força resultante** é zero, a velocidade é constante (o que inclui velocidade zero). Isso se chama **equilíbrio**."
+    },
+    {
+      "titulo": "2ª lei: princípio fundamental da dinâmica",
+      "conteudo": "> A força resultante sobre um corpo é igual ao produto da sua massa pela aceleração: **F = m·a**.\n\n- **F** é a força **resultante** (a soma vetorial de todas as forças), em N.\n- **m** é a massa, em kg.\n- **a** é a aceleração, em m/s², e tem a mesma direção e sentido da força resultante.\n\nLeitura da fórmula: para a mesma força, o dobro de massa tem metade da aceleração. Para a mesma massa, o dobro de força dá o dobro da aceleração.\n\n**Exemplo.** Um carrinho de 20 kg é puxado com 60 N, e o atrito vale 20 N. A resultante é 60 - 20 = 40 N, então a = 40/20 = 2 m/s².\n\n**Peso** é um caso especial: P = m·g, onde g ≈ 9,8 m/s² na superfície da Terra. Massa (kg) e peso (N) são coisas diferentes: sua massa é a mesma na Lua, mas seu peso lá é cerca de 1/6 do da Terra."
+    },
+    {
+      "titulo": "3ª lei: ação e reação",
+      "conteudo": "> Se um corpo A exerce uma força sobre um corpo B, então B exerce sobre A uma força de mesma intensidade, mesma direção e sentido oposto.\n\nO ponto crucial: **ação e reação atuam em corpos diferentes**, por isso **não se anulam**.\n\nExemplos:\n- Ao nadar, você empurra a água para trás e a água empurra você para frente.\n- Um foguete expulsa gases para baixo e os gases empurram o foguete para cima. Ele não precisa de ar para \"se apoiar\".\n- A Terra puxa você para baixo com seu peso, e você puxa a Terra para cima com a mesma força. A Terra quase não acelera porque sua massa é enorme (2ª lei).\n\nCuidado: a força **normal** que o chão faz em um livro **não** é a reação do peso do livro. A reação do peso é a força que o livro faz na Terra; a reação da normal é a força que o livro faz no chão."
+    },
+    {
+      "titulo": "Como resolver problemas de dinâmica",
+      "conteudo": "1. Escolha o corpo a estudar e desenhe o **diagrama de corpo livre**: todas as forças que agem **sobre ele** (peso, normal, tração, atrito, forças aplicadas).\n2. Escolha os eixos (normalmente um na direção do movimento).\n3. Some as forças em cada eixo para achar a resultante.\n4. Aplique F = m·a em cada eixo. Se não há movimento num eixo, a resultante nele é zero.\n5. Resolva as equações e confira unidades e sinais.\n\n**Exemplo: dois blocos.** Blocos A (2 kg) e B (3 kg) estão encostados numa mesa sem atrito. Uma força de 10 N empurra A, que empurra B.\n- Sistema inteiro: a = 10 / (2 + 3) = 2 m/s².\n- Só o bloco B: a única força horizontal é a que A faz nele: F = 3·2 = 6 N.\n- Pela 3ª lei, B empurra A com 6 N para trás. Em A: 10 - 6 = 4 N = 2·2. Confere."
+    },
+    {
+      "titulo": "Limites e alcance",
+      "conteudo": "As leis de Newton valem com excelente precisão no dia a dia. Elas deixam de funcionar bem em velocidades próximas à da luz (onde vale a **relatividade restrita**) e em escalas atômicas (onde vale a **mecânica quântica**). Também são formuladas para **referenciais inerciais**: num carro fazendo curva, você \"sente\" uma força para fora que não é causada por nenhum corpo; ela aparece porque o referencial do carro está acelerado."
+    }
+  ],
+  "conceitos": [
+    { "termo": "força", "definicao": "Interação entre corpos capaz de alterar o estado de movimento; grandeza vetorial medida em newtons." },
+    { "termo": "inércia", "definicao": "Tendência de um corpo manter seu estado de repouso ou de movimento retilíneo uniforme; medida pela massa." },
+    { "termo": "força resultante", "definicao": "Soma vetorial de todas as forças que atuam sobre um corpo." },
+    { "termo": "massa", "definicao": "Medida da inércia de um corpo, em kg; não depende do lugar onde o corpo está." },
+    { "termo": "peso", "definicao": "Força com que um planeta atrai um corpo: P = m·g, em newtons." },
+    { "termo": "ação e reação", "definicao": "Par de forças de mesma intensidade e direção, sentidos opostos, que atuam em corpos diferentes." },
+    { "termo": "força normal", "definicao": "Força de contato perpendicular à superfície que a superfície exerce sobre o corpo apoiado." }
+  ],
+  "erros_comuns": [
+    "Achar que é preciso força para manter um corpo em movimento com velocidade constante. A força é necessária para mudar a velocidade.",
+    "Achar que ação e reação se anulam. Elas atuam em corpos diferentes e por isso não se somam no mesmo diagrama.",
+    "Confundir massa (kg) com peso (N).",
+    "Considerar a normal como reação do peso.",
+    "Usar uma força isolada em F = m·a em vez da força resultante."
+  ],
+  "conexoes": ["Matemática: vetores e equações do 1º grau", "Gravitação universal", "Trabalho e energia", "História: Revolução Científica"],
+  "para_aprofundar": ["Newton, I. Philosophiae Naturalis Principia Mathematica (1687)", "Halliday, Resnick e Walker. Fundamentos de Física, vol. 1", "Feynman, R. Lições de Física, vol. 1"],
+  "questoes": [
+    { "tipo": "multipla_escolha", "enunciado": "Um bloco de 4 kg recebe uma força resultante de 12 N. Qual é sua aceleração?", "opcoes": ["0,33 m/s²", "3 m/s²", "8 m/s²", "48 m/s²"], "correta": 1, "explicacao": "a = F/m = 12/4 = 3 m/s². Quem marca 48 multiplicou em vez de dividir.", "conceitos": ["força resultante"], "bloom": "aplicar", "dificuldade": 1 },
+    { "tipo": "verdadeiro_falso", "enunciado": "Um corpo que se move em linha reta com velocidade constante tem força resultante nula agindo sobre ele.", "resposta": true, "explicacao": "Pela 1ª lei, velocidade constante (inclusive em módulo e direção) implica resultante nula.", "conceitos": ["inércia", "força resultante"], "bloom": "compreender", "dificuldade": 2 },
+    { "tipo": "verdadeiro_falso", "enunciado": "As forças de ação e reação se anulam porque têm a mesma intensidade e sentidos opostos.", "resposta": false, "explicacao": "Elas atuam em corpos diferentes, então nunca se somam sobre o mesmo corpo.", "conceitos": ["ação e reação"], "bloom": "compreender", "dificuldade": 2 },
+    { "tipo": "multipla_escolha", "enunciado": "Um livro está em repouso sobre uma mesa. Qual é a reação ao peso do livro?", "opcoes": ["A força normal que a mesa faz no livro", "A força que o livro faz na mesa", "A força gravitacional que o livro faz na Terra", "Não há reação, pois o livro está parado"], "correta": 2, "explicacao": "O peso é a Terra puxando o livro; a reação é o livro puxando a Terra. A normal é outra interação (livro-mesa).", "conceitos": ["ação e reação", "peso", "força normal"], "bloom": "analisar", "dificuldade": 4 },
+    { "tipo": "multipla_resposta", "enunciado": "Marque os exemplos explicados principalmente pela 1ª lei de Newton (inércia).", "opcoes": ["Passageiro é jogado para frente quando o ônibus freia", "Foguete sobe expulsando gases para baixo", "Toalha puxada rapidamente sai sem derrubar os pratos", "Carro mais pesado precisa de mais força para acelerar igual"], "corretas": [0, 2], "explicacao": "O foguete é 3ª lei; a relação entre massa e força para mesma aceleração é 2ª lei.", "conceitos": ["inércia"], "bloom": "analisar", "dificuldade": 3 },
+    { "tipo": "resposta_curta", "enunciado": "Uma caixa de 10 kg é puxada com 50 N enquanto o atrito vale 30 N. Qual é a aceleração, em m/s²?", "resposta_esperada": "2", "aceitas": ["2 m/s²", "2 m/s2", "a = 2"], "explicacao": "Resultante = 50 - 30 = 20 N; a = 20/10 = 2 m/s².", "conceitos": ["força resultante"], "bloom": "aplicar", "dificuldade": 2 },
+    { "tipo": "resposta_curta", "enunciado": "Qual é o peso, em newtons, de uma pessoa de 70 kg na Lua, onde g ≈ 1,6 m/s²?", "resposta_esperada": "112", "aceitas": ["112 N", "112N"], "explicacao": "P = m·g = 70 · 1,6 = 112 N. A massa continua 70 kg.", "conceitos": ["peso", "massa"], "bloom": "aplicar", "dificuldade": 2 },
+    { "tipo": "multipla_escolha", "enunciado": "Blocos A (2 kg) e B (3 kg), encostados numa mesa sem atrito, são empurrados por 10 N aplicados em A. Qual é a força que A exerce sobre B?", "opcoes": ["10 N", "4 N", "6 N", "5 N"], "correta": 2, "explicacao": "a = 10/5 = 2 m/s². Para B: F = 3·2 = 6 N.", "conceitos": ["força resultante", "ação e reação"], "bloom": "analisar", "dificuldade": 4 },
+    { "tipo": "multipla_escolha", "enunciado": "Se a força resultante sobre um corpo dobra e sua massa cai pela metade, a aceleração:", "opcoes": ["fica igual", "dobra", "quadruplica", "cai pela metade"], "correta": 2, "explicacao": "a = F/m: (2F)/(m/2) = 4F/m.", "conceitos": ["força resultante", "massa"], "bloom": "analisar", "dificuldade": 3 },
+    { "tipo": "dissertativa", "enunciado": "Um colega diz: \"Se ação e reação têm a mesma intensidade, um cavalo nunca conseguiria puxar uma carroça, porque a carroça puxa o cavalo para trás com a mesma força.\" Explique o erro desse raciocínio.", "resposta_esperada": "Ação e reação atuam em corpos diferentes: a força que o cavalo faz na carroça age sobre a carroça, e a força da carroça sobre o cavalo age sobre o cavalo. Para saber se cada corpo acelera, olha-se a resultante das forças sobre ele. O cavalo se move para frente porque empurra o chão para trás com as patas e o chão, pela 3ª lei, empurra o cavalo para frente com força de atrito maior que a puxada da carroça. A carroça acelera se a força do cavalo sobre ela supera o atrito que age nela.", "rubrica": [ { "criterio": "Afirma que ação e reação atuam em corpos diferentes e não se anulam", "peso": 2 }, { "criterio": "Usa a força resultante sobre cada corpo separadamente", "peso": 2 }, { "criterio": "Identifica o papel do chão (atrito) empurrando o cavalo para frente", "peso": 1 } ], "explicacao": "O erro é somar no mesmo corpo forças que atuam em corpos diferentes.", "conceitos": ["ação e reação", "força resultante"], "bloom": "avaliar", "dificuldade": 5 },
+    { "tipo": "dissertativa", "enunciado": "Explique, usando as leis de Newton, por que o cinto de segurança é importante numa freada brusca.", "resposta_esperada": "Pela 1ª lei (inércia), quando o carro freia, o corpo do passageiro tende a continuar em movimento com a mesma velocidade. Sem cinto, ele segue para frente até colidir com o painel ou o para-brisa, que o param em pouquíssimo tempo, com uma desaceleração enorme e, pela 2ª lei, uma força enorme. O cinto aplica a força necessária para desacelerar o corpo junto com o carro, de forma distribuída e num intervalo um pouco maior, reduzindo a força sobre o corpo.", "rubrica": [ { "criterio": "Usa a inércia (1ª lei) para explicar o movimento do passageiro", "peso": 2 }, { "criterio": "Relaciona a desaceleração com a força (2ª lei)", "peso": 2 }, { "criterio": "Explica o papel do cinto em aplicar a força de forma controlada", "peso": 1 } ], "explicacao": "A chave é a inércia e a relação força-aceleração.", "conceitos": ["inércia", "força resultante"], "bloom": "aplicar", "dificuldade": 3 }
+  ]
+}

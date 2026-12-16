@@ -1,0 +1,61 @@
+{
+  "id": "biologia.citologia.metabolismo_energetico",
+  "titulo": "Metabolismo energético: fotossíntese, respiração e fermentação",
+  "resumo": "Todo ser vivo precisa de energia utilizável, guardada na molécula de ATP. A fotossíntese captura energia da luz e a armazena em glicose; a respiração celular e a fermentação liberam essa energia para a célula usar.",
+  "fonte": "curada",
+  "secoes": [
+    {
+      "titulo": "A moeda de energia da célula: ATP",
+      "conteudo": "A célula não usa a glicose diretamente para trabalhar. Ela transfere a energia da glicose para o **ATP (adenosina trifosfato)**, que funciona como uma moeda de troca: quando o ATP perde um fosfato e vira ADP, libera energia para contrair músculos, transportar substâncias pela membrana, sintetizar proteínas e muito mais.\n\nPor isso o metabolismo energético pode ser resumido em duas perguntas: **como a energia entra no mundo vivo** (fotossíntese) e **como ela é transformada em ATP** (respiração e fermentação)."
+    },
+    {
+      "titulo": "Fotossíntese",
+      "conteudo": "Realizada por plantas, algas e cianobactérias, nos **cloroplastos** (nos eucariontes), usando o pigmento **clorofila**.\n\nEquação geral simplificada:\n\n**6 CO2 + 6 H2O + luz → C6H12O6 + 6 O2**\n\nOcorre em duas etapas:\n1. **Fase clara (fotoquímica)**, nos tilacoides: a luz excita a clorofila; a água é quebrada (**fotólise**), liberando **O2**; formam-se ATP e NADPH.\n2. **Fase escura (ciclo de Calvin)**, no estroma: usando o ATP e o NADPH, o **CO2** é incorporado e transformado em açúcar. \"Escura\" não quer dizer que ocorre à noite, e sim que não depende diretamente da luz.\n\nUm detalhe importante: **o oxigênio liberado vem da água**, não do CO2. Isso foi demonstrado com experimentos usando oxigênio marcado (isótopo 18O)."
+    },
+    {
+      "titulo": "Respiração celular aeróbia",
+      "conteudo": "Realizada pela maioria dos seres vivos, incluindo plantas (que respiram dia e noite). Nos eucariontes, a maior parte ocorre nas **mitocôndrias**.\n\nEquação geral simplificada:\n\n**C6H12O6 + 6 O2 → 6 CO2 + 6 H2O + energia (ATP)**\n\nEtapas:\n1. **Glicólise** (no citoplasma): a glicose é quebrada em duas moléculas de piruvato. Saldo de 2 ATP. Não precisa de oxigênio.\n2. **Ciclo de Krebs** (na matriz mitocondrial): o piruvato é oxidado, liberando **CO2** e gerando transportadores de elétrons (NADH, FADH2).\n3. **Cadeia respiratória / fosforilação oxidativa** (nas cristas mitocondriais): os elétrons passam por proteínas até o **O2**, o aceptor final, formando água. É aqui que se produz a maior parte do ATP.\n\nO rendimento total fica em torno de **30 a 32 ATP por glicose** (livros mais antigos citam 36 a 38, um valor teórico hoje considerado superestimado)."
+    },
+    {
+      "titulo": "Fermentação",
+      "conteudo": "Quando não há oxigênio (ou em organismos que não o usam), a célula pode obter energia só com a **glicólise**, regenerando os transportadores por fermentação. O rendimento é baixo: **2 ATP por glicose**.\n\n- **Fermentação alcoólica**: leveduras produzem **etanol e CO2**. Usada no pão (o CO2 faz a massa crescer) e em bebidas alcoólicas.\n- **Fermentação lática**: bactérias e também nossas células musculares em esforço intenso produzem **ácido lático (lactato)**. Usada em iogurtes e queijos.\n\nA ideia popular de que o ácido lático causa a dor muscular do dia seguinte não é sustentada pelas pesquisas: essa dor está mais ligada a microlesões nas fibras."
+    },
+    {
+      "titulo": "Comparando os processos",
+      "conteudo": "- **Fotossíntese**: armazena energia (anabolismo); consome CO2 e H2O; libera O2; ocorre em cloroplastos.\n- **Respiração aeróbia**: libera energia (catabolismo); consome glicose e O2; libera CO2 e H2O; rende cerca de 30 ATP; ocorre no citoplasma e nas mitocôndrias.\n- **Fermentação**: libera pouca energia; não usa O2; rende 2 ATP; ocorre no citoplasma.\n\nFotossíntese e respiração são **complementares**: os produtos de uma são os reagentes da outra. Juntas, movimentam o **ciclo do carbono** e o do oxigênio na biosfera."
+    },
+    {
+      "titulo": "Por que isso importa",
+      "conteudo": "- Quase toda a energia dos ecossistemas vem da fotossíntese: é a base das cadeias alimentares.\n- O oxigênio da atmosfera foi acumulado ao longo de bilhões de anos por organismos fotossintetizantes. Uma parte enorme da fotossíntese do planeta é feita pelo **fitoplâncton** dos oceanos.\n- Combustíveis fósseis são energia de fotossíntese antiga; queimá-los devolve CO2 à atmosfera e intensifica o efeito estufa.\n- Fermentação sustenta indústrias inteiras: pão, laticínios, bebidas e biocombustíveis como o etanol de cana."
+    }
+  ],
+  "conceitos": [
+    { "termo": "ATP", "definicao": "Molécula que armazena e transfere energia na célula; ao virar ADP, libera energia para o trabalho celular." },
+    { "termo": "fotossíntese", "definicao": "Processo que usa energia luminosa para produzir glicose a partir de CO2 e água, liberando O2." },
+    { "termo": "respiração celular", "definicao": "Oxidação da glicose com uso de O2 para produzir ATP, liberando CO2 e água." },
+    { "termo": "fermentação", "definicao": "Obtenção de energia da glicose sem oxigênio, com baixo rendimento (2 ATP), gerando etanol ou ácido lático." },
+    { "termo": "glicólise", "definicao": "Quebra da glicose em duas moléculas de piruvato no citoplasma; primeira etapa da respiração e da fermentação." },
+    { "termo": "cloroplasto", "definicao": "Organela onde ocorre a fotossíntese em plantas e algas." },
+    { "termo": "mitocôndria", "definicao": "Organela onde ocorrem o ciclo de Krebs e a cadeia respiratória." }
+  ],
+  "erros_comuns": [
+    "Achar que plantas só fazem fotossíntese e não respiram. Elas respiram o tempo todo; de dia a fotossíntese costuma superar a respiração.",
+    "Achar que o O2 da fotossíntese vem do CO2. Ele vem da quebra da água.",
+    "Pensar que a fase escura acontece só à noite.",
+    "Confundir respiração celular com respiração pulmonar (ventilação)."
+  ],
+  "conexoes": ["Química: reações de oxirredução", "Ecologia: cadeias alimentares e ciclo do carbono", "Geografia: efeito estufa", "Física: transformações de energia"],
+  "para_aprofundar": ["Alberts, B. et al. Fundamentos da Biologia Celular", "Campbell, N. et al. Biologia"],
+  "questoes": [
+    { "tipo": "multipla_escolha", "enunciado": "Em que organela ocorre a maior parte da produção de ATP na respiração aeróbia de uma célula eucariótica?", "opcoes": ["Cloroplasto", "Mitocôndria", "Ribossomo", "Complexo golgiense"], "correta": 1, "explicacao": "Ciclo de Krebs e cadeia respiratória ocorrem na mitocôndria.", "conceitos": ["mitocôndria", "respiração celular"], "bloom": "lembrar", "dificuldade": 1 },
+    { "tipo": "verdadeiro_falso", "enunciado": "O oxigênio liberado na fotossíntese vem das moléculas de água.", "resposta": true, "explicacao": "Na fase clara, a fotólise da água libera O2.", "conceitos": ["fotossíntese"], "bloom": "lembrar", "dificuldade": 2 },
+    { "tipo": "verdadeiro_falso", "enunciado": "As plantas respiram apenas à noite, quando não fazem fotossíntese.", "resposta": false, "explicacao": "A respiração ocorre continuamente; de dia ela é mascarada pela fotossíntese, que costuma ser mais intensa.", "conceitos": ["respiração celular", "fotossíntese"], "bloom": "compreender", "dificuldade": 2 },
+    { "tipo": "multipla_escolha", "enunciado": "Por que a massa do pão cresce quando se usa fermento biológico?", "opcoes": ["Porque as leveduras produzem O2 na fotossíntese", "Porque as leveduras fazem fermentação alcoólica e liberam CO2", "Porque o calor do forno faz a água evaporar e inflar a massa antes de assar", "Porque as leveduras fazem fermentação lática"], "correta": 1, "explicacao": "A fermentação alcoólica libera CO2, que forma bolhas na massa.", "conceitos": ["fermentação"], "bloom": "aplicar", "dificuldade": 2 },
+    { "tipo": "multipla_resposta", "enunciado": "Marque as afirmações corretas sobre a glicólise.", "opcoes": ["Ocorre no citoplasma", "Precisa de oxigênio", "É comum à respiração aeróbia e à fermentação", "Produz a maior parte do ATP da respiração"], "corretas": [0, 2], "explicacao": "A glicólise é anaeróbia, ocorre no citoplasma e rende só 2 ATP; a maior parte vem da cadeia respiratória.", "conceitos": ["glicólise"], "bloom": "compreender", "dificuldade": 3 },
+    { "tipo": "resposta_curta", "enunciado": "Quantos ATP, em saldo, uma célula obtém por molécula de glicose na fermentação?", "resposta_esperada": "2", "aceitas": ["dois", "2 ATP"], "explicacao": "A fermentação aproveita só a glicólise, com saldo de 2 ATP.", "conceitos": ["fermentação", "ATP"], "bloom": "lembrar", "dificuldade": 2 },
+    { "tipo": "multipla_escolha", "enunciado": "Um atleta em esforço muito intenso não consegue levar O2 suficiente aos músculos. Que processo as células musculares passam a usar com mais intensidade?", "opcoes": ["Fermentação alcoólica", "Fermentação lática", "Fotossíntese", "Ciclo de Calvin"], "correta": 1, "explicacao": "Células musculares humanas fazem fermentação lática quando falta oxigênio.", "conceitos": ["fermentação"], "bloom": "aplicar", "dificuldade": 3 },
+    { "tipo": "multipla_escolha", "enunciado": "Num experimento, uma planta é mantida num recipiente fechado e iluminado. O que tende a acontecer com a concentração de CO2 no ar do recipiente?", "opcoes": ["Aumentar, porque a planta só respira", "Diminuir, enquanto a fotossíntese superar a respiração", "Permanecer igual, porque fotossíntese e respiração sempre se anulam", "Diminuir até zero e a planta crescer indefinidamente"], "correta": 1, "explicacao": "Com luz, a fotossíntese consome mais CO2 do que a respiração libera, até que o CO2 fique tão baixo que as duas se equilibram (ponto de compensação).", "conceitos": ["fotossíntese", "respiração celular"], "bloom": "analisar", "dificuldade": 4 },
+    { "tipo": "dissertativa", "enunciado": "Explique por que se diz que fotossíntese e respiração celular são processos complementares, citando reagentes, produtos e o papel de cada um no fluxo de energia.", "resposta_esperada": "Os produtos da fotossíntese (glicose e O2) são os reagentes da respiração, e os produtos da respiração (CO2 e H2O) são reagentes da fotossíntese. Em energia, a fotossíntese converte energia luminosa em energia química armazenada na glicose, e a respiração libera essa energia na forma de ATP para o trabalho celular. Juntas, elas ciclam carbono e oxigênio na biosfera, enquanto a energia flui num só sentido (da luz para o calor).", "rubrica": [ { "criterio": "Relaciona corretamente reagentes e produtos dos dois processos", "peso": 2 }, { "criterio": "Explica o papel energético de cada um (armazenar x liberar, ATP)", "peso": 2 }, { "criterio": "Menciona a ciclagem de matéria (carbono/oxigênio) ou o fluxo de energia", "peso": 1 } ], "explicacao": "Matéria cicla, energia flui.", "conceitos": ["fotossíntese", "respiração celular", "ATP"], "bloom": "analisar", "dificuldade": 3 },
+    { "tipo": "dissertativa", "enunciado": "Uma pessoa afirma: \"As árvores da Amazônia são o pulmão do mundo, pois produzem a maior parte do oxigênio que respiramos.\" Avalie essa afirmação com base no que você estudou.", "resposta_esperada": "A afirmação é imprecisa. Florestas maduras como a Amazônia produzem muito O2 pela fotossíntese, mas também consomem grande parte dele pela respiração das próprias plantas e dos decompositores, de modo que o saldo líquido de oxigênio é pequeno. Grande parte da fotossíntese do planeta é feita pelo fitoplâncton oceânico, e o oxigênio da atmosfera se acumulou ao longo de muito tempo. A importância da Amazônia está mais no estoque de carbono, na biodiversidade e na regulação do clima e das chuvas do que em \"fornecer o oxigênio\".", "rubrica": [ { "criterio": "Reconhece que a floresta também consome O2 pela respiração (saldo pequeno)", "peso": 2 }, { "criterio": "Menciona o papel do fitoplâncton ou o acúmulo histórico do oxigênio", "peso": 1 }, { "criterio": "Aponta a importância real da floresta (carbono, clima, biodiversidade)", "peso": 1 } ], "explicacao": "Avaliar exige pesar a respiração junto com a fotossíntese.", "conceitos": ["fotossíntese", "respiração celular"], "bloom": "avaliar", "dificuldade": 5 }
+  ]
+}

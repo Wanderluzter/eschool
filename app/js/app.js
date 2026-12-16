@@ -14,46 +14,55 @@
 
   function renderHome() {
     setActiveNav('inicio');
-    const trilhas = window.Eschool.data.trilhas || {};
-    const glossario = window.Eschool.data.glossario || [];
+    const E = window.Eschool;
+    const esc = E.md.esc;
+    const materias = E.data.catalogo.materias;
+    const prog = E.store.progresso();
+    const pend = E.analise.revisoesPendentes(prog.temas);
+    const ultima = prog.tentativas[prog.tentativas.length - 1];
+    const ultimoCtx = ultima && E.data.contexto(ultima.temaId);
+    const totalTemas = E.data.todosTemas().length;
     view.innerHTML = `
       <section class="hero">
         <h1>🎓 Eschool</h1>
-        <p class="hero-tagline">A enciclopédia definitiva do conhecimento acadêmico — tutor multiagente, glossário vivo e ferramentas de apoio, tudo em um só lugar.</p>
+        <p class="hero-tagline">Sua enciclopédia de estudo: ${materias.length} matérias e ${totalTemas} temas, com lição completa, testes gerados por IA e uma análise em camadas do que você realmente sabe.</p>
         <div class="hero-actions">
-          <button class="primary-btn" id="hero-chat-btn">💬 Conversar com o Orquestrador</button>
-          <a class="secondary-btn" href="#/trilhas">Ver trilhas de aprendizado</a>
+          <a class="primary-btn" href="#/enciclopedia">📚 Abrir a enciclopédia</a>
+          <button class="secondary-btn" id="hero-chat-btn">💬 Conversar com o tutor</button>
+        </div>
+        ${E.ui.temChave() ? '' : `<p class="hint">Para gerar lições e perguntas com IA, configure sua chave da OpenRouter em ⚙️.</p>`}
+      </section>
+
+      ${pend.length || ultimoCtx ? `
+      <section class="home-section">
+        <h2>Para hoje</h2>
+        <div class="temas-lista">
+          ${pend.slice(0, 5).map(p => {
+            const c = E.data.contexto(p.temaId);
+            return c ? `<a class="tema-linha" href="#/teste/${encodeURIComponent(p.temaId)}"><span>🔁 Revisar <strong>${esc(c.tema.titulo)}</strong> <small>${esc(c.materia.nome)}</small></span><span class="tema-linha-meta">última nota ${E.ui.pct(p.ultima_nota)}</span></a>` : '';
+          }).join('')}
+          ${ultimoCtx ? `<a class="tema-linha" href="#/tema/${encodeURIComponent(ultima.temaId)}"><span>↩️ Continuar em <strong>${esc(ultimoCtx.tema.titulo)}</strong></span><span class="tema-linha-meta">último teste: ${E.ui.pct(ultima.nota)}</span></a>` : ''}
+        </div>
+      </section>` : ''}
+
+      <section class="home-section">
+        <h2>Matérias</h2>
+        <div class="materias-grid">
+          ${materias.map(m => `
+            <a class="materia-card" href="#/enciclopedia/${m.id}" style="border-top-color:${m.cor}">
+              <div class="materia-icone">${m.icone}</div>
+              <h2>${esc(m.nome)}</h2>
+              <p>${m.areas.reduce((n, a) => n + a.temas.length, 0)} temas</p>
+            </a>`).join('')}
         </div>
       </section>
 
       <section class="home-section">
-        <h2>Trilhas piloto</h2>
-        <div class="trilhas-grid">
-          ${Object.entries(trilhas).map(([area, t]) => `
-            <a class="trilha-card" href="#/trilhas/${encodeURIComponent(area)}" style="border-top-color:${t.cor}">
-              <h2>${t.nome}</h2>
-              <p>${t.temas.length} temas</p>
-              <span class="trilha-cta" style="color:${t.cor}">Ver trilha →</span>
-            </a>
-          `).join('')}
-        </div>
-      </section>
-
-      <section class="home-section">
-        <h2>Termos em destaque no glossário</h2>
-        <div class="glossary-grid">
-          ${glossario.slice(0, 4).map(t => `
-            <a class="glossary-card" href="#/glossario/${encodeURIComponent(t.id)}">
-              <div class="glossary-card-thumb" style="background:${t.imagem ? `url('${t.imagem.url}') center/cover` : '#475569'}">
-                ${!t.imagem ? `<span class="glossary-card-thumb-fallback">${t.termo[0]}</span>` : ''}
-              </div>
-              <div class="glossary-card-body">
-                <span class="area-badge">${t.area}</span>
-                <h3>${t.termo}</h3>
-                <p>${t.definicao_simples}</p>
-              </div>
-            </a>
-          `).join('')}
+        <h2>Como funciona</h2>
+        <div class="passos">
+          <div><strong>1. Estude</strong><span>Cada tema tem uma lição completa. Temas sem lição escrita podem ter a lição gerada por IA.</span></div>
+          <div><strong>2. Teste</strong><span>Perguntas de múltipla escolha, várias corretas, verdadeiro ou falso, resposta curta e dissertativa, que se ajustam ao seu nível.</span></div>
+          <div><strong>3. Entenda</strong><span>Nota, domínio por conceito, nível de raciocínio, confiança x acerto e revisão espaçada.</span></div>
         </div>
       </section>
 
@@ -61,8 +70,9 @@
         <h2>Ferramentas</h2>
         <div class="tools-grid">
           <a class="tool-card" href="#/ferramentas/calculadora">🧮<span>Calculadora</span></a>
-          <a class="tool-card" href="#/ferramentas/mapa"> 🗺️<span>Mapa Mundi</span></a>
+          <a class="tool-card" href="#/ferramentas/mapa">🗺️<span>Mapa Mundi</span></a>
           <a class="tool-card" href="#/ferramentas/tabela-periodica">🧪<span>Tabela Periódica</span></a>
+          <a class="tool-card" href="#/glossario">📖<span>Glossário</span></a>
         </div>
       </section>
     `;
@@ -94,22 +104,24 @@
         <h1>ℹ️ Sobre o Eschool</h1>
       </div>
       <div class="about-content">
-        <p>O <strong>Eschool</strong> é um protótipo de plataforma de aprendizado multidisciplinar orientada por agentes de IA especializados, com o objetivo final de se tornar uma <strong>enciclopédia definitiva do conhecimento acadêmico</strong>: tutor + dicionário vivo + banco de ferramentas.</p>
-        <h2>O que já existe neste protótipo</h2>
+        <p>O <strong>Eschool</strong> é um ambiente pessoal de aprendizado e teste de conhecimento: uma enciclopédia de estudo com tutor de IA, lições por tema e testes que medem o que você sabe em várias camadas.</p>
+        <h2>O que existe</h2>
         <ul>
-          <li>Chat com orquestrador + agentes especialistas (Matemática, História, Filosofia), acessível em qualquer tela.</li>
-          <li>Bloco de notas pessoal, salvo automaticamente no seu navegador.</li>
-          <li>Glossário com página própria por termo, com referências visuais.</li>
-          <li>Trilhas (grafo de pré-requisitos) das 3 áreas piloto, com atividades práticas.</li>
-          <li>Ferramentas: calculadora, mapa mundi navegável e tabela periódica interativa.</li>
+          <li><strong>Enciclopédia</strong>: 14 matérias organizadas em áreas e temas, do básico ao avançado. Temas com lição escrita e lições geradas por IA sob demanda, salvas no navegador.</li>
+          <li><strong>Testes</strong>: cinco tipos de pergunta (múltipla escolha, várias corretas, verdadeiro ou falso, resposta curta, dissertativa), geradas por IA a partir da lição ou tiradas do banco do tema. A dificuldade se ajusta a cada resposta.</li>
+          <li><strong>Correção</strong>: objetivas na hora; abertas corrigidas por IA com critérios (rubrica) ou por autoavaliação guiada.</li>
+          <li><strong>Análise em camadas</strong>: nota, domínio por conceito, nível de raciocínio (taxonomia de Bloom), confiança x acerto e evolução com revisão espaçada.</li>
+          <li><strong>Progresso</strong> salvo neste navegador, com backup para exportar e importar.</li>
+          <li>Chat com tutores, glossário, trilhas com grafo de pré-requisitos, calculadora, mapa mundi e tabela periódica.</li>
         </ul>
         <h2>Próximos passos</h2>
         <ul>
-          <li>Expandir para as demais áreas (Física, Química, Biologia, Geografia, Sociologia, Línguas, Artes...).</li>
-          <li>Diagnóstico inicial adaptativo e acompanhamento de progresso do aprendiz.</li>
+          <li>Escrever lições curadas para mais temas e ampliar os bancos de perguntas.</li>
+          <li>Diagnóstico inicial por matéria (um teste que percorre vários temas).</li>
+          <li>Sincronização do progresso entre dispositivos.</li>
           <li>Mapa mundi 3D com filtro de época histórica.</li>
         </ul>
-        <p>A especificação completa do produto (visão, arquitetura de agentes, modelo de dados) está no documento <code>spec-projeto-aprendizado-agentes.md</code>, mantido no Claude Project "Eschool".</p>
+        <p>A especificação do produto está em <code>spec-projeto-aprendizado-agentes.md</code>.</p>
       </div>
     `;
   }
@@ -121,6 +133,21 @@
 
     if (parts.length === 0 || parts[0] === 'inicio') {
       renderHome();
+    } else if (parts[0] === 'enciclopedia' && parts.length === 1) {
+      setActiveNav('enciclopedia');
+      window.Eschool.enciclopedia.renderMaterias(view);
+    } else if (parts[0] === 'enciclopedia' && parts.length === 2) {
+      setActiveNav('enciclopedia');
+      window.Eschool.enciclopedia.renderMateria(view, parts[1]);
+    } else if (parts[0] === 'tema' && parts.length === 2) {
+      setActiveNav('enciclopedia');
+      window.Eschool.enciclopedia.renderTema(view, parts[1]);
+    } else if (parts[0] === 'teste' && parts.length === 2) {
+      setActiveNav('enciclopedia');
+      window.Eschool.teste.render(view, parts[1]);
+    } else if (parts[0] === 'progresso') {
+      setActiveNav('progresso');
+      window.Eschool.progressoView.render(view);
     } else if (parts[0] === 'trilhas' && parts.length === 1) {
       setActiveNav('trilhas');
       window.Eschool.trilhasView.renderList(view);
