@@ -21,6 +21,7 @@
     window.Eschool.openrouter.setModel(model);
     const status = el('settings-status');
     status.textContent = 'Salvo ✓';
+    window.dispatchEvent(new HashChangeEvent('hashchange')); // redesenha a tela com a chave nova
     setTimeout(() => { status.textContent = ''; }, 2000);
   }
 

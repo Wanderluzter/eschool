@@ -1,0 +1,2638 @@
+{
+ "versao": 1,
+ "niveis": [
+  "Fundamentos",
+  "Básico",
+  "Intermediário",
+  "Avançado",
+  "Especialista/Aplicado"
+ ],
+ "materias": [
+  {
+   "id": "matematica",
+   "nome": "Matemática",
+   "icone": "📐",
+   "cor": "#2563eb",
+   "areas": [
+    {
+     "id": "matematica.aritmetica",
+     "nome": "Aritmética",
+     "temas": [
+      {
+       "id": "matematica.numeros_naturais",
+       "titulo": "Números naturais",
+       "nivel": "Fundamentos",
+       "pre_requisitos": [],
+       "conceitos": [
+        "número natural",
+        "sucessor",
+        "operações básicas"
+       ]
+      },
+      {
+       "id": "matematica.divisibilidade",
+       "titulo": "Divisibilidade, MDC e MMC",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "matematica.numeros_naturais"
+       ],
+       "conceitos": [
+        "múltiplo",
+        "divisor",
+        "número primo",
+        "MDC",
+        "MMC"
+       ]
+      },
+      {
+       "id": "matematica.fracoes",
+       "titulo": "Frações",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "matematica.divisibilidade"
+       ],
+       "conceitos": [
+        "fração",
+        "numerador",
+        "denominador",
+        "fração equivalente"
+       ]
+      },
+      {
+       "id": "matematica.aritmetica.numeros_decimais_e_porcentagem",
+       "titulo": "Números decimais e porcentagem",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "matematica.fracoes"
+       ],
+       "conceitos": [
+        "decimal",
+        "porcentagem",
+        "proporção"
+       ]
+      },
+      {
+       "id": "matematica.aritmetica.razao_proporcao_e_regra_de_tres",
+       "titulo": "Razão, proporção e regra de três",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "matematica.aritmetica.numeros_decimais_e_porcentagem"
+       ],
+       "conceitos": [
+        "razão",
+        "proporção",
+        "grandezas diretamente proporcionais",
+        "regra de três"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "matematica.algebra",
+     "nome": "Álgebra",
+     "temas": [
+      {
+       "id": "matematica.algebra.expressoes_algebricas",
+       "titulo": "Expressões algébricas",
+       "nivel": "Básico",
+       "pre_requisitos": [],
+       "conceitos": [
+        "variável",
+        "monômio",
+        "polinômio",
+        "produtos notáveis"
+       ]
+      },
+      {
+       "id": "matematica.algebra.equacoes_1grau",
+       "titulo": "Equações do 1º grau",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "matematica.algebra.expressoes_algebricas"
+       ],
+       "conceitos": [
+        "incógnita",
+        "equação",
+        "igualdade",
+        "isolar a variável"
+       ],
+       "licao": true
+      },
+      {
+       "id": "matematica.algebra.sistemas_de_equacoes_lineares",
+       "titulo": "Sistemas de equações lineares",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "matematica.algebra.equacoes_1grau"
+       ],
+       "conceitos": [
+        "sistema",
+        "substituição",
+        "adição",
+        "solução única"
+       ]
+      },
+      {
+       "id": "matematica.algebra.equacoes_2grau",
+       "titulo": "Equações do 2º grau",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "matematica.algebra.sistemas_de_equacoes_lineares"
+       ],
+       "conceitos": [
+        "equação quadrática",
+        "discriminante",
+        "fórmula de Bhaskara",
+        "raízes"
+       ]
+      },
+      {
+       "id": "matematica.funcoes",
+       "titulo": "Funções afim e quadrática",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "matematica.algebra.equacoes_2grau"
+       ],
+       "conceitos": [
+        "função",
+        "domínio",
+        "imagem",
+        "gráfico",
+        "vértice"
+       ]
+      },
+      {
+       "id": "matematica.algebra.funcoes_exponencial_e_logaritmica",
+       "titulo": "Funções exponencial e logarítmica",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "matematica.funcoes"
+       ],
+       "conceitos": [
+        "potência",
+        "exponencial",
+        "logaritmo",
+        "crescimento"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "matematica.geometria",
+     "nome": "Geometria",
+     "temas": [
+      {
+       "id": "matematica.geometria.plana",
+       "titulo": "Geometria plana: áreas e perímetros",
+       "nivel": "Intermediário",
+       "pre_requisitos": [],
+       "conceitos": [
+        "área",
+        "perímetro",
+        "teorema de Pitágoras"
+       ]
+      },
+      {
+       "id": "matematica.geometria.trigonometria_no_triangulo_retangulo",
+       "titulo": "Trigonometria no triângulo retângulo",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "matematica.geometria.plana"
+       ],
+       "conceitos": [
+        "seno",
+        "cosseno",
+        "tangente",
+        "ângulo"
+       ]
+      },
+      {
+       "id": "matematica.geometria.geometria_espacial",
+       "titulo": "Geometria espacial",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "matematica.geometria.trigonometria_no_triangulo_retangulo"
+       ],
+       "conceitos": [
+        "volume",
+        "prisma",
+        "cilindro",
+        "cone",
+        "esfera"
+       ]
+      },
+      {
+       "id": "matematica.geometria.geometria_analitica",
+       "titulo": "Geometria analítica",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "matematica.geometria.geometria_espacial"
+       ],
+       "conceitos": [
+        "plano cartesiano",
+        "distância entre pontos",
+        "equação da reta"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "matematica.estatistica_e_probabilidade",
+     "nome": "Estatística e Probabilidade",
+     "temas": [
+      {
+       "id": "matematica.estatistica_e_probabilidade.estatistica_descritiva",
+       "titulo": "Estatística descritiva",
+       "nivel": "Básico",
+       "pre_requisitos": [],
+       "conceitos": [
+        "média",
+        "mediana",
+        "moda",
+        "desvio padrão"
+       ]
+      },
+      {
+       "id": "matematica.estatistica_e_probabilidade.analise_combinatoria",
+       "titulo": "Análise combinatória",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "matematica.estatistica_e_probabilidade.estatistica_descritiva"
+       ],
+       "conceitos": [
+        "princípio fundamental da contagem",
+        "permutação",
+        "combinação",
+        "arranjo"
+       ]
+      },
+      {
+       "id": "matematica.estatistica_e_probabilidade.probabilidade",
+       "titulo": "Probabilidade",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "matematica.estatistica_e_probabilidade.analise_combinatoria"
+       ],
+       "conceitos": [
+        "espaço amostral",
+        "evento",
+        "probabilidade condicional",
+        "independência"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "matematica.calculo",
+     "nome": "Cálculo",
+     "temas": [
+      {
+       "id": "matematica.calculo.limites",
+       "titulo": "Limites",
+       "nivel": "Especialista/Aplicado",
+       "pre_requisitos": [],
+       "conceitos": [
+        "limite",
+        "continuidade",
+        "tendência"
+       ]
+      },
+      {
+       "id": "matematica.calculo.derivadas",
+       "titulo": "Derivadas",
+       "nivel": "Especialista/Aplicado",
+       "pre_requisitos": [
+        "matematica.calculo.limites"
+       ],
+       "conceitos": [
+        "taxa de variação",
+        "reta tangente",
+        "regra da cadeia"
+       ]
+      },
+      {
+       "id": "matematica.calculo.integrais",
+       "titulo": "Integrais",
+       "nivel": "Especialista/Aplicado",
+       "pre_requisitos": [
+        "matematica.calculo.derivadas"
+       ],
+       "conceitos": [
+        "antiderivada",
+        "área sob a curva",
+        "teorema fundamental do cálculo"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "fisica",
+   "nome": "Física",
+   "icone": "⚛️",
+   "cor": "#0891b2",
+   "areas": [
+    {
+     "id": "fisica.mecanica",
+     "nome": "Mecânica",
+     "temas": [
+      {
+       "id": "fisica.mecanica.grandezas_fisicas_e_unidades",
+       "titulo": "Grandezas físicas e unidades",
+       "nivel": "Fundamentos",
+       "pre_requisitos": [],
+       "conceitos": [
+        "grandeza",
+        "unidade SI",
+        "notação científica",
+        "vetor"
+       ]
+      },
+      {
+       "id": "fisica.mecanica.cinematica",
+       "titulo": "Cinemática",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "fisica.mecanica.grandezas_fisicas_e_unidades"
+       ],
+       "conceitos": [
+        "velocidade",
+        "aceleração",
+        "MRU",
+        "MRUV"
+       ]
+      },
+      {
+       "id": "fisica.mecanica.leis_de_newton",
+       "titulo": "Leis de Newton",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "fisica.mecanica.cinematica"
+       ],
+       "conceitos": [
+        "força",
+        "inércia",
+        "massa",
+        "ação e reação"
+       ],
+       "licao": true
+      },
+      {
+       "id": "fisica.mecanica.trabalho_energia_e_potencia",
+       "titulo": "Trabalho, energia e potência",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "fisica.mecanica.leis_de_newton"
+       ],
+       "conceitos": [
+        "trabalho",
+        "energia cinética",
+        "energia potencial",
+        "conservação de energia"
+       ]
+      },
+      {
+       "id": "fisica.mecanica.quantidade_de_movimento_e_colisoes",
+       "titulo": "Quantidade de movimento e colisões",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "fisica.mecanica.trabalho_energia_e_potencia"
+       ],
+       "conceitos": [
+        "momento linear",
+        "impulso",
+        "colisão elástica"
+       ]
+      },
+      {
+       "id": "fisica.mecanica.gravitacao_universal",
+       "titulo": "Gravitação universal",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "fisica.mecanica.quantidade_de_movimento_e_colisoes"
+       ],
+       "conceitos": [
+        "lei da gravitação",
+        "órbita",
+        "leis de Kepler"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fisica.termodinamica",
+     "nome": "Termodinâmica",
+     "temas": [
+      {
+       "id": "fisica.termodinamica.temperatura_e_calor",
+       "titulo": "Temperatura e calor",
+       "nivel": "Básico",
+       "pre_requisitos": [],
+       "conceitos": [
+        "temperatura",
+        "calor",
+        "equilíbrio térmico",
+        "escalas termométricas"
+       ]
+      },
+      {
+       "id": "fisica.termodinamica.leis_da_termodinamica",
+       "titulo": "Leis da termodinâmica",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "fisica.termodinamica.temperatura_e_calor"
+       ],
+       "conceitos": [
+        "energia interna",
+        "primeira lei",
+        "entropia",
+        "segunda lei"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fisica.ondas_e_optica",
+     "nome": "Ondas e Óptica",
+     "temas": [
+      {
+       "id": "fisica.ondas_e_optica.ondas_e_som",
+       "titulo": "Ondas e som",
+       "nivel": "Intermediário",
+       "pre_requisitos": [],
+       "conceitos": [
+        "frequência",
+        "comprimento de onda",
+        "amplitude",
+        "ressonância"
+       ]
+      },
+      {
+       "id": "fisica.ondas_e_optica.optica_geometrica",
+       "titulo": "Óptica geométrica",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "fisica.ondas_e_optica.ondas_e_som"
+       ],
+       "conceitos": [
+        "reflexão",
+        "refração",
+        "lentes",
+        "espelhos"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fisica.eletromagnetismo",
+     "nome": "Eletromagnetismo",
+     "temas": [
+      {
+       "id": "fisica.eletromagnetismo.carga_eletrica_e_campo_eletrico",
+       "titulo": "Carga elétrica e campo elétrico",
+       "nivel": "Intermediário",
+       "pre_requisitos": [],
+       "conceitos": [
+        "carga",
+        "lei de Coulomb",
+        "campo elétrico"
+       ]
+      },
+      {
+       "id": "fisica.eletromagnetismo.circuitos_eletricos",
+       "titulo": "Circuitos elétricos",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "fisica.eletromagnetismo.carga_eletrica_e_campo_eletrico"
+       ],
+       "conceitos": [
+        "corrente",
+        "tensão",
+        "resistência",
+        "lei de Ohm"
+       ]
+      },
+      {
+       "id": "fisica.eletromagnetismo.magnetismo_e_inducao",
+       "titulo": "Magnetismo e indução",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "fisica.eletromagnetismo.circuitos_eletricos"
+       ],
+       "conceitos": [
+        "campo magnético",
+        "indução eletromagnética",
+        "lei de Faraday"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "fisica.fisica_moderna",
+     "nome": "Física Moderna",
+     "temas": [
+      {
+       "id": "fisica.fisica_moderna.relatividade_restrita",
+       "titulo": "Relatividade restrita",
+       "nivel": "Especialista/Aplicado",
+       "pre_requisitos": [],
+       "conceitos": [
+        "velocidade da luz",
+        "dilatação do tempo",
+        "E=mc²"
+       ]
+      },
+      {
+       "id": "fisica.fisica_moderna.introducao_a_fisica_quantica",
+       "titulo": "Introdução à física quântica",
+       "nivel": "Especialista/Aplicado",
+       "pre_requisitos": [
+        "fisica.fisica_moderna.relatividade_restrita"
+       ],
+       "conceitos": [
+        "fóton",
+        "efeito fotoelétrico",
+        "dualidade onda-partícula",
+        "quantização"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "quimica",
+   "nome": "Química",
+   "icone": "🧪",
+   "cor": "#16a34a",
+   "areas": [
+    {
+     "id": "quimica.quimica_geral",
+     "nome": "Química Geral",
+     "temas": [
+      {
+       "id": "quimica.quimica_geral.materia_e_suas_transformacoes",
+       "titulo": "Matéria e suas transformações",
+       "nivel": "Fundamentos",
+       "pre_requisitos": [],
+       "conceitos": [
+        "substância",
+        "mistura",
+        "estado físico",
+        "fenômeno químico"
+       ]
+      },
+      {
+       "id": "quimica.quimica_geral.estrutura_atomica",
+       "titulo": "Estrutura atômica",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "quimica.quimica_geral.materia_e_suas_transformacoes"
+       ],
+       "conceitos": [
+        "próton",
+        "nêutron",
+        "elétron",
+        "número atômico",
+        "isótopo"
+       ]
+      },
+      {
+       "id": "quimica.quimica_geral.tabela_periodica",
+       "titulo": "Tabela periódica",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "quimica.quimica_geral.estrutura_atomica"
+       ],
+       "conceitos": [
+        "período",
+        "família",
+        "eletronegatividade",
+        "raio atômico"
+       ]
+      },
+      {
+       "id": "quimica.quimica_geral.ligacoes_quimicas",
+       "titulo": "Ligações químicas",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "quimica.quimica_geral.tabela_periodica"
+       ],
+       "conceitos": [
+        "ligação iônica",
+        "ligação covalente",
+        "ligação metálica",
+        "polaridade"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "quimica.reacoes_e_calculos",
+     "nome": "Reações e Cálculos",
+     "temas": [
+      {
+       "id": "quimica.reacoes_e_calculos.funcoes_inorganicas",
+       "titulo": "Funções inorgânicas",
+       "nivel": "Intermediário",
+       "pre_requisitos": [],
+       "conceitos": [
+        "ácido",
+        "base",
+        "sal",
+        "óxido"
+       ]
+      },
+      {
+       "id": "quimica.reacoes_e_calculos.reacoes_quimicas_e_balanceamento",
+       "titulo": "Reações químicas e balanceamento",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "quimica.reacoes_e_calculos.funcoes_inorganicas"
+       ],
+       "conceitos": [
+        "reagente",
+        "produto",
+        "conservação da massa",
+        "balanceamento"
+       ]
+      },
+      {
+       "id": "quimica.reacoes_e_calculos.estequiometria",
+       "titulo": "Estequiometria",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "quimica.reacoes_e_calculos.reacoes_quimicas_e_balanceamento"
+       ],
+       "conceitos": [
+        "mol",
+        "massa molar",
+        "proporção estequiométrica",
+        "reagente limitante"
+       ]
+      },
+      {
+       "id": "quimica.reacoes_e_calculos.solucoes_e_concentracao",
+       "titulo": "Soluções e concentração",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "quimica.reacoes_e_calculos.estequiometria"
+       ],
+       "conceitos": [
+        "soluto",
+        "solvente",
+        "concentração",
+        "diluição"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "quimica.fisico_quimica",
+     "nome": "Físico-Química",
+     "temas": [
+      {
+       "id": "quimica.fisico_quimica.termoquimica",
+       "titulo": "Termoquímica",
+       "nivel": "Avançado",
+       "pre_requisitos": [],
+       "conceitos": [
+        "entalpia",
+        "reação exotérmica",
+        "reação endotérmica",
+        "lei de Hess"
+       ]
+      },
+      {
+       "id": "quimica.fisico_quimica.cinetica_quimica",
+       "titulo": "Cinética química",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "quimica.fisico_quimica.termoquimica"
+       ],
+       "conceitos": [
+        "velocidade de reação",
+        "catalisador",
+        "energia de ativação"
+       ]
+      },
+      {
+       "id": "quimica.fisico_quimica.equilibrio_quimico_e_ph",
+       "titulo": "Equilíbrio químico e pH",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "quimica.fisico_quimica.cinetica_quimica"
+       ],
+       "conceitos": [
+        "constante de equilíbrio",
+        "princípio de Le Chatelier",
+        "pH"
+       ]
+      },
+      {
+       "id": "quimica.fisico_quimica.eletroquimica",
+       "titulo": "Eletroquímica",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "quimica.fisico_quimica.equilibrio_quimico_e_ph"
+       ],
+       "conceitos": [
+        "oxirredução",
+        "pilha",
+        "eletrólise"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "quimica.quimica_organica",
+     "nome": "Química Orgânica",
+     "temas": [
+      {
+       "id": "quimica.quimica_organica.introducao_a_quimica_organica",
+       "titulo": "Introdução à química orgânica",
+       "nivel": "Intermediário",
+       "pre_requisitos": [],
+       "conceitos": [
+        "carbono",
+        "cadeia carbônica",
+        "hidrocarboneto"
+       ]
+      },
+      {
+       "id": "quimica.quimica_organica.funcoes_organicas",
+       "titulo": "Funções orgânicas",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "quimica.quimica_organica.introducao_a_quimica_organica"
+       ],
+       "conceitos": [
+        "álcool",
+        "ácido carboxílico",
+        "éster",
+        "amina"
+       ]
+      },
+      {
+       "id": "quimica.quimica_organica.isomeria_e_polimeros",
+       "titulo": "Isomeria e polímeros",
+       "nivel": "Especialista/Aplicado",
+       "pre_requisitos": [
+        "quimica.quimica_organica.funcoes_organicas"
+       ],
+       "conceitos": [
+        "isomeria",
+        "polímero",
+        "monômero"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "biologia",
+   "nome": "Biologia",
+   "icone": "🧬",
+   "cor": "#65a30d",
+   "areas": [
+    {
+     "id": "biologia.citologia",
+     "nome": "Citologia",
+     "temas": [
+      {
+       "id": "biologia.citologia.caracteristicas_dos_seres_vivos",
+       "titulo": "Características dos seres vivos",
+       "nivel": "Fundamentos",
+       "pre_requisitos": [],
+       "conceitos": [
+        "célula",
+        "metabolismo",
+        "reprodução",
+        "evolução"
+       ]
+      },
+      {
+       "id": "biologia.citologia.a_celula",
+       "titulo": "A célula",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "biologia.citologia.caracteristicas_dos_seres_vivos"
+       ],
+       "conceitos": [
+        "membrana plasmática",
+        "citoplasma",
+        "núcleo",
+        "organelas"
+       ]
+      },
+      {
+       "id": "biologia.citologia.metabolismo_energetico",
+       "titulo": "Metabolismo energético",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "biologia.citologia.a_celula"
+       ],
+       "conceitos": [
+        "fotossíntese",
+        "respiração celular",
+        "ATP",
+        "fermentação"
+       ],
+       "licao": true
+      },
+      {
+       "id": "biologia.citologia.divisao_celular",
+       "titulo": "Divisão celular",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "biologia.citologia.metabolismo_energetico"
+       ],
+       "conceitos": [
+        "mitose",
+        "meiose",
+        "cromossomo"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "biologia.genetica_e_evolucao",
+     "nome": "Genética e Evolução",
+     "temas": [
+      {
+       "id": "biologia.genetica_e_evolucao.dna_rna_e_sintese_de_proteinas",
+       "titulo": "DNA, RNA e síntese de proteínas",
+       "nivel": "Intermediário",
+       "pre_requisitos": [],
+       "conceitos": [
+        "DNA",
+        "RNA",
+        "transcrição",
+        "tradução",
+        "código genético"
+       ]
+      },
+      {
+       "id": "biologia.genetica_e_evolucao.genetica_mendeliana",
+       "titulo": "Genética mendeliana",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "biologia.genetica_e_evolucao.dna_rna_e_sintese_de_proteinas"
+       ],
+       "conceitos": [
+        "gene",
+        "alelo",
+        "dominância",
+        "genótipo",
+        "fenótipo"
+       ]
+      },
+      {
+       "id": "biologia.genetica_e_evolucao.evolucao",
+       "titulo": "Evolução",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "biologia.genetica_e_evolucao.genetica_mendeliana"
+       ],
+       "conceitos": [
+        "seleção natural",
+        "adaptação",
+        "especiação",
+        "Darwin"
+       ]
+      },
+      {
+       "id": "biologia.genetica_e_evolucao.biotecnologia",
+       "titulo": "Biotecnologia",
+       "nivel": "Especialista/Aplicado",
+       "pre_requisitos": [
+        "biologia.genetica_e_evolucao.evolucao"
+       ],
+       "conceitos": [
+        "engenharia genética",
+        "transgênico",
+        "CRISPR",
+        "clonagem"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "biologia.seres_vivos",
+     "nome": "Seres Vivos",
+     "temas": [
+      {
+       "id": "biologia.seres_vivos.classificacao_dos_seres_vivos",
+       "titulo": "Classificação dos seres vivos",
+       "nivel": "Básico",
+       "pre_requisitos": [],
+       "conceitos": [
+        "taxonomia",
+        "reino",
+        "domínio",
+        "espécie"
+       ]
+      },
+      {
+       "id": "biologia.seres_vivos.virus_bacterias_e_fungos",
+       "titulo": "Vírus, bactérias e fungos",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "biologia.seres_vivos.classificacao_dos_seres_vivos"
+       ],
+       "conceitos": [
+        "vírus",
+        "bactéria",
+        "fungo",
+        "procarionte"
+       ]
+      },
+      {
+       "id": "biologia.seres_vivos.botanica",
+       "titulo": "Botânica",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "biologia.seres_vivos.virus_bacterias_e_fungos"
+       ],
+       "conceitos": [
+        "briófitas",
+        "pteridófitas",
+        "gimnospermas",
+        "angiospermas"
+       ]
+      },
+      {
+       "id": "biologia.seres_vivos.zoologia",
+       "titulo": "Zoologia",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "biologia.seres_vivos.botanica"
+       ],
+       "conceitos": [
+        "invertebrados",
+        "vertebrados",
+        "simetria"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "biologia.corpo_humano",
+     "nome": "Corpo Humano",
+     "temas": [
+      {
+       "id": "biologia.corpo_humano.sistemas_digestorio_e_respiratorio",
+       "titulo": "Sistemas digestório e respiratório",
+       "nivel": "Básico",
+       "pre_requisitos": [],
+       "conceitos": [
+        "digestão",
+        "enzima",
+        "trocas gasosas"
+       ]
+      },
+      {
+       "id": "biologia.corpo_humano.sistemas_circulatorio_e_imunologico",
+       "titulo": "Sistemas circulatório e imunológico",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "biologia.corpo_humano.sistemas_digestorio_e_respiratorio"
+       ],
+       "conceitos": [
+        "coração",
+        "sangue",
+        "anticorpo",
+        "vacina"
+       ]
+      },
+      {
+       "id": "biologia.corpo_humano.sistema_nervoso_e_endocrino",
+       "titulo": "Sistema nervoso e endócrino",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "biologia.corpo_humano.sistemas_circulatorio_e_imunologico"
+       ],
+       "conceitos": [
+        "neurônio",
+        "sinapse",
+        "hormônio"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "biologia.ecologia",
+     "nome": "Ecologia",
+     "temas": [
+      {
+       "id": "biologia.ecologia.conceitos_de_ecologia",
+       "titulo": "Conceitos de ecologia",
+       "nivel": "Básico",
+       "pre_requisitos": [],
+       "conceitos": [
+        "ecossistema",
+        "população",
+        "comunidade",
+        "nicho"
+       ]
+      },
+      {
+       "id": "biologia.ecologia.cadeias_alimentares_e_ciclos",
+       "titulo": "Cadeias alimentares e ciclos",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "biologia.ecologia.conceitos_de_ecologia"
+       ],
+       "conceitos": [
+        "produtor",
+        "consumidor",
+        "decompositor",
+        "ciclo do carbono"
+       ]
+      },
+      {
+       "id": "biologia.ecologia.impactos_ambientais",
+       "titulo": "Impactos ambientais",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "biologia.ecologia.cadeias_alimentares_e_ciclos"
+       ],
+       "conceitos": [
+        "efeito estufa",
+        "desmatamento",
+        "biodiversidade",
+        "sustentabilidade"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "historia",
+   "nome": "História",
+   "icone": "🏛️",
+   "cor": "#b45309",
+   "areas": [
+    {
+     "id": "historia.antiguidade",
+     "nome": "Antiguidade",
+     "temas": [
+      {
+       "id": "historia.pre_historia",
+       "titulo": "Pré-História",
+       "nivel": "Fundamentos",
+       "pre_requisitos": [],
+       "conceitos": [
+        "Paleolítico",
+        "Neolítico",
+        "revolução agrícola"
+       ]
+      },
+      {
+       "id": "historia.antiguidade.mesopotamia_egito",
+       "titulo": "Mesopotâmia e Egito",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "historia.pre_historia"
+       ],
+       "conceitos": [
+        "civilizações fluviais",
+        "escrita cuneiforme",
+        "faraó"
+       ]
+      },
+      {
+       "id": "historia.antiguidade.grecia",
+       "titulo": "Grécia Antiga",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "historia.antiguidade.mesopotamia_egito"
+       ],
+       "conceitos": [
+        "pólis",
+        "democracia ateniense",
+        "Esparta"
+       ]
+      },
+      {
+       "id": "historia.antiguidade.roma",
+       "titulo": "Roma Antiga",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "historia.antiguidade.grecia"
+       ],
+       "conceitos": [
+        "República",
+        "Império",
+        "patrícios",
+        "plebeus"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "historia.idade_media",
+     "nome": "Idade Média",
+     "temas": [
+      {
+       "id": "historia.idade_media",
+       "titulo": "Feudalismo",
+       "nivel": "Intermediário",
+       "pre_requisitos": [],
+       "conceitos": [
+        "feudo",
+        "suserania",
+        "vassalagem",
+        "servidão"
+       ]
+      },
+      {
+       "id": "historia.idade_media.igreja_e_cultura_medieval",
+       "titulo": "Igreja e cultura medieval",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "historia.idade_media"
+       ],
+       "conceitos": [
+        "cristianismo",
+        "cruzadas",
+        "mosteiros"
+       ]
+      },
+      {
+       "id": "historia.idade_media.isla_e_imperio_bizantino",
+       "titulo": "Islã e Império Bizantino",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "historia.idade_media.igreja_e_cultura_medieval"
+       ],
+       "conceitos": [
+        "Maomé",
+        "califado",
+        "Constantinopla"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "historia.idade_moderna",
+     "nome": "Idade Moderna",
+     "temas": [
+      {
+       "id": "historia.idade_moderna.renascimento_e_reforma",
+       "titulo": "Renascimento e Reforma",
+       "nivel": "Intermediário",
+       "pre_requisitos": [],
+       "conceitos": [
+        "humanismo",
+        "Lutero",
+        "Contrarreforma"
+       ]
+      },
+      {
+       "id": "historia.idade_moderna.grandes_navegacoes",
+       "titulo": "Grandes Navegações",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "historia.idade_moderna.renascimento_e_reforma"
+       ],
+       "conceitos": [
+        "expansão marítima",
+        "mercantilismo",
+        "colonização"
+       ]
+      },
+      {
+       "id": "historia.revolucao_cientifica",
+       "titulo": "Revolução Científica",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "historia.idade_moderna.grandes_navegacoes"
+       ],
+       "conceitos": [
+        "heliocentrismo",
+        "Galileu",
+        "método experimental"
+       ]
+      },
+      {
+       "id": "historia.idade_moderna.absolutismo_e_iluminismo",
+       "titulo": "Absolutismo e Iluminismo",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "historia.revolucao_cientifica"
+       ],
+       "conceitos": [
+        "monarquia absoluta",
+        "Iluminismo",
+        "contrato social"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "historia.idade_contemporanea",
+     "nome": "Idade Contemporânea",
+     "temas": [
+      {
+       "id": "historia.revolucao_francesa",
+       "titulo": "Revolução Francesa",
+       "nivel": "Avançado",
+       "pre_requisitos": [],
+       "conceitos": [
+        "Estados Gerais",
+        "Bastilha",
+        "Terror",
+        "Napoleão"
+       ],
+       "licao": true
+      },
+      {
+       "id": "historia.revolucao_industrial",
+       "titulo": "Revolução Industrial",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "historia.revolucao_francesa"
+       ],
+       "conceitos": [
+        "máquina a vapor",
+        "operariado",
+        "capitalismo industrial"
+       ]
+      },
+      {
+       "id": "historia.idade_contemporanea.imperialismo_e_primeira_guerra_mundial",
+       "titulo": "Imperialismo e Primeira Guerra Mundial",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "historia.revolucao_industrial"
+       ],
+       "conceitos": [
+        "neocolonialismo",
+        "alianças",
+        "guerra de trincheiras"
+       ]
+      },
+      {
+       "id": "historia.idade_contemporanea.entreguerras_e_segunda_guerra_mundial",
+       "titulo": "Entreguerras e Segunda Guerra Mundial",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "historia.idade_contemporanea.imperialismo_e_primeira_guerra_mundial"
+       ],
+       "conceitos": [
+        "crise de 1929",
+        "totalitarismo",
+        "Holocausto"
+       ]
+      },
+      {
+       "id": "historia.idade_contemporanea.guerra_fria",
+       "titulo": "Guerra Fria",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "historia.idade_contemporanea.entreguerras_e_segunda_guerra_mundial"
+       ],
+       "conceitos": [
+        "bipolaridade",
+        "corrida armamentista",
+        "descolonização"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "historia.historia_do_brasil",
+     "nome": "História do Brasil",
+     "temas": [
+      {
+       "id": "historia.historia_do_brasil.brasil_colonia",
+       "titulo": "Brasil Colônia",
+       "nivel": "Básico",
+       "pre_requisitos": [],
+       "conceitos": [
+        "capitanias hereditárias",
+        "ciclo do açúcar",
+        "escravidão"
+       ]
+      },
+      {
+       "id": "historia.historia_do_brasil.independencia_e_imperio",
+       "titulo": "Independência e Império",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "historia.historia_do_brasil.brasil_colonia"
+       ],
+       "conceitos": [
+        "Dom Pedro I",
+        "Período Regencial",
+        "abolição"
+       ]
+      },
+      {
+       "id": "historia.historia_do_brasil.republica_velha_e_era_vargas",
+       "titulo": "República Velha e Era Vargas",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "historia.historia_do_brasil.independencia_e_imperio"
+       ],
+       "conceitos": [
+        "coronelismo",
+        "política do café com leite",
+        "Estado Novo"
+       ]
+      },
+      {
+       "id": "historia.historia_do_brasil.ditadura_militar_e_redemocratizacao",
+       "titulo": "Ditadura militar e redemocratização",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "historia.historia_do_brasil.republica_velha_e_era_vargas"
+       ],
+       "conceitos": [
+        "golpe de 1964",
+        "AI-5",
+        "Diretas Já",
+        "Constituição de 1988"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "geografia",
+   "nome": "Geografia",
+   "icone": "🌍",
+   "cor": "#0d9488",
+   "areas": [
+    {
+     "id": "geografia.cartografia",
+     "nome": "Cartografia",
+     "temas": [
+      {
+       "id": "geografia.cartografia.orientacao_e_coordenadas",
+       "titulo": "Orientação e coordenadas",
+       "nivel": "Fundamentos",
+       "pre_requisitos": [],
+       "conceitos": [
+        "pontos cardeais",
+        "latitude",
+        "longitude",
+        "fuso horário"
+       ]
+      },
+      {
+       "id": "geografia.cartografia.mapas_e_escalas",
+       "titulo": "Mapas e escalas",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "geografia.cartografia.orientacao_e_coordenadas"
+       ],
+       "conceitos": [
+        "escala",
+        "projeção cartográfica",
+        "legenda"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "geografia.geografia_fisica",
+     "nome": "Geografia Física",
+     "temas": [
+      {
+       "id": "geografia.geografia_fisica.estrutura_da_terra_e_relevo",
+       "titulo": "Estrutura da Terra e relevo",
+       "nivel": "Básico",
+       "pre_requisitos": [],
+       "conceitos": [
+        "placas tectônicas",
+        "vulcanismo",
+        "agentes do relevo"
+       ]
+      },
+      {
+       "id": "geografia.geografia_fisica.clima",
+       "titulo": "Clima",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "geografia.geografia_fisica.estrutura_da_terra_e_relevo"
+       ],
+       "conceitos": [
+        "tempo e clima",
+        "massas de ar",
+        "zonas climáticas"
+       ]
+      },
+      {
+       "id": "geografia.geografia_fisica.hidrografia",
+       "titulo": "Hidrografia",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "geografia.geografia_fisica.clima"
+       ],
+       "conceitos": [
+        "bacia hidrográfica",
+        "rio",
+        "aquífero"
+       ]
+      },
+      {
+       "id": "geografia.geografia_fisica.biomas",
+       "titulo": "Biomas",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "geografia.geografia_fisica.hidrografia"
+       ],
+       "conceitos": [
+        "bioma",
+        "Amazônia",
+        "Cerrado",
+        "Caatinga"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "geografia.geografia_humana",
+     "nome": "Geografia Humana",
+     "temas": [
+      {
+       "id": "geografia.geografia_humana.populacao",
+       "titulo": "População",
+       "nivel": "Intermediário",
+       "pre_requisitos": [],
+       "conceitos": [
+        "crescimento demográfico",
+        "pirâmide etária",
+        "migração"
+       ]
+      },
+      {
+       "id": "geografia.geografia_humana.urbanizacao",
+       "titulo": "Urbanização",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "geografia.geografia_humana.populacao"
+       ],
+       "conceitos": [
+        "êxodo rural",
+        "metrópole",
+        "segregação espacial"
+       ]
+      },
+      {
+       "id": "geografia.geografia_humana.espaco_agrario_e_industrial",
+       "titulo": "Espaço agrário e industrial",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "geografia.geografia_humana.urbanizacao"
+       ],
+       "conceitos": [
+        "agronegócio",
+        "reforma agrária",
+        "industrialização"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "geografia.geopolitica",
+     "nome": "Geopolítica",
+     "temas": [
+      {
+       "id": "geografia.geopolitica.globalizacao",
+       "titulo": "Globalização",
+       "nivel": "Avançado",
+       "pre_requisitos": [],
+       "conceitos": [
+        "globalização",
+        "blocos econômicos",
+        "multinacionais"
+       ]
+      },
+      {
+       "id": "geografia.geopolitica.conflitos_e_ordem_mundial",
+       "titulo": "Conflitos e ordem mundial",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "geografia.geopolitica.globalizacao"
+       ],
+       "conceitos": [
+        "geopolítica",
+        "fronteira",
+        "recursos estratégicos"
+       ]
+      },
+      {
+       "id": "geografia.geopolitica.geografia_do_brasil",
+       "titulo": "Geografia do Brasil",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "geografia.geopolitica.conflitos_e_ordem_mundial"
+       ],
+       "conceitos": [
+        "regiões brasileiras",
+        "IBGE",
+        "desigualdade regional"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "filosofia",
+   "nome": "Filosofia",
+   "icone": "🦉",
+   "cor": "#7c3aed",
+   "areas": [
+    {
+     "id": "filosofia.introducao",
+     "nome": "Introdução",
+     "temas": [
+      {
+       "id": "filosofia.o_que_e_filosofia",
+       "titulo": "O que é Filosofia",
+       "nivel": "Fundamentos",
+       "pre_requisitos": [],
+       "conceitos": [
+        "mythos",
+        "logos",
+        "espanto filosófico"
+       ]
+      },
+      {
+       "id": "filosofia.introducao.logica_e_argumentacao",
+       "titulo": "Lógica e argumentação",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "filosofia.o_que_e_filosofia"
+       ],
+       "conceitos": [
+        "premissa",
+        "conclusão",
+        "dedução",
+        "falácia"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "filosofia.filosofia_antiga",
+     "nome": "Filosofia Antiga",
+     "temas": [
+      {
+       "id": "filosofia.origens.pre_socraticos",
+       "titulo": "Pré-socráticos",
+       "nivel": "Básico",
+       "pre_requisitos": [],
+       "conceitos": [
+        "arché",
+        "physis",
+        "Heráclito",
+        "Parmênides"
+       ]
+      },
+      {
+       "id": "filosofia.socrates_platao",
+       "titulo": "Sócrates e Platão",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "filosofia.origens.pre_socraticos"
+       ],
+       "conceitos": [
+        "maiêutica",
+        "mundo das ideias",
+        "alegoria da caverna"
+       ],
+       "licao": true
+      },
+      {
+       "id": "filosofia.aristoteles",
+       "titulo": "Aristóteles",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "filosofia.socrates_platao"
+       ],
+       "conceitos": [
+        "silogismo",
+        "categorias",
+        "ética das virtudes"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "filosofia.medieval_e_moderna",
+     "nome": "Medieval e Moderna",
+     "temas": [
+      {
+       "id": "filosofia.medieval.fe_razao",
+       "titulo": "Fé e razão",
+       "nivel": "Intermediário",
+       "pre_requisitos": [],
+       "conceitos": [
+        "Agostinho",
+        "Tomás de Aquino",
+        "escolástica"
+       ]
+      },
+      {
+       "id": "filosofia.epistemologia.metodo_cientifico",
+       "titulo": "Racionalismo e empirismo",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "filosofia.medieval.fe_razao"
+       ],
+       "conceitos": [
+        "Descartes",
+        "Hume",
+        "dúvida metódica",
+        "experiência"
+       ]
+      },
+      {
+       "id": "filosofia.iluminismo",
+       "titulo": "Iluminismo e Kant",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "filosofia.epistemologia.metodo_cientifico"
+       ],
+       "conceitos": [
+        "esclarecimento",
+        "imperativo categórico",
+        "crítica da razão"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "filosofia.etica_e_politica",
+     "nome": "Ética e Política",
+     "temas": [
+      {
+       "id": "filosofia.etica_e_politica.etica",
+       "titulo": "Ética",
+       "nivel": "Intermediário",
+       "pre_requisitos": [],
+       "conceitos": [
+        "moral",
+        "utilitarismo",
+        "deontologia",
+        "virtude"
+       ]
+      },
+      {
+       "id": "filosofia.etica_e_politica.filosofia_politica",
+       "titulo": "Filosofia política",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "filosofia.etica_e_politica.etica"
+       ],
+       "conceitos": [
+        "contrato social",
+        "Hobbes",
+        "Locke",
+        "Rousseau"
+       ]
+      },
+      {
+       "id": "filosofia.etica.livre_arbitrio",
+       "titulo": "Livre-arbítrio e determinismo",
+       "nivel": "Especialista/Aplicado",
+       "pre_requisitos": [
+        "filosofia.etica_e_politica.filosofia_politica"
+       ],
+       "conceitos": [
+        "livre-arbítrio",
+        "determinismo",
+        "compatibilismo"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "filosofia.contemporanea",
+     "nome": "Contemporânea",
+     "temas": [
+      {
+       "id": "filosofia.contemporanea.existencialismo",
+       "titulo": "Existencialismo",
+       "nivel": "Avançado",
+       "pre_requisitos": [],
+       "conceitos": [
+        "existência precede a essência",
+        "angústia",
+        "Sartre"
+       ]
+      },
+      {
+       "id": "filosofia.contemporanea.filosofia_da_ciencia",
+       "titulo": "Filosofia da ciência",
+       "nivel": "Especialista/Aplicado",
+       "pre_requisitos": [
+        "filosofia.contemporanea.existencialismo"
+       ],
+       "conceitos": [
+        "falseabilidade",
+        "Popper",
+        "paradigma",
+        "Kuhn"
+       ]
+      },
+      {
+       "id": "filosofia.contemporanea.filosofia_da_mente_e_da_tecnologia",
+       "titulo": "Filosofia da mente e da tecnologia",
+       "nivel": "Especialista/Aplicado",
+       "pre_requisitos": [
+        "filosofia.contemporanea.filosofia_da_ciencia"
+       ],
+       "conceitos": [
+        "consciência",
+        "problema mente-corpo",
+        "inteligência artificial"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "sociologia",
+   "nome": "Sociologia",
+   "icone": "👥",
+   "cor": "#db2777",
+   "areas": [
+    {
+     "id": "sociologia.fundamentos",
+     "nome": "Fundamentos",
+     "temas": [
+      {
+       "id": "sociologia.fundamentos.o_que_e_sociologia",
+       "titulo": "O que é Sociologia",
+       "nivel": "Fundamentos",
+       "pre_requisitos": [],
+       "conceitos": [
+        "imaginação sociológica",
+        "fato social",
+        "senso comum"
+       ]
+      },
+      {
+       "id": "sociologia.fundamentos.classicos_durkheim_weber_e_marx",
+       "titulo": "Clássicos: Durkheim, Weber e Marx",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "sociologia.fundamentos.o_que_e_sociologia"
+       ],
+       "conceitos": [
+        "fato social",
+        "ação social",
+        "luta de classes"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "sociologia.temas",
+     "nome": "Temas",
+     "temas": [
+      {
+       "id": "sociologia.temas.cultura_e_identidade",
+       "titulo": "Cultura e identidade",
+       "nivel": "Básico",
+       "pre_requisitos": [],
+       "conceitos": [
+        "cultura",
+        "etnocentrismo",
+        "relativismo cultural"
+       ]
+      },
+      {
+       "id": "sociologia.temas.trabalho_e_sociedade",
+       "titulo": "Trabalho e sociedade",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "sociologia.temas.cultura_e_identidade"
+       ],
+       "conceitos": [
+        "divisão do trabalho",
+        "fordismo",
+        "precarização"
+       ]
+      },
+      {
+       "id": "sociologia.temas.desigualdade_e_estratificacao",
+       "titulo": "Desigualdade e estratificação",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "sociologia.temas.trabalho_e_sociedade"
+       ],
+       "conceitos": [
+        "classe social",
+        "mobilidade social",
+        "desigualdade"
+       ]
+      },
+      {
+       "id": "sociologia.temas.poder_estado_e_cidadania",
+       "titulo": "Poder, Estado e cidadania",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "sociologia.temas.desigualdade_e_estratificacao"
+       ],
+       "conceitos": [
+        "Estado",
+        "democracia",
+        "direitos",
+        "movimentos sociais"
+       ]
+      },
+      {
+       "id": "sociologia.temas.midia_e_sociedade_em_rede",
+       "titulo": "Mídia e sociedade em rede",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "sociologia.temas.poder_estado_e_cidadania"
+       ],
+       "conceitos": [
+        "indústria cultural",
+        "redes sociais",
+        "opinião pública"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "portugues",
+   "nome": "Língua Portuguesa e Literatura",
+   "icone": "📚",
+   "cor": "#ea580c",
+   "areas": [
+    {
+     "id": "portugues.gramatica",
+     "nome": "Gramática",
+     "temas": [
+      {
+       "id": "portugues.gramatica.fonologia_e_ortografia",
+       "titulo": "Fonologia e ortografia",
+       "nivel": "Fundamentos",
+       "pre_requisitos": [],
+       "conceitos": [
+        "fonema",
+        "sílaba",
+        "acentuação",
+        "hífen"
+       ]
+      },
+      {
+       "id": "portugues.gramatica.classes_de_palavras",
+       "titulo": "Classes de palavras",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "portugues.gramatica.fonologia_e_ortografia"
+       ],
+       "conceitos": [
+        "substantivo",
+        "adjetivo",
+        "verbo",
+        "advérbio",
+        "pronome"
+       ]
+      },
+      {
+       "id": "portugues.gramatica.sintaxe_do_periodo_simples",
+       "titulo": "Sintaxe do período simples",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "portugues.gramatica.classes_de_palavras"
+       ],
+       "conceitos": [
+        "sujeito",
+        "predicado",
+        "complementos verbais",
+        "adjunto"
+       ]
+      },
+      {
+       "id": "portugues.gramatica.periodo_composto",
+       "titulo": "Período composto",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "portugues.gramatica.sintaxe_do_periodo_simples"
+       ],
+       "conceitos": [
+        "coordenação",
+        "subordinação",
+        "conjunção"
+       ]
+      },
+      {
+       "id": "portugues.gramatica.concordancia_regencia_e_crase",
+       "titulo": "Concordância, regência e crase",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "portugues.gramatica.periodo_composto"
+       ],
+       "conceitos": [
+        "concordância verbal",
+        "regência",
+        "crase"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "portugues.leitura_e_texto",
+     "nome": "Leitura e Texto",
+     "temas": [
+      {
+       "id": "portugues.leitura_e_texto.interpretacao_de_texto",
+       "titulo": "Interpretação de texto",
+       "nivel": "Básico",
+       "pre_requisitos": [],
+       "conceitos": [
+        "inferência",
+        "tema",
+        "ideia principal"
+       ]
+      },
+      {
+       "id": "portugues.leitura_e_texto.generos_textuais",
+       "titulo": "Gêneros textuais",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "portugues.leitura_e_texto.interpretacao_de_texto"
+       ],
+       "conceitos": [
+        "gênero",
+        "tipo textual",
+        "finalidade comunicativa"
+       ]
+      },
+      {
+       "id": "portugues.leitura_e_texto.figuras_de_linguagem",
+       "titulo": "Figuras de linguagem",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "portugues.leitura_e_texto.generos_textuais"
+       ],
+       "conceitos": [
+        "metáfora",
+        "metonímia",
+        "ironia",
+        "antítese"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "portugues.literatura",
+     "nome": "Literatura",
+     "temas": [
+      {
+       "id": "portugues.literatura.trovadorismo_ao_barroco",
+       "titulo": "Trovadorismo ao Barroco",
+       "nivel": "Intermediário",
+       "pre_requisitos": [],
+       "conceitos": [
+        "cantigas",
+        "Camões",
+        "Gregório de Matos"
+       ]
+      },
+      {
+       "id": "portugues.literatura.romantismo_e_realismo",
+       "titulo": "Romantismo e Realismo",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "portugues.literatura.trovadorismo_ao_barroco"
+       ],
+       "conceitos": [
+        "José de Alencar",
+        "Machado de Assis",
+        "idealização"
+       ]
+      },
+      {
+       "id": "portugues.literatura.modernismo_brasileiro",
+       "titulo": "Modernismo brasileiro",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "portugues.literatura.romantismo_e_realismo"
+       ],
+       "conceitos": [
+        "Semana de 22",
+        "antropofagia",
+        "Drummond"
+       ]
+      },
+      {
+       "id": "portugues.literatura.literatura_contemporanea",
+       "titulo": "Literatura contemporânea",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "portugues.literatura.modernismo_brasileiro"
+       ],
+       "conceitos": [
+        "pós-modernismo",
+        "Clarice Lispector",
+        "Guimarães Rosa"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "linguas",
+   "nome": "Línguas Estrangeiras",
+   "icone": "🗣️",
+   "cor": "#4f46e5",
+   "areas": [
+    {
+     "id": "linguas.ingles",
+     "nome": "Inglês",
+     "temas": [
+      {
+       "id": "linguas.ingles.ingles_vocabulario_essencial_e_verb_to_be",
+       "titulo": "Inglês: vocabulário essencial e verb to be",
+       "nivel": "Fundamentos",
+       "pre_requisitos": [],
+       "conceitos": [
+        "verb to be",
+        "pronouns",
+        "greetings"
+       ]
+      },
+      {
+       "id": "linguas.ingles.ingles_tempos_verbais_presentes_e_passados",
+       "titulo": "Inglês: tempos verbais presentes e passados",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "linguas.ingles.ingles_vocabulario_essencial_e_verb_to_be"
+       ],
+       "conceitos": [
+        "simple present",
+        "present continuous",
+        "simple past"
+       ]
+      },
+      {
+       "id": "linguas.ingles.ingles_futuro_modais_e_condicionais",
+       "titulo": "Inglês: futuro, modais e condicionais",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "linguas.ingles.ingles_tempos_verbais_presentes_e_passados"
+       ],
+       "conceitos": [
+        "will",
+        "going to",
+        "modal verbs",
+        "conditionals"
+       ]
+      },
+      {
+       "id": "linguas.ingles.ingles_leitura_e_escrita_academica",
+       "titulo": "Inglês: leitura e escrita acadêmica",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "linguas.ingles.ingles_futuro_modais_e_condicionais"
+       ],
+       "conceitos": [
+        "reading strategies",
+        "cognates",
+        "linking words"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "linguas.espanhol",
+     "nome": "Espanhol",
+     "temas": [
+      {
+       "id": "linguas.espanhol.espanhol_primeiros_passos",
+       "titulo": "Espanhol: primeiros passos",
+       "nivel": "Fundamentos",
+       "pre_requisitos": [],
+       "conceitos": [
+        "saludos",
+        "artículos",
+        "verbo ser y estar"
+       ]
+      },
+      {
+       "id": "linguas.espanhol.espanhol_tempos_verbais",
+       "titulo": "Espanhol: tempos verbais",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "linguas.espanhol.espanhol_primeiros_passos"
+       ],
+       "conceitos": [
+        "presente",
+        "pretérito indefinido",
+        "futuro"
+       ]
+      },
+      {
+       "id": "linguas.espanhol.espanhol_falsos_cognatos_e_leitura",
+       "titulo": "Espanhol: falsos cognatos e leitura",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "linguas.espanhol.espanhol_tempos_verbais"
+       ],
+       "conceitos": [
+        "falsos amigos",
+        "heterosemánticos",
+        "interpretación"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "artes",
+   "nome": "Artes",
+   "icone": "🎨",
+   "cor": "#c026d3",
+   "areas": [
+    {
+     "id": "artes.linguagens",
+     "nome": "Linguagens",
+     "temas": [
+      {
+       "id": "artes.linguagens.elementos_da_linguagem_visual",
+       "titulo": "Elementos da linguagem visual",
+       "nivel": "Fundamentos",
+       "pre_requisitos": [],
+       "conceitos": [
+        "ponto",
+        "linha",
+        "cor",
+        "forma",
+        "composição"
+       ]
+      },
+      {
+       "id": "artes.linguagens.musica_elementos_e_historia",
+       "titulo": "Música: elementos e história",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "artes.linguagens.elementos_da_linguagem_visual"
+       ],
+       "conceitos": [
+        "ritmo",
+        "melodia",
+        "harmonia",
+        "timbre"
+       ]
+      },
+      {
+       "id": "artes.linguagens.teatro_e_danca",
+       "titulo": "Teatro e dança",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "artes.linguagens.musica_elementos_e_historia"
+       ],
+       "conceitos": [
+        "dramaturgia",
+        "encenação",
+        "expressão corporal"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "artes.historia_da_arte",
+     "nome": "História da Arte",
+     "temas": [
+      {
+       "id": "artes.historia_da_arte.arte_antiga_e_medieval",
+       "titulo": "Arte antiga e medieval",
+       "nivel": "Básico",
+       "pre_requisitos": [],
+       "conceitos": [
+        "arte rupestre",
+        "arte grega",
+        "arte gótica"
+       ]
+      },
+      {
+       "id": "artes.historia_da_arte.renascimento_e_barroco",
+       "titulo": "Renascimento e Barroco",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "artes.historia_da_arte.arte_antiga_e_medieval"
+       ],
+       "conceitos": [
+        "perspectiva",
+        "Leonardo da Vinci",
+        "Caravaggio",
+        "Aleijadinho"
+       ]
+      },
+      {
+       "id": "artes.historia_da_arte.vanguardas_europeias",
+       "titulo": "Vanguardas europeias",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "artes.historia_da_arte.renascimento_e_barroco"
+       ],
+       "conceitos": [
+        "impressionismo",
+        "cubismo",
+        "surrealismo"
+       ]
+      },
+      {
+       "id": "artes.historia_da_arte.arte_brasileira",
+       "titulo": "Arte brasileira",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "artes.historia_da_arte.vanguardas_europeias"
+       ],
+       "conceitos": [
+        "arte indígena",
+        "modernismo",
+        "Tarsila do Amaral"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "financas",
+   "nome": "Educação Financeira",
+   "icone": "💰",
+   "cor": "#ca8a04",
+   "areas": [
+    {
+     "id": "financas.financas_pessoais",
+     "nome": "Finanças Pessoais",
+     "temas": [
+      {
+       "id": "financas.financas_pessoais.orcamento_pessoal",
+       "titulo": "Orçamento pessoal",
+       "nivel": "Fundamentos",
+       "pre_requisitos": [],
+       "conceitos": [
+        "receita",
+        "despesa",
+        "orçamento",
+        "reserva de emergência"
+       ]
+      },
+      {
+       "id": "financas.financas_pessoais.juros_simples_e_compostos",
+       "titulo": "Juros simples e compostos",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "financas.financas_pessoais.orcamento_pessoal"
+       ],
+       "conceitos": [
+        "capital",
+        "taxa",
+        "montante",
+        "juros compostos"
+       ],
+       "licao": true
+      },
+      {
+       "id": "financas.financas_pessoais.credito_e_endividamento",
+       "titulo": "Crédito e endividamento",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "financas.financas_pessoais.juros_simples_e_compostos"
+       ],
+       "conceitos": [
+        "cartão de crédito",
+        "CET",
+        "dívida",
+        "score"
+       ]
+      },
+      {
+       "id": "financas.financas_pessoais.inflacao_e_poder_de_compra",
+       "titulo": "Inflação e poder de compra",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "financas.financas_pessoais.credito_e_endividamento"
+       ],
+       "conceitos": [
+        "inflação",
+        "IPCA",
+        "taxa real"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "financas.investimentos",
+     "nome": "Investimentos",
+     "temas": [
+      {
+       "id": "financas.investimentos.renda_fixa",
+       "titulo": "Renda fixa",
+       "nivel": "Intermediário",
+       "pre_requisitos": [],
+       "conceitos": [
+        "Tesouro Direto",
+        "CDB",
+        "Selic",
+        "liquidez"
+       ]
+      },
+      {
+       "id": "financas.investimentos.renda_variavel",
+       "titulo": "Renda variável",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "financas.investimentos.renda_fixa"
+       ],
+       "conceitos": [
+        "ação",
+        "dividendo",
+        "risco",
+        "diversificação"
+       ]
+      },
+      {
+       "id": "financas.investimentos.planejamento_de_longo_prazo",
+       "titulo": "Planejamento de longo prazo",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "financas.investimentos.renda_variavel"
+       ],
+       "conceitos": [
+        "aposentadoria",
+        "previdência",
+        "metas financeiras"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "programacao",
+   "nome": "Lógica e Programação",
+   "icone": "💻",
+   "cor": "#334155",
+   "areas": [
+    {
+     "id": "programacao.logica",
+     "nome": "Lógica",
+     "temas": [
+      {
+       "id": "programacao.logica.logica_proposicional",
+       "titulo": "Lógica proposicional",
+       "nivel": "Básico",
+       "pre_requisitos": [],
+       "conceitos": [
+        "proposição",
+        "conectivo",
+        "tabela-verdade"
+       ]
+      },
+      {
+       "id": "programacao.logica.pensamento_computacional",
+       "titulo": "Pensamento computacional",
+       "nivel": "Fundamentos",
+       "pre_requisitos": [
+        "programacao.logica.logica_proposicional"
+       ],
+       "conceitos": [
+        "decomposição",
+        "padrão",
+        "abstração",
+        "algoritmo"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "programacao.programacao",
+     "nome": "Programação",
+     "temas": [
+      {
+       "id": "programacao.programacao.variaveis_tipos_e_operadores",
+       "titulo": "Variáveis, tipos e operadores",
+       "nivel": "Básico",
+       "pre_requisitos": [],
+       "conceitos": [
+        "variável",
+        "tipo de dado",
+        "operador"
+       ]
+      },
+      {
+       "id": "programacao.programacao.estruturas_de_controle",
+       "titulo": "Estruturas de controle",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "programacao.programacao.variaveis_tipos_e_operadores"
+       ],
+       "conceitos": [
+        "condicional",
+        "laço de repetição",
+        "fluxo"
+       ]
+      },
+      {
+       "id": "programacao.programacao.funcoes_e_modularizacao",
+       "titulo": "Funções e modularização",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "programacao.programacao.estruturas_de_controle"
+       ],
+       "conceitos": [
+        "função",
+        "parâmetro",
+        "retorno",
+        "escopo"
+       ]
+      },
+      {
+       "id": "programacao.programacao.estruturas_de_dados",
+       "titulo": "Estruturas de dados",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "programacao.programacao.funcoes_e_modularizacao"
+       ],
+       "conceitos": [
+        "lista",
+        "dicionário",
+        "pilha",
+        "fila"
+       ]
+      },
+      {
+       "id": "programacao.programacao.algoritmos_de_busca_e_ordenacao",
+       "titulo": "Algoritmos de busca e ordenação",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "programacao.programacao.estruturas_de_dados"
+       ],
+       "conceitos": [
+        "busca binária",
+        "ordenação",
+        "complexidade"
+       ]
+      },
+      {
+       "id": "programacao.programacao.programacao_orientada_a_objetos",
+       "titulo": "Programação orientada a objetos",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "programacao.programacao.algoritmos_de_busca_e_ordenacao"
+       ],
+       "conceitos": [
+        "classe",
+        "objeto",
+        "herança",
+        "encapsulamento"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "programacao.computacao",
+     "nome": "Computação",
+     "temas": [
+      {
+       "id": "programacao.computacao.bancos_de_dados_e_sql",
+       "titulo": "Bancos de dados e SQL",
+       "nivel": "Avançado",
+       "pre_requisitos": [],
+       "conceitos": [
+        "tabela",
+        "consulta",
+        "chave primária",
+        "junção"
+       ]
+      },
+      {
+       "id": "programacao.computacao.redes_e_internet",
+       "titulo": "Redes e internet",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "programacao.computacao.bancos_de_dados_e_sql"
+       ],
+       "conceitos": [
+        "protocolo",
+        "IP",
+        "HTTP",
+        "DNS"
+       ]
+      },
+      {
+       "id": "programacao.computacao.inteligencia_artificial_e_aprendizado_de_maquina",
+       "titulo": "Inteligência artificial e aprendizado de máquina",
+       "nivel": "Especialista/Aplicado",
+       "pre_requisitos": [
+        "programacao.computacao.redes_e_internet"
+       ],
+       "conceitos": [
+        "modelo",
+        "treino",
+        "dados",
+        "generalização"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "id": "redacao",
+   "nome": "Redação",
+   "icone": "✍️",
+   "cor": "#0369a1",
+   "areas": [
+    {
+     "id": "redacao.escrita",
+     "nome": "Escrita",
+     "temas": [
+      {
+       "id": "redacao.escrita.estrutura_do_texto_dissertativo_argumentativo",
+       "titulo": "Estrutura do texto dissertativo-argumentativo",
+       "nivel": "Básico",
+       "pre_requisitos": [],
+       "conceitos": [
+        "tese",
+        "argumento",
+        "introdução",
+        "conclusão"
+       ]
+      },
+      {
+       "id": "redacao.escrita.coesao_e_coerencia",
+       "titulo": "Coesão e coerência",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "redacao.escrita.estrutura_do_texto_dissertativo_argumentativo"
+       ],
+       "conceitos": [
+        "conectivo",
+        "referenciação",
+        "progressão temática"
+       ]
+      },
+      {
+       "id": "redacao.escrita.estrategias_de_argumentacao",
+       "titulo": "Estratégias de argumentação",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "redacao.escrita.coesao_e_coerencia"
+       ],
+       "conceitos": [
+        "argumento de autoridade",
+        "exemplificação",
+        "dados",
+        "causa e consequência"
+       ]
+      },
+      {
+       "id": "redacao.escrita.proposta_de_intervencao",
+       "titulo": "Proposta de intervenção",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "redacao.escrita.estrategias_de_argumentacao"
+       ],
+       "conceitos": [
+        "agente",
+        "ação",
+        "meio",
+        "finalidade",
+        "detalhamento"
+       ]
+      },
+      {
+       "id": "redacao.escrita.redacao_do_enem_competencias",
+       "titulo": "Redação do ENEM: competências",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "redacao.escrita.proposta_de_intervencao"
+       ],
+       "conceitos": [
+        "competências",
+        "norma culta",
+        "repertório sociocultural"
+       ]
+      }
+     ]
+    }
+   ]
+  }
+ ]
+}

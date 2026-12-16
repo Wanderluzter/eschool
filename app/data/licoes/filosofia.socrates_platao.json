@@ -1,0 +1,60 @@
+{
+  "id": "filosofia.socrates_platao",
+  "titulo": "Sócrates e Platão",
+  "resumo": "Sócrates (c. 470-399 a.C.) mudou o foco da filosofia da natureza para o ser humano e a ética, com um método de perguntas. Seu discípulo Platão (c. 428-348 a.C.) construiu um sistema em que o verdadeiro conhecimento é das Ideias, que estão além do mundo sensível.",
+  "fonte": "curada",
+  "secoes": [
+    {
+      "titulo": "Sócrates: o filósofo que não escreveu",
+      "conteudo": "Sócrates viveu em Atenas no auge da democracia. Não deixou nenhum texto; o conhecemos sobretudo pelos diálogos de **Platão**, pelos escritos de **Xenofonte** e pela comédia *As Nuvens*, de Aristófanes. Isso cria o \"problema socrático\": é difícil separar o Sócrates histórico do personagem de Platão.\n\nEle dizia que o oráculo de Delfos o apontara como o mais sábio dos homens. Intrigado, interrogou políticos, poetas e artesãos e concluiu que a diferença é que **ele sabia que não sabia** (a famosa \"só sei que nada sei\" é uma síntese posterior dessa ideia)."
+    },
+    {
+      "titulo": "O método socrático",
+      "conteudo": "O método tinha dois momentos:\n1. **Ironia (refutação, *elenchos*)**: Sócrates fingia não saber e fazia perguntas até que o interlocutor caísse em contradição e percebesse que não sabia o que pensava saber.\n2. **Maiêutica** (\"arte do parto\"): por novas perguntas, ajudava o interlocutor a \"dar à luz\" ideias mais consistentes, buscando a **definição** universal de conceitos como justiça, coragem e virtude.\n\nPara Sócrates, **virtude é conhecimento**: quem sabe o que é o bem age bem, e o mal vem da ignorância. Daí o lema \"**conhece-te a ti mesmo**\" e a frase da *Apologia*: \"uma vida sem exame não vale a pena ser vivida\"."
+    },
+    {
+      "titulo": "Julgamento e morte",
+      "conteudo": "Em 399 a.C., Sócrates foi acusado de **não reconhecer os deuses da cidade e corromper a juventude**. Condenado à morte, recusou fugir, por coerência com seu respeito às leis de Atenas, e bebeu cicuta. Platão narra o julgamento na *Apologia* e a morte no *Fédon*. O episódio marcou Platão e alimentou sua desconfiança da democracia ateniense."
+    },
+    {
+      "titulo": "Platão: a teoria das Ideias",
+      "conteudo": "Platão fundou a **Academia** em Atenas e escreveu diálogos, quase sempre com Sócrates como personagem principal.\n\nPara ele há **dois mundos** (ou planos de realidade):\n- **Mundo sensível**: o que percebemos pelos sentidos; mutável, imperfeito, cópia. Dele só temos **opinião (*doxa*)**.\n- **Mundo inteligível (das Ideias ou Formas)**: modelos eternos e perfeitos, como a Ideia de Justiça ou do Triângulo. Deles temos **conhecimento verdadeiro (*episteme*)**, alcançado pela razão.\n\nUm triângulo desenhado no papel é imperfeito; ainda assim reconhecemos nele o triângulo porque a razão conhece a Forma. A Ideia mais alta é o **Bem**.\n\nPlatão também defendia a **reminiscência (anamnese)**: a alma já contemplou as Ideias antes de nascer, e conhecer é lembrar."
+    },
+    {
+      "titulo": "A alegoria da caverna",
+      "conteudo": "No livro VII de *A República*, prisioneiros acorrentados no fundo de uma caverna veem apenas sombras projetadas na parede e as tomam pela realidade. Um deles é libertado, sobe com dor até a saída, se acostuma à luz e finalmente vê o Sol. Ao voltar para libertar os outros, é ridicularizado e ameaçado.\n\nLeitura:\n- Caverna e sombras: o mundo sensível e as opiniões.\n- Saída e Sol: o mundo das Ideias e a Ideia do Bem.\n- A subida dolorosa: a educação filosófica.\n- O retorno e a ameaça: o papel do filósofo na cidade, e uma alusão à morte de Sócrates."
+    },
+    {
+      "titulo": "Política em A República",
+      "conteudo": "Platão propõe uma cidade justa com três classes, espelhando as três partes da alma:\n- **Governantes (filósofos)**: razão.\n- **Guardiões (guerreiros)**: ânimo, coragem.\n- **Produtores**: desejos, apetites.\n\nA **justiça** é cada parte cumprir sua função em harmonia. Daí a ideia do **rei-filósofo**: deve governar quem conhece o Bem. É uma proposta claramente antidemocrática, e críticos como Karl Popper a acusaram de autoritária. Avaliá-la exige entender o contexto (a crise de Atenas, a morte de Sócrates) sem deixar de examiná-la criticamente."
+    }
+  ],
+  "conceitos": [
+    { "termo": "maiêutica", "definicao": "Parte do método socrático em que perguntas ajudam o interlocutor a dar à luz ideias mais consistentes." },
+    { "termo": "ironia socrática", "definicao": "Momento de refutação em que Sócrates, fingindo ignorância, expõe as contradições do interlocutor." },
+    { "termo": "virtude como conhecimento", "definicao": "Tese socrática de que quem conhece o bem age bem; o erro moral vem da ignorância." },
+    { "termo": "mundo das ideias", "definicao": "Para Platão, plano das Formas eternas e perfeitas, conhecidas pela razão." },
+    { "termo": "doxa e episteme", "definicao": "Opinião baseada nos sentidos versus conhecimento verdadeiro baseado na razão." },
+    { "termo": "alegoria da caverna", "definicao": "Narrativa de A República sobre a passagem da ignorância ao conhecimento pela educação filosófica." },
+    { "termo": "reminiscência", "definicao": "Tese platônica de que conhecer é lembrar as Ideias contempladas pela alma antes do nascimento." }
+  ],
+  "erros_comuns": [
+    "Atribuir a Sócrates textos escritos por ele mesmo. Ele não escreveu nada.",
+    "Tratar a maiêutica como \"dar a resposta pronta\"; ela é justamente fazer o outro chegar à ideia.",
+    "Achar que para Platão o mundo sensível não existe. Ele existe, mas é cópia imperfeita e só gera opinião.",
+    "Ver o rei-filósofo como defesa da democracia."
+  ],
+  "conexoes": ["Pré-socráticos", "Aristóteles (crítica à teoria das Ideias)", "História: Grécia Antiga e democracia ateniense", "Matemática: o ideal de objetos perfeitos"],
+  "para_aprofundar": ["Platão. Apologia de Sócrates", "Platão. A República, livro VII", "Chaui, M. Introdução à História da Filosofia, vol. 1"],
+  "questoes": [
+    { "tipo": "multipla_escolha", "enunciado": "Por que conhecemos Sócrates principalmente por outros autores?", "opcoes": ["Porque seus livros foram queimados após sua morte", "Porque ele não deixou nada escrito", "Porque escrevia apenas em versos", "Porque seus textos foram proibidos em Atenas"], "correta": 1, "explicacao": "Sócrates praticava a filosofia oralmente; o conhecemos por Platão, Xenofonte e Aristófanes.", "conceitos": ["ironia socrática"], "bloom": "lembrar", "dificuldade": 1 },
+    { "tipo": "verdadeiro_falso", "enunciado": "Na maiêutica, Sócrates entrega a definição correta logo no início para poupar tempo do interlocutor.", "resposta": false, "explicacao": "A maiêutica consiste em fazer o interlocutor chegar à ideia por meio de perguntas.", "conceitos": ["maiêutica"], "bloom": "compreender", "dificuldade": 1 },
+    { "tipo": "multipla_escolha", "enunciado": "Na alegoria da caverna, as sombras na parede representam:", "opcoes": ["As Ideias perfeitas", "O conhecimento verdadeiro", "As aparências do mundo sensível e as opiniões", "Os filósofos"], "correta": 2, "explicacao": "As sombras são o que os prisioneiros tomam por real: aparências e opinião (doxa).", "conceitos": ["alegoria da caverna", "doxa e episteme"], "bloom": "compreender", "dificuldade": 2 },
+    { "tipo": "resposta_curta", "enunciado": "Como se chama, em grego, o conhecimento verdadeiro que Platão opõe à opinião (doxa)?", "resposta_esperada": "episteme", "aceitas": ["epistéme", "epistême"], "explicacao": "Episteme é o conhecimento racional das Ideias.", "conceitos": ["doxa e episteme"], "bloom": "lembrar", "dificuldade": 2 },
+    { "tipo": "multipla_resposta", "enunciado": "Marque as teses que pertencem a Platão.", "opcoes": ["Conhecer é lembrar (reminiscência)", "As Ideias são eternas e perfeitas", "Só conhecemos pelos sentidos", "Deve governar quem conhece o Bem"], "corretas": [0, 1, 3], "explicacao": "Platão desconfia dos sentidos; o conhecimento vem da razão.", "conceitos": ["mundo das ideias", "reminiscência"], "bloom": "compreender", "dificuldade": 3 },
+    { "tipo": "multipla_escolha", "enunciado": "Se \"virtude é conhecimento\", como Sócrates explicaria alguém que age de forma injusta?", "opcoes": ["A pessoa é naturalmente má", "A pessoa não sabe realmente o que é o bem", "A pessoa foi punida pelos deuses", "A injustiça não existe"], "correta": 1, "explicacao": "Para Sócrates, o erro moral nasce da ignorância.", "conceitos": ["virtude como conhecimento"], "bloom": "aplicar", "dificuldade": 3 },
+    { "tipo": "multipla_escolha", "enunciado": "Um triângulo desenhado no quadro tem lados tortos, mas todos o reconhecem como triângulo. Como Platão explicaria isso?", "opcoes": ["Pela convenção da linguagem", "Porque a razão conhece a Forma perfeita do triângulo, da qual o desenho é cópia", "Porque os sentidos são infalíveis", "Porque o professor disse que é um triângulo"], "correta": 1, "explicacao": "O objeto sensível participa imperfeitamente da Ideia, que a razão conhece.", "conceitos": ["mundo das ideias"], "bloom": "aplicar", "dificuldade": 3 },
+    { "tipo": "dissertativa", "enunciado": "Interprete a alegoria da caverna relacionando seus elementos (prisioneiros, sombras, saída, Sol e retorno) com a teoria do conhecimento de Platão.", "resposta_esperada": "Os prisioneiros representam as pessoas presas às aparências; as sombras, o mundo sensível e a opinião (doxa). A saída da caverna, dolorosa, é a educação filosófica que leva da opinião ao conhecimento racional (episteme). O mundo exterior representa o mundo inteligível das Ideias, e o Sol, a Ideia do Bem, que torna tudo cognoscível. O retorno do liberto mostra o dever do filósofo de educar os outros e o risco que corre, numa alusão à morte de Sócrates.", "rubrica": [ { "criterio": "Associa sombras/caverna ao mundo sensível e à doxa", "peso": 2 }, { "criterio": "Associa saída, mundo exterior e Sol ao inteligível, à episteme e ao Bem", "peso": 2 }, { "criterio": "Interpreta o retorno (papel do filósofo, risco, Sócrates)", "peso": 1 } ], "explicacao": "Cada elemento da alegoria corresponde a um grau do conhecimento.", "conceitos": ["alegoria da caverna", "doxa e episteme", "mundo das ideias"], "bloom": "analisar", "dificuldade": 3 },
+    { "tipo": "dissertativa", "enunciado": "Avalie a proposta platônica do rei-filósofo: apresente um argumento a favor e uma objeção forte, e conclua com sua posição.", "resposta_esperada": "A favor: governar exige saber, e quem conhece o Bem e não busca riqueza ou poder pessoal decidiria melhor que governantes escolhidos por popularidade, um problema que Platão viu na democracia que condenou Sócrates. Objeção: quem decide quem é sábio? A proposta concentra poder sem controle, exclui a maioria das decisões e pode justificar autoritarismo (crítica de Popper); além disso, conhecimento não garante virtude na prática. A conclusão deve se apoiar nesses argumentos.", "rubrica": [ { "criterio": "Apresenta um argumento a favor coerente com Platão", "peso": 1 }, { "criterio": "Apresenta uma objeção forte e bem explicada", "peso": 2 }, { "criterio": "Conclui com posição própria fundamentada", "peso": 1 } ], "explicacao": "O exercício é de avaliação: pesar argumentos dos dois lados.", "conceitos": ["virtude como conhecimento"], "bloom": "avaliar", "dificuldade": 5 }
+  ]
+}
