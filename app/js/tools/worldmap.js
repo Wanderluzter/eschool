@@ -1,5 +1,5 @@
 // Ferramenta: Mapa Mundi navegável (Seção 10.5 da spec).
-// Nota de produto (Seção 10.6): a versão 3D com filtro de época é visão de futuro, não implementada aqui.
+// A versão 3D com linha do tempo (Seção 10.6) fica na aba Globo (js/globo/view.js).
 (function () {
   function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
@@ -15,7 +15,7 @@
       <div class="page-header">
         <a class="back-link" href="#/ferramentas">← Voltar às ferramentas</a>
         <h1>🗺️ Mapa Mundi</h1>
-        <p class="page-subtitle">Clique em um país no mapa ou busque na lista. <em>Visão de futuro (ainda não implementada): mapa em 3D com filtro de época histórica.</em></p>
+        <p class="page-subtitle">Clique em um país no mapa ou busque na lista. Para ver o planeta em 3D ao longo da história, abra o <a href="#/globo">Globo</a>.</p>
       </div>
       <div class="worldmap-wrap">
         <div class="worldmap-svg-holder" id="worldmap-svg-holder">Carregando mapa…</div>

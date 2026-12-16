@@ -92,7 +92,7 @@
         <a class="tool-card" href="#/ferramentas/tabela-periodica">🧪<span>Tabela Periódica</span></a>
       </div>
       <div class="page-note">
-        <p><strong>Visão de futuro:</strong> mapa mundi renderizado em 3D com filtro de época histórica (ver documentação do projeto, Seção 10.6). Ainda não implementado neste protótipo.</p>
+        <p><strong>Novo:</strong> o <a href="#/globo">Globo da história</a> mostra o planeta em 3D com uma linha do tempo, da formação da Terra até hoje (Seção 10.6 da especificação).</p>
       </div>
     `;
   }
@@ -119,7 +119,7 @@
           <li>Escrever lições curadas para mais temas e ampliar os bancos de perguntas.</li>
           <li>Diagnóstico inicial por matéria (um teste que percorre vários temas).</li>
           <li>Sincronização do progresso entre dispositivos.</li>
-          <li>Mapa mundi 3D com filtro de época histórica.</li>
+          <li>Globo da história: fronteiras antes de 3400 a.C. (continentes em movimento) e mais eventos locais.</li>
         </ul>
         <p>A especificação do produto está em <code>spec-projeto-aprendizado-agentes.md</code>.</p>
       </div>
@@ -172,6 +172,10 @@
     } else if (parts[0] === 'ferramentas' && parts[1] === 'tabela-periodica') {
       setActiveNav('ferramentas');
       window.Eschool.tools.periodic.render(view);
+    } else if (parts[0] === 'globo') {
+      setActiveNav('globo');
+      renderLoading();
+      window.Eschool.globo.render(view, parts[1] !== undefined ? Number(parts[1]) : undefined);
     } else if (parts[0] === 'sobre') {
       renderSobre();
     } else {
