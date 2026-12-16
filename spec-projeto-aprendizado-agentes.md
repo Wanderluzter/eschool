@@ -258,6 +258,8 @@ Mapa mundi renderizado em 3D do planeta, com um filtro de tempo/idade que altera
 
 **Primeira versão (aba Globo):** globo ortográfico em canvas (d3-geo), linha do tempo arrastável da formação da Terra até 2024 (escala logarítmica no tempo profundo e linear na história), fronteiras históricas do Cliopatria (CC BY 4.0) de 3400 a.C. a 2024, eras do planeta, panoramas por continente e cerca de 215 eventos com lugar no mapa. Onde não há registro, a IA descreve o lugar e a época, marcada como texto da IA.
 
+**Segunda versão (16/12/2026):** a página inteira é o render 3D, com a linha do tempo flutuando embaixo e um bloco só de texto à direita. Filtro por continente, nomes dos oceanos e uma ficha ao clicar em Estado, país, oceano, continente, evento ou planeta, com bandeira, população e PIB (Banco Mundial, de 1960 em diante), dados de hoje e, com a chave da OpenRouter, clima, população, fauna, flora, economia, governo e política da época, gerados por IA e marcados como tal. Modo Sistema Solar heliocêntrico, com órbitas keplerianas do JPL (1800–2050), distâncias comprimidas e fichas dos planetas com dados da NASA.
+
 **Próximas versões:** continentes na posição da época (paleogeografia), relevo e textura em WebGL, mais eventos locais (Wikidata) e povos sem Estado.
 
 ### 10.7 Objetivo final
@@ -290,7 +292,7 @@ A plataforma deve se tornar a **Enciclopédia definitiva do conhecimento acadêm
 | Ferramentas: calculadora | ✅ Feito |
 | Ferramentas: mapa mundi (2D navegável) | ✅ Feito |
 | Ferramentas: tabela periódica interativa | ✅ Feito |
-| Mapa mundi 3D com filtro de época | ✅ Primeira versão (aba Globo, Seção 10.6) |
+| Mapa mundi 3D com filtro de época | ✅ Segunda versão (aba Globo, Seção 10.6): tela cheia, filtros, oceanos, fichas e Sistema Solar |
 | Demais áreas (Física, Química, Biologia, Geografia, Sociologia, Línguas, Artes, etc.) | ⏳ Não implementado — próximo passo natural de expansão |
 | Diagnóstico inicial adaptativo, revisão espaçada, analytics de progresso | ⏳ Não implementado — protótipo atual foca em conteúdo + chat + ferramentas |
 

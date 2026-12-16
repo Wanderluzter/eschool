@@ -1,36 +1,46 @@
-// Aba "Globo": o planeta em 3D (projeção ortográfica em canvas, com d3-geo) e uma linha do tempo
-// arrastável, da formação da Terra até hoje. Para cada ano mostra, do macro ao micro: a era do planeta,
-// o panorama de cada continente, as entidades políticas com fronteiras (Cliopatria, de 3400 a.C. a 2024)
-// e os eventos com lugar no mapa. Onde não há registro, a IA (OpenRouter) pode descrever o lugar e a época.
+// Aba "Globo": a página inteira é o render 3D (o planeta, ou o Sistema Solar), com a linha do tempo
+// flutuando embaixo e um bloco de texto à direita. Clicar num Estado, país, oceano, continente, evento ou
+// planeta abre uma ficha com dados (Banco Mundial, NASA, textos do Eschool) e, com a chave da OpenRouter,
+// clima, população, fauna, flora, economia, governo e política daquele lugar naquela época, gerados por IA.
 (function () {
   const E = () => window.Eschool;
   const esc = s => E().md.esc(s);
   const LS_IA = 'eschool.globo.ia';
   const LS_ANO = 'eschool.globo.ano';
+  const LS_OCEANOS = 'eschool.globo.oceanos';
+  const RAIO_TERRA_KM = 6371;
+
+  let nomes = { nome: n => String(n || '').replace(/^\((.*)\)$/, '$1'), paisPt: p => (p && p.name) || '' };
+  const limparNome = n => nomes.nome(n);
 
   let dadosPromise = null;
   function carregarDados() {
     if (!dadosPromise) {
+      const json = url => fetch(url).then(r => { if (!r.ok) throw new Error(url); return r.json(); });
       dadosPromise = Promise.all([
-        fetch('data/historia/fronteiras.json').then(r => r.json()),
-        fetch('data/historia/eras.json').then(r => r.json()),
-        fetch('data/historia/eventos.json').then(r => r.json()),
-        fetch('data/historia/land-110m.json').then(r => r.json()),
-        fetch('data/historia/countries-110m.json').then(r => r.json()),
-      ]).then(([fronteiras, eras, eventos, land, paises]) => {
+        json('data/historia/fronteiras.json'), json('data/historia/eras.json'), json('data/historia/eventos.json'),
+        json('data/historia/land-110m.json'), json('data/historia/countries-110m.json'),
+        json('data/historia/oceanos-continentes.json'), json('data/historia/paises-dados.json'), json('data/historia/sistema-solar.json'),
+      ]).then(([fronteiras, eras, eventos, land, paises, oc, paisesDados, solar]) => {
         const topojson = window.topojson;
         const acervo = E().globoFronteiras.criar(fronteiras, topojson);
         const terra = topojson.feature(land, land.objects.land);
         const paisesGeo = topojson.feature(paises, paises.objects.countries).features;
-        const lista = (E().data.countries || []);
+        const lista = E().data.countries || [];
         const infoPais = {};
         lista.forEach(c => { infoPais[c.id] = c; });
-        paisesGeo.forEach(f => { f.info = infoPais['c' + f.id] || { name: f.properties.name }; });
+        paisesGeo.forEach(f => {
+          f.info = infoPais['c' + f.id] || { name: f.properties.name };
+          f.extra = paisesDados.paises['c' + f.id] || {};
+        });
         eventos.eventos.forEach((ev, i) => { ev.id = i; });
         let regioes = null;
         try { regioes = new Intl.DisplayNames(['pt-BR'], { type: 'region' }); } catch (e) { regioes = null; }
         nomes = E().globoNomes.criar(lista, regioes);
-        return { acervo, eras, eventos: eventos.eventos, terra, paisesGeo };
+        return {
+          acervo, eras, eventos: eventos.eventos, terra, paisesGeo, oceanos: oc.oceanos, continentes: oc.continentes,
+          corpos: solar.corpos, notaSolar: solar.nota,
+        };
       });
       dadosPromise.catch(() => { dadosPromise = null; });
     }
@@ -43,66 +53,108 @@
     for (let i = 0; i < nome.length; i++) h = (h * 31 + nome.charCodeAt(i)) >>> 0;
     return `hsl(${h % 360}, ${45 + (h >> 9) % 25}%, ${52 + (h >> 17) % 14}%)`;
   }
-  let nomes = { nome: n => String(n || '').replace(/^\((.*)\)$/, '$1'), paisPt: p => (p && p.name) || '' };
-  const limparNome = n => nomes.nome(n);
-  function anoCurto(y) { return y < 0 ? `${-y} a.C.` : String(y); }
+  const anoCurto = y => (y < 0 ? `${-y} a.C.` : String(y));
+  const nf = new Intl.NumberFormat('pt-BR', { maximumFractionDigits: 1 });
+  function grande(n) {
+    if (n >= 1e12) return `${nf.format(n / 1e12)} trilhões`;
+    if (n >= 1e9) return `${nf.format(n / 1e9)} bilhões`;
+    if (n >= 1e6) return `${nf.format(n / 1e6)} milhões`;
+    if (n >= 1e3) return `${nf.format(n / 1e3)} mil`;
+    return nf.format(n);
+  }
+  function arredondar3(n) { const m = Math.pow(10, Math.max(0, Math.floor(Math.log10(n)) - 2)); return Math.round(n / m) * m; }
+  function valorNoAno(serie, ano) {
+    if (!serie) return null;
+    const i = 1 + Math.round(ano) - serie[0];
+    if (i < 1) return null;
+    if (i >= serie.length) {
+      for (let k = serie.length - 1; k >= 1; k--) if (serie[k] != null) return { valor: serie[k], ano: serie[0] + k - 1 };
+      return null;
+    }
+    return serie[i] == null ? null : { valor: serie[i], ano: Math.round(ano) };
+  }
   function lerCacheIA() { try { return JSON.parse(localStorage.getItem(LS_IA) || '{}'); } catch (e) { return {}; } }
   function salvarCacheIA(c) { try { localStorage.setItem(LS_IA, JSON.stringify(c)); } catch (e) { /* cheio */ } }
+  const bandeiraUrl = info => (info && info.iso2 ? `assets/bandeiras/${info.iso2.toLowerCase()}.svg` : null);
+  const dataPt = d => d.toLocaleDateString('pt-BR', { day: 'numeric', month: 'short', year: 'numeric', timeZone: 'UTC' });
 
   // ---------- tela ----------
   async function render(view, anoRota) {
     const T = E().globoTempo;
     const anoSalvo = Number(localStorage.getItem(LS_ANO));
     const estado = {
+      modo: 'terra',
       ano: Number.isFinite(anoRota) ? T.arredondar(anoRota) : (Number.isFinite(anoSalvo) && anoSalvo ? anoSalvo : 1500),
-      rot: [-15, -20], escala: 1, continente: null, selecao: null, ativas: [], eventosJanela: [], tocando: false,
-      girando: false, hover: null,
+      rot: [-15, -20], escala: 1, continente: null, ativas: [], eventosJanela: [], hover: null, destaque: null,
+      girando: false, oceanos: localStorage.getItem(LS_OCEANOS) !== '0',
+      // sistema solar
+      data: new Date(), velocidade: 7, solarAz: -30, solarElev: 55, solarZoom: 1, tocandoSolar: true, hoverCorpo: null,
     };
 
     view.innerHTML = `
-      <div class="page-header globo-header">
-        <h1>🌍 Globo da história</h1>
-        <p class="page-subtitle">Arraste a linha do tempo para ver o planeta em cada época, da formação da Terra até hoje. Gire o globo arrastando, use a roda do mouse para aproximar e clique num lugar para saber o que acontecia ali.</p>
-      </div>
-      <div class="globo-wrap">
-        <div class="globo-palco">
-          <canvas id="globo-canvas" aria-label="Globo terrestre interativo"></canvas>
-          <div class="globo-controles">
-            <button class="icon-btn" data-zoom="1.25" title="Aproximar">＋</button>
-            <button class="icon-btn" data-zoom="0.8" title="Afastar">－</button>
-            <button class="icon-btn" id="globo-girar" title="Girar sozinho">⟳</button>
+      <div class="globo-pagina" id="globo-pagina">
+        <canvas id="globo-canvas" aria-label="Globo terrestre interativo"></canvas>
+        <div class="globo-topo">
+          <div class="globo-titulo-linha">
+            <div class="globo-titulo">Globo da história</div>
+            <div class="globo-modos" role="tablist">
+              <button class="globo-modo ativo" data-modo="terra">🌍 Terra</button>
+              <button class="globo-modo" data-modo="solar">☀️ Sistema solar</button>
+            </div>
           </div>
-          <div id="globo-aviso" class="globo-aviso hidden"></div>
-          <div id="globo-tooltip" class="globo-tooltip hidden"></div>
-          <div id="globo-carregando" class="globo-carregando">Carregando mapas históricos…</div>
+          <div class="globo-filtros" id="globo-filtros"></div>
+        </div>
+        <div class="globo-controles">
+          <button class="icon-btn" data-zoom="1.25" title="Aproximar">＋</button>
+          <button class="icon-btn" data-zoom="0.8" title="Afastar">－</button>
+          <button class="icon-btn" id="globo-girar" title="Girar sozinho">⟳</button>
         </div>
         <aside class="globo-painel" id="globo-painel"></aside>
-      </div>
-      <div class="globo-tempo">
-        <div class="globo-tempo-topo">
-          <button class="primary-btn globo-play" id="globo-play" title="Tocar a linha do tempo">▶</button>
-          <div class="globo-ano" id="globo-ano"></div>
-          <form id="globo-ir" class="globo-ir">
-            <input id="globo-ir-input" type="text" inputmode="numeric" placeholder="Ir para o ano (ex.: -753 ou 1822)" />
-            <button class="secondary-btn" type="submit">Ir</button>
-          </form>
+        <div class="globo-tempo" id="globo-tempo">
+          <div class="globo-tempo-topo">
+            <button class="primary-btn globo-play" id="globo-play" title="Tocar a linha do tempo">▶</button>
+            <div class="globo-ano" id="globo-ano"></div>
+            <form id="globo-ir" class="globo-ir">
+              <input id="globo-ir-input" type="text" inputmode="numeric" placeholder="Ir para o ano (ex.: -753 ou 1822)" />
+              <button class="secondary-btn" type="submit">Ir</button>
+            </form>
+          </div>
+          <div class="globo-trilho">
+            <input type="range" id="globo-slider" min="0" max="10000" step="1" aria-label="Linha do tempo" />
+            <div class="globo-marcas" id="globo-marcas"></div>
+          </div>
+          <div class="globo-atalhos" id="globo-atalhos"></div>
         </div>
-        <div class="globo-trilho">
-          <input type="range" id="globo-slider" min="0" max="10000" step="1" aria-label="Linha do tempo" />
-          <div class="globo-marcas" id="globo-marcas"></div>
+        <div class="globo-tempo globo-solar-tempo hidden" id="globo-solar-tempo">
+          <div class="globo-tempo-topo">
+            <button class="primary-btn globo-play" id="solar-play" title="Pausar ou continuar">❚❚</button>
+            <div class="globo-ano"><strong id="solar-data"></strong><span id="solar-nota"></span></div>
+            <div class="globo-velocidades" id="solar-velocidades">
+              ${[[1, '1 dia/s'], [7, '1 semana/s'], [30, '1 mês/s'], [365, '1 ano/s'], [3650, '10 anos/s']].map(([v, r]) =>
+                `<button class="chip ${v === 7 ? 'chip-active' : ''}" data-vel="${v}">${r}</button>`).join('')}
+              <button class="secondary-btn" id="solar-hoje">Hoje</button>
+            </div>
+          </div>
         </div>
-        <div class="globo-atalhos" id="globo-atalhos"></div>
+        <div id="globo-aviso" class="globo-aviso hidden"></div>
+        <div id="globo-tooltip" class="globo-tooltip hidden"></div>
+        <div id="globo-carregando" class="globo-carregando">Carregando mapas históricos…</div>
+        <div class="globo-ficha-fundo hidden" id="globo-ficha-fundo">
+          <div class="globo-ficha" id="globo-ficha" role="dialog" aria-modal="true"></div>
+        </div>
       </div>
-      <p class="globo-fontes">Fronteiras: <a href="https://github.com/Seshat-Global-History-Databank/cliopatria" target="_blank" rel="noopener">Cliopatria</a> (Seshat Global History Databank, CC BY 4.0), simplificado. Litoral e países atuais: Natural Earth (domínio público) via world-atlas. Eras, panoramas e eventos: texto do Eschool, com datas aproximadas para os tempos antigos. Fronteiras antigas são aproximadas e há lacunas: nem todo povo deixou Estado ou registro.</p>
     `;
 
+    const pagina = view.querySelector('#globo-pagina');
     const canvas = view.querySelector('#globo-canvas');
     const ctx = canvas.getContext('2d');
     const slider = view.querySelector('#globo-slider');
     const painel = view.querySelector('#globo-painel');
     const tooltip = view.querySelector('#globo-tooltip');
+    const fichaFundo = view.querySelector('#globo-ficha-fundo');
+    const ficha = view.querySelector('#globo-ficha');
+    const vivo = () => document.body.contains(canvas);
 
-    // Marcas da barra
     view.querySelector('#globo-marcas').innerHTML = T.SEGMENTOS.map(s =>
       `<span class="globo-marca" style="left:${s.p0 * 100}%"><i></i>${esc(s.rotulo)}</span>`).join('');
     const ATALHOS = [
@@ -110,8 +162,7 @@
       ['Homo sapiens', -300000], ['Agricultura', -9500], ['Escrita', -3300], ['Roma e Han', 100], ['Islã e Tang', 750],
       ['Mongóis', 1279], ['Navegações', 1500], ['Revoluções', 1800], ['Guerras mundiais', 1942], ['Hoje', T.ANO_MAX],
     ];
-    view.querySelector('#globo-atalhos').innerHTML = ATALHOS.map(([n, a]) =>
-      `<button class="chip" data-ano="${a}">${esc(n)}</button>`).join('');
+    view.querySelector('#globo-atalhos').innerHTML = ATALHOS.map(([n, a]) => `<button class="chip" data-ano="${a}">${esc(n)}</button>`).join('');
 
     let dados;
     try {
@@ -120,113 +171,157 @@
       view.querySelector('#globo-carregando').textContent = 'Não consegui carregar os mapas. Confira se o app está sendo servido por um servidor local (veja o README).';
       return;
     }
-    if (!document.body.contains(canvas)) return; // usuário saiu da página
+    if (!vivo()) return;
     view.querySelector('#globo-carregando').remove();
     const d3 = window.d3;
+    const S = E().globoSolar;
+    const oceanoEm = E().globoOceanos.oceanoEm;
+    const CONTINENTES = [...dados.eras.continentes, 'Antártida'];
     const projecao = d3.geoOrthographic().clipAngle(90).precision(0.6);
     const caminho = d3.geoPath(projecao, ctx);
     const graticula = d3.geoGraticule10();
-    let largura = 0, altura = 0, raioBase = 0;
+    let largura = 0, altura = 0, raioBase = 0, centroX = 0, centroY = 0, estrelas = [], largo = true;
+
+    // filtros de continente (e oceanos)
+    function renderFiltros() {
+      view.querySelector('#globo-filtros').innerHTML = `
+        <button class="chip ${!estado.continente ? 'chip-active' : ''}" data-filtro="">Todos</button>
+        ${CONTINENTES.map(c => `<button class="chip ${estado.continente === c ? 'chip-active' : ''}" data-filtro="${esc(c)}">${esc(c)}</button>`).join('')}
+        <button class="chip globo-chip-oceanos ${estado.oceanos ? 'chip-active' : ''}" data-oceanos title="Mostrar os nomes dos oceanos">🌊 Oceanos</button>`;
+    }
 
     function medir() {
-      const r = canvas.parentElement.getBoundingClientRect();
-      largura = Math.max(280, r.width);
-      altura = Math.min(largura, Math.max(320, window.innerHeight * 0.66));
+      largo = window.innerWidth > 900;
+      const barra = document.querySelector('.topbar');
+      if (barra) pagina.style.setProperty('--globo-topo', Math.max(0, Math.round(barra.getBoundingClientRect().bottom)) + 'px');
+      const r = pagina.getBoundingClientRect();
+      largura = Math.max(300, r.width || 0);
+      altura = largo ? Math.max(420, r.height || 0) : Math.max(420, Math.round(window.innerHeight * 0.7));
       const dpr = window.devicePixelRatio || 1;
       canvas.width = Math.round(largura * dpr); canvas.height = Math.round(altura * dpr);
       canvas.style.width = largura + 'px'; canvas.style.height = altura + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-      raioBase = Math.min(largura, altura) / 2 - 12;
+      // área livre: à esquerda do painel de texto, entre o topo e a linha do tempo
+      const larguraLivre = largo ? largura - 400 : largura;
+      const topo = largo ? 96 : 110;
+      const baixo = largo ? 200 : 10;
+      centroX = larguraLivre / 2;
+      centroY = topo + (altura - topo - baixo) / 2;
+      raioBase = Math.max(110, Math.min(larguraLivre / 2, (altura - topo - baixo) / 2) - 14);
+      let semente = 7;
+      const aleatorio = () => ((semente = (semente * 16807) % 2147483647) / 2147483647);
+      estrelas = Array.from({ length: Math.round(largura * altura / 3500) }, () =>
+        [aleatorio() * largura, aleatorio() * altura, aleatorio() * 1.2 + 0.3, aleatorio() * 0.6 + 0.2]);
     }
 
-    // ---------- desenho ----------
+    function desenharFundo() {
+      const g = ctx.createRadialGradient(centroX, centroY, 0, centroX, centroY, Math.max(largura, altura));
+      g.addColorStop(0, '#111a33'); g.addColorStop(1, '#03060f');
+      ctx.fillStyle = g; ctx.fillRect(0, 0, largura, altura);
+      ctx.fillStyle = '#fff';
+      for (const [x, y, r, a] of estrelas) { ctx.globalAlpha = a; ctx.fillRect(x, y, r, r); }
+      ctx.globalAlpha = 1;
+    }
+
     let pedidoDesenho = false;
     function pedirDesenho() {
       if (pedidoDesenho) return;
       pedidoDesenho = true;
       requestAnimationFrame(() => { pedidoDesenho = false; desenhar(); });
     }
-
     function desenhar() {
+      if (!vivo()) return;
+      desenharFundo();
+      if (estado.modo === 'solar') desenharSolar(); else desenharTerra();
+    }
+
+    // ---------- Terra ----------
+    function entidadeVisivel(e) { return !estado.continente || e.continente === estado.continente; }
+    function eventoVisivel(ev) { return !estado.continente || ev.c === estado.continente || ev.c === 'Global'; }
+
+    function desenharTerra() {
       const r = raioBase * estado.escala;
-      projecao.scale(r).translate([largura / 2, altura / 2]).rotate([estado.rot[0], estado.rot[1]]);
-      ctx.clearRect(0, 0, largura, altura);
-      const cx = largura / 2, cy = altura / 2;
+      projecao.scale(r).translate([centroX, centroY]).rotate([estado.rot[0], estado.rot[1]]);
+      const cx = centroX, cy = centroY;
       const profundo = estado.ano < -10000;
       const semEstados = estado.ano < dados.acervo.primeiroAno;
 
-      // oceano
+      const halo = ctx.createRadialGradient(cx, cy, r * 0.98, cx, cy, r * 1.09);
+      halo.addColorStop(0, 'rgba(120,170,255,0.45)'); halo.addColorStop(1, 'rgba(120,170,255,0)');
+      ctx.beginPath(); ctx.arc(cx, cy, r * 1.09, 0, 2 * Math.PI); ctx.fillStyle = halo; ctx.fill();
+
       const g = ctx.createRadialGradient(cx - r * 0.35, cy - r * 0.35, r * 0.1, cx, cy, r);
-      g.addColorStop(0, profundo ? '#3b6f8f' : '#5b9bd5');
-      g.addColorStop(1, profundo ? '#13324a' : '#1e4f86');
+      g.addColorStop(0, profundo ? '#3b6f8f' : '#4f8fcf');
+      g.addColorStop(1, profundo ? '#13324a' : '#173f72');
       ctx.beginPath(); caminho({ type: 'Sphere' }); ctx.fillStyle = g; ctx.fill();
+      if (estado.destaque?.oceano) {
+        ctx.beginPath(); caminho({ type: 'Sphere' }); ctx.fillStyle = 'rgba(125,211,252,0.18)'; ctx.fill();
+      }
+      ctx.beginPath(); caminho(graticula); ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 0.6; ctx.stroke();
 
-      // graticula
-      ctx.beginPath(); caminho(graticula); ctx.strokeStyle = 'rgba(255,255,255,0.12)'; ctx.lineWidth = 0.6; ctx.stroke();
-
-      // terra (litoral atual como referência)
       ctx.beginPath(); caminho(dados.terra);
-      ctx.fillStyle = profundo ? 'rgba(196,178,140,0.55)' : (semEstados ? '#cdbf9c' : '#d9d2bd');
+      ctx.fillStyle = profundo ? 'rgba(196,178,140,0.6)' : (semEstados ? '#cdbf9c' : '#d9d2bd');
       ctx.fill();
       ctx.strokeStyle = 'rgba(60,50,30,0.35)'; ctx.lineWidth = 0.5; ctx.stroke();
 
-      // entidades políticas do ano
+      // filtro de continente: escurece a terra dos outros continentes
+      if (estado.continente) {
+        ctx.beginPath();
+        for (const f of dados.paisesGeo) if (f.info.continent !== estado.continente) caminho(f);
+        ctx.fillStyle = 'rgba(15,23,42,0.5)'; ctx.fill();
+      }
+
       for (const e of estado.ativas) {
+        if (!entidadeVisivel(e)) continue;
         const f = dados.acervo.feature(e);
         if (!f.geometry) continue;
         ctx.beginPath(); caminho(f);
-        ctx.globalAlpha = estado.continente && e.continente !== estado.continente ? 0.25 : 0.78;
-        ctx.fillStyle = cor(e.nome); ctx.fill();
-        ctx.globalAlpha = 1;
+        ctx.globalAlpha = 0.8; ctx.fillStyle = cor(e.nome); ctx.fill(); ctx.globalAlpha = 1;
         ctx.strokeStyle = 'rgba(255,255,255,0.85)'; ctx.lineWidth = 0.6; ctx.stroke();
       }
-      // destaque do selecionado / hover
-      const destacar = (e, largura, corLinha) => {
-        if (!e) return;
-        ctx.beginPath(); caminho(dados.acervo.feature(e));
-        ctx.strokeStyle = corLinha; ctx.lineWidth = largura; ctx.stroke();
+      const contorno = (f, w, c, tracejado) => {
+        if (!f) return;
+        ctx.beginPath(); caminho(f);
+        if (tracejado) ctx.setLineDash([4, 3]);
+        ctx.strokeStyle = c; ctx.lineWidth = w; ctx.stroke(); ctx.setLineDash([]);
       };
-      if (estado.hover && estado.hover !== estado.selecao?.entidade) destacar(estado.hover, 1.6, 'rgba(15,23,42,0.6)');
-      if (estado.selecao?.entidade) destacar(estado.selecao.entidade, 2.6, '#0f172a');
-      if (estado.selecao?.pais) {
-        ctx.beginPath(); caminho(estado.selecao.pais);
-        ctx.setLineDash([4, 3]); ctx.strokeStyle = '#0f172a'; ctx.lineWidth = 1.6; ctx.stroke(); ctx.setLineDash([]);
-      }
+      if (estado.hover) contorno(dados.acervo.feature(estado.hover), 1.6, 'rgba(15,23,42,0.7)');
+      if (estado.destaque?.entidade) contorno(dados.acervo.feature(estado.destaque.entidade), 2.6, '#0f172a');
+      if (estado.destaque?.pais) contorno(estado.destaque.pais, 1.6, '#0f172a', true);
 
-      // sombra de volume (luz vindo de cima à esquerda)
       const s = ctx.createRadialGradient(cx - r * 0.4, cy - r * 0.45, r * 0.2, cx, cy, r * 1.02);
-      s.addColorStop(0, 'rgba(255,255,255,0.10)');
-      s.addColorStop(0.7, 'rgba(0,0,0,0)');
-      s.addColorStop(1, 'rgba(0,0,0,0.35)');
+      s.addColorStop(0, 'rgba(255,255,255,0.10)'); s.addColorStop(0.7, 'rgba(0,0,0,0)'); s.addColorStop(1, 'rgba(0,0,0,0.38)');
       ctx.beginPath(); caminho({ type: 'Sphere' }); ctx.fillStyle = s; ctx.fill();
 
-      // rótulos das maiores entidades visíveis
-      if (estado.ativas.length) desenharRotulos(r);
-
-      // eventos (pontos)
       const centro = [-estado.rot[0], -estado.rot[1]];
+      const visivel = p => d3.geoDistance(p, centro) < Math.PI / 2 - 0.12;
+      if (estado.oceanos) {
+        ctx.font = 'italic 500 13px Georgia, serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+        for (const o of dados.oceanos) for (const p of o.rotulos) {
+          if (!visivel(p)) continue;
+          const [x, y] = projecao(p);
+          ctx.fillStyle = 'rgba(255,255,255,0.78)'; ctx.fillText(o.nome.replace(/^Oceano /, ''), x, y);
+        }
+      }
+      if (estado.ativas.length) desenharRotulos(centro);
+
       for (const ev of estado.eventosJanela) {
-        if (ev.la == null) continue;
-        const pos = [ev.lo, ev.la];
-        if (d3.geoDistance(pos, centro) > Math.PI / 2 - 0.02) continue;
-        const [x, y] = projecao(pos);
-        const sel = estado.selecao?.evento === ev;
+        if (ev.la == null || !eventoVisivel(ev)) continue;
+        if (d3.geoDistance([ev.lo, ev.la], centro) > Math.PI / 2 - 0.02) continue;
+        const [x, y] = projecao([ev.lo, ev.la]);
+        const sel = estado.destaque?.evento === ev;
         ctx.beginPath(); ctx.arc(x, y, sel ? 7 : 5, 0, 2 * Math.PI);
         ctx.fillStyle = sel ? '#f59e0b' : '#ef4444'; ctx.fill();
         ctx.lineWidth = 1.5; ctx.strokeStyle = '#fff'; ctx.stroke();
       }
-
-      // borda
       ctx.beginPath(); caminho({ type: 'Sphere' }); ctx.strokeStyle = 'rgba(15,23,42,0.4)'; ctx.lineWidth = 1; ctx.stroke();
     }
 
-    function desenharRotulos(r) {
-      const centro = [-estado.rot[0], -estado.rot[1]];
+    function desenharRotulos(centro) {
       const candidatos = [];
       for (const e of estado.ativas) {
-        if (d3.geoDistance(e.centro, centro) > Math.PI / 2 - 0.15) continue;
-        const f = dados.acervo.feature(e);
-        const a = caminho.area(f);
+        if (!entidadeVisivel(e) || d3.geoDistance(e.centro, centro) > Math.PI / 2 - 0.15) continue;
+        const a = caminho.area(dados.acervo.feature(e));
         if (a > 900) candidatos.push([a, e]);
       }
       candidatos.sort((a, b) => b[0] - a[0]);
@@ -245,37 +340,126 @@
       }
     }
 
+    // ---------- Sistema Solar ----------
+    const corpos = dados.corpos;
+    const planetas = corpos.filter(c => c.orbita);
+    // distâncias comprimidas (raiz quadrada da distância em UA) para caber de Mercúrio a Netuno na tela
+    function comprimir(p) {
+      const r = Math.hypot(p.x, p.y, p.z);
+      if (!r) return p;
+      const k = Math.sqrt(r) / r;
+      return { x: p.x * k, y: p.y * k, z: p.z * k };
+    }
+    function projetarSolar(p) {
+      const q = comprimir(p);
+      const az = estado.solarAz * Math.PI / 180, el = estado.solarElev * Math.PI / 180;
+      const x1 = q.x * Math.cos(az) - q.y * Math.sin(az);
+      const y1 = q.x * Math.sin(az) + q.y * Math.cos(az);
+      const meia = Math.min(largo ? largura - 400 : largura, altura - (largo ? 180 : 40)) / 2 - 20;
+      const escala = meia / Math.sqrt(30.5) * estado.solarZoom;
+      return { x: centroX + x1 * escala, y: centroY + (y1 * Math.sin(el) - q.z * Math.cos(el)) * escala, profundidade: y1 * Math.cos(el) + q.z * Math.sin(el) };
+    }
+    const raioTela = c => (c.id === 'sol' ? 16 : 2.5 + 2.3 * Math.log2(c.raio_km / 1800)) * Math.sqrt(estado.solarZoom);
+    let posicoesSolares = [];
+
+    function desenharSolar() {
+      const data = estado.data;
+      for (const c of planetas) {
+        const pts = S.orbitaCompleta(c.orbita, data, 160).map(projetarSolar);
+        ctx.beginPath();
+        pts.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
+        ctx.closePath();
+        const sel = estado.destaque?.corpo === c;
+        ctx.strokeStyle = sel ? 'rgba(250,204,21,0.85)' : 'rgba(148,163,184,0.35)';
+        ctx.lineWidth = sel ? 1.6 : 1; ctx.stroke();
+      }
+      const sol = corpos.find(c => c.id === 'sol');
+      posicoesSolares = [{ corpo: sol, ...projetarSolar({ x: 0, y: 0, z: 0 }), r: raioTela(sol) }];
+      for (const c of planetas) posicoesSolares.push({ corpo: c, ...projetarSolar(S.posicao(c.orbita, data)), r: raioTela(c) });
+      posicoesSolares.sort((a, b) => a.profundidade - b.profundidade);
+      ctx.font = '600 12px -apple-system, Segoe UI, Roboto, sans-serif'; ctx.textAlign = 'center'; ctx.textBaseline = 'top';
+      for (const p of posicoesSolares) {
+        const c = p.corpo;
+        if (c.id === 'sol') {
+          const brilho = ctx.createRadialGradient(p.x, p.y, 0, p.x, p.y, p.r * 3);
+          brilho.addColorStop(0, 'rgba(253,224,71,0.9)'); brilho.addColorStop(0.35, 'rgba(251,191,36,0.35)'); brilho.addColorStop(1, 'rgba(251,191,36,0)');
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r * 3, 0, 2 * Math.PI); ctx.fillStyle = brilho; ctx.fill();
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 2 * Math.PI); ctx.fillStyle = c.cor; ctx.fill();
+        } else {
+          if (c.aneis) {
+            ctx.beginPath();
+            ctx.ellipse(p.x, p.y, p.r * 2.2, p.r * 2.2 * Math.max(0.15, Math.sin(estado.solarElev * Math.PI / 180) * 0.45), -0.35, 0, 2 * Math.PI);
+            ctx.strokeStyle = c.id === 'saturno' ? 'rgba(232,210,154,0.85)' : 'rgba(200,220,230,0.35)';
+            ctx.lineWidth = c.id === 'saturno' ? Math.max(1.5, p.r * 0.45) : 1; ctx.stroke();
+          }
+          const g = ctx.createRadialGradient(p.x - p.r * 0.35, p.y - p.r * 0.35, p.r * 0.1, p.x, p.y, p.r);
+          g.addColorStop(0, '#ffffff'); g.addColorStop(0.3, c.cor); g.addColorStop(1, '#0b1020');
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r, 0, 2 * Math.PI); ctx.fillStyle = g; ctx.fill();
+        }
+        if (estado.destaque?.corpo === c || estado.hoverCorpo === c) {
+          ctx.beginPath(); ctx.arc(p.x, p.y, p.r + 4, 0, 2 * Math.PI); ctx.strokeStyle = '#facc15'; ctx.lineWidth = 2; ctx.stroke();
+        }
+        ctx.fillStyle = 'rgba(226,232,240,0.95)'; ctx.fillText(c.nome, p.x, p.y + p.r + 5);
+      }
+      view.querySelector('#solar-data').textContent = dataPt(data);
+      const ano = data.getUTCFullYear();
+      view.querySelector('#solar-nota').textContent = ano < 1800 || ano > 2050
+        ? 'Fora de 1800–2050 as posições são aproximadas'
+        : 'Posições nesta data · distâncias e tamanhos fora de escala';
+    }
+
+    let ultimoQuadro = 0;
+    function animarSolar(agora) {
+      if (!vivo() || estado.modo !== 'solar') return;
+      if (estado.tocandoSolar && ultimoQuadro) {
+        const dt = Math.min(0.1, (agora - ultimoQuadro) / 1000);
+        estado.data = new Date(estado.data.getTime() + dt * estado.velocidade * 86400000);
+      }
+      ultimoQuadro = agora;
+      desenhar();
+      requestAnimationFrame(animarSolar);
+    }
+
+    function trocarModo(modo) {
+      estado.modo = modo;
+      fecharFicha();
+      estado.destaque = null;
+      pararPlay();
+      pagina.classList.toggle('modo-solar', modo === 'solar');
+      view.querySelectorAll('[data-modo]').forEach(b => b.classList.toggle('ativo', b.dataset.modo === modo));
+      view.querySelector('#globo-tempo').classList.toggle('hidden', modo === 'solar');
+      view.querySelector('#globo-solar-tempo').classList.toggle('hidden', modo !== 'solar');
+      view.querySelector('#globo-filtros').classList.toggle('hidden', modo === 'solar');
+      view.querySelector('#globo-girar').classList.toggle('hidden', modo === 'solar');
+      if (modo === 'solar') {
+        view.querySelector('#globo-aviso').classList.add('hidden');
+        ultimoQuadro = 0; requestAnimationFrame(animarSolar); renderPainelSolar();
+      } else definirAno(estado.ano);
+    }
+
     // ---------- ano ----------
     function eraDoAno(y) {
       return dados.eras.eras.find(e => y >= e.de && y < e.ate) || dados.eras.eras[dados.eras.eras.length - 1];
     }
-
     function definirAno(y, { mover = true } = {}) {
       y = Math.min(T.ANO_MAX, Math.max(T.ANO_MIN, T.arredondar(y)));
       estado.ano = y;
       if (mover) slider.value = Math.round(T.posicaoDe(y) * 10000);
       estado.ativas = dados.acervo.ativas(y);
       const j = T.janela(y);
-      estado.eventosJanela = dados.eventos.filter(ev => ev.a >= j.de && ev.a <= j.ate)
-        .sort((a, b) => Math.abs(a.a - y) - Math.abs(b.a - y));
-      // a entidade selecionada pode ter mudado de forma ou deixado de existir
-      if (estado.selecao?.entidade) {
-        const nome = estado.selecao.entidade.nome;
-        const nova = estado.ativas.find(e => e.nome === nome);
-        estado.selecao = nova ? { entidade: nova } : null;
-      }
-      if (estado.selecao?.evento && !estado.eventosJanela.includes(estado.selecao.evento)) estado.selecao = null;
+      estado.eventosJanela = dados.eventos.filter(ev => ev.a >= j.de && ev.a <= j.ate).sort((a, b) => Math.abs(a.a - y) - Math.abs(b.a - y));
+      if (estado.destaque?.entidade && !estado.ativas.includes(estado.destaque.entidade)) estado.destaque = null;
       view.querySelector('#globo-ano').innerHTML = `<strong>${esc(T.formatar(y))}</strong><span>${esc(eraDoAno(y).nome)}</span>`;
       const aviso = view.querySelector('#globo-aviso');
-      if (y < -200000000) { aviso.textContent = 'Os continentes estavam em outras posições (até a Pangeia, por volta de 335 a 200 milhões de anos atrás). O litoral mostrado é o de hoje, só como referência.'; aviso.classList.remove('hidden'); }
-      else if (y < -10000) { aviso.textContent = 'O litoral mostrado é o de hoje, só como referência. Ainda não havia Estados: os pontos vermelhos são achados e eventos.'; aviso.classList.remove('hidden'); }
-      else if (y < dados.acervo.primeiroAno) { aviso.textContent = 'Os registros de Estados e fronteiras começam em 3400 a.C. Antes disso, os pontos vermelhos mostram aldeias, achados e eventos.'; aviso.classList.remove('hidden'); }
-      else aviso.classList.add('hidden');
+      let txt = '';
+      if (y < -200000000) txt = 'Os continentes estavam em outras posições (a Pangeia existiu de cerca de 335 a 200 milhões de anos atrás). O litoral mostrado é o de hoje, só como referência.';
+      else if (y < -10000) txt = 'O litoral mostrado é o de hoje, só como referência. Ainda não havia Estados: os pontos vermelhos são achados e eventos.';
+      else if (y < dados.acervo.primeiroAno) txt = 'Os registros de Estados e fronteiras começam em 3400 a.C. Antes disso, os pontos vermelhos mostram aldeias, achados e eventos.';
+      aviso.textContent = txt; aviso.classList.toggle('hidden', !txt || estado.modo !== 'terra');
       salvarAnoDepois();
       renderPainel();
       pedirDesenho();
     }
-
     let timerSalvar = null;
     function salvarAnoDepois() {
       clearTimeout(timerSalvar);
@@ -285,199 +469,295 @@
       }, 250);
     }
 
-    // ---------- painel (macro → micro) ----------
+    // ---------- bloco de texto à direita (do macro ao micro) ----------
     function renderPainel() {
+      if (estado.modo !== 'terra') return;
       const y = estado.ano;
       const era = eraDoAno(y);
-      const conts = dados.eras.continentes;
-      const panorama = estado.continente && dados.eras.panoramas.find(p => p.continente === estado.continente && y >= p.de && y < p.ate);
-      const ativasCont = estado.continente ? estado.ativas.filter(e => e.continente === estado.continente) : [];
-      const eventos = estado.eventosJanela.filter(ev => !estado.continente || ev.c === estado.continente || ev.c === 'Global');
+      const c = estado.continente;
+      const panorama = c && dados.eras.panoramas.find(p => p.continente === c && y >= p.de && y < p.ate);
+      const ativasCont = estado.ativas.filter(entidadeVisivel);
+      const eventos = estado.eventosJanela.filter(eventoVisivel);
       painel.innerHTML = `
         <section class="globo-bloco">
-          <div class="globo-rotulo">O planeta nesta época</div>
+          <div class="globo-rotulo">O planeta em ${esc(T.formatar(y))}</div>
           <h2>${esc(era.nome)}</h2>
           <p>${esc(era.texto)}</p>
         </section>
+        ${c ? `<section class="globo-bloco">
+          <div class="globo-rotulo">${esc(c)} nesta época</div>
+          ${panorama ? `<p>${esc(panorama.texto)}</p>` : `<p class="hint">${y < -9700 ? 'Ainda não há sociedades com registros por continente nesta época.' : 'Sem panorama escrito para este continente nesta época.'}</p>`}
+          <button class="link-btn" data-ficha-continente="${esc(c)}">Abrir a ficha de ${esc(c)} →</button>
+        </section>` : ''}
         <section class="globo-bloco">
-          <div class="globo-rotulo">Continentes</div>
-          <div class="globo-chips">
-            <button class="chip ${!estado.continente ? 'chip-active' : ''}" data-cont="">Mundo</button>
-            ${conts.map(c => `<button class="chip ${estado.continente === c ? 'chip-active' : ''}" data-cont="${esc(c)}">${esc(c)}</button>`).join('')}
-          </div>
-          ${estado.continente ? `
-            ${panorama ? `<p>${esc(panorama.texto)}</p>` : `<p class="hint">${y < -9700 ? 'Nesta época ainda não há sociedades com registros por continente; veja o texto do planeta acima e os eventos abaixo.' : 'Sem panorama escrito para este continente nesta época.'}</p>`}
-            ${ativasCont.length ? `<div class="globo-sub">Estados e povos com fronteira registrada (${ativasCont.length})</div>
-              <div class="globo-lista-entidades">${ativasCont.slice().sort((a, b) => limparNome(a.nome).localeCompare(limparNome(b.nome))).map(e =>
-                `<button class="globo-entidade" data-ent="${e.i}"><i style="background:${cor(e.nome)}"></i>${esc(limparNome(e.nome))}</button>`).join('')}</div>` : ''}
-            <button class="secondary-btn globo-ia-btn" data-ia="continente">✨ Panorama da IA: ${esc(estado.continente)} em ${esc(T.formatar(y))}</button>
-            <div class="globo-ia" data-ia-saida="continente"></div>
-          ` : `<p class="hint">${estado.ativas.length ? `${estado.ativas.length} Estados e povos com fronteira registrada neste ano.` : ''} Escolha um continente para ver o panorama da época.</p>`}
+          <div class="globo-rotulo">Estados e povos no mapa${c ? ` · ${esc(c)}` : ''}</div>
+          ${ativasCont.length ? `<p>${ativasCont.length} com fronteira registrada neste ano. Clique num deles, no globo ou aqui, para abrir a ficha.</p>
+            <div class="globo-lista-entidades">${ativasCont.slice().sort((a, b) => limparNome(a.nome).localeCompare(limparNome(b.nome))).slice(0, 80).map(e =>
+              `<button class="globo-entidade" data-ent="${e.i}"><i style="background:${cor(e.nome)}"></i>${esc(limparNome(e.nome))}</button>`).join('')}</div>`
+            : `<p class="hint">${y < dados.acervo.primeiroAno ? 'Ainda não há registros de Estados.' : 'Nenhum Estado com fronteira registrada aqui neste ano.'} Clique em qualquer lugar do globo, terra ou mar, para abrir a ficha da região.</p>`}
         </section>
-        <section class="globo-bloco" id="globo-selecao">${renderSelecao()}</section>
         <section class="globo-bloco">
-          <div class="globo-rotulo">Eventos perto desta data${estado.continente ? ` · ${esc(estado.continente)}` : ''}</div>
-          ${eventos.length ? `<div class="globo-eventos">${eventos.slice(0, 25).map(ev => `
-            <button class="globo-evento ${estado.selecao?.evento === ev ? 'ativo' : ''}" data-ev="${ev.id}">
+          <div class="globo-rotulo">Eventos perto desta data${c ? ` · ${esc(c)}` : ''}</div>
+          ${eventos.length ? `<div class="globo-eventos">${eventos.slice(0, 20).map(ev => `
+            <button class="globo-evento" data-ev="${ev.id}">
               <span class="globo-evento-ano">${esc(T.formatar(ev.a))}</span>
               <strong>${esc(ev.t)}</strong><small>${esc(ev.l)}</small>
-            </button>`).join('')}</div>` : '<p class="hint">Nenhum evento do acervo nesta faixa de tempo. Clique num lugar do globo para perguntar à IA.</p>'}
-        </section>`;
-      ligarPainel();
-    }
-
-    function renderSelecao() {
-      const s = estado.selecao;
-      const y = estado.ano;
-      if (!s) return `<div class="globo-rotulo">Lugar</div><p class="hint">Clique em um país, reino ou ponto vermelho no globo para ver os detalhes.</p>`;
-      if (s.evento) {
-        const ev = s.evento;
-        return `<div class="globo-rotulo">Evento · ${esc(T.formatar(ev.a))}</div>
-          <h3>${esc(ev.t)}</h3><p class="globo-lugar">${esc(ev.l)}</p><p>${esc(ev.d)}</p>
-          <button class="secondary-btn" data-chat="evento">💬 Conversar sobre isso</button>`;
-      }
-      if (s.entidade) {
-        const e = s.entidade;
-        const hist = dados.acervo.historico(e.nome);
-        const de = hist[0].de, ate = hist[hist.length - 1].ate;
-        return `<div class="globo-rotulo">Estado ou povo em ${esc(T.formatar(y))}</div>
-          <h3><i class="globo-cor" style="background:${cor(e.nome)}"></i>${esc(limparNome(e.nome))}</h3>
-          <p class="globo-lugar">${esc(e.continente || '')} · com registro de ${esc(anoCurto(de))} a ${esc(anoCurto(ate))}${hist.length > 1 ? ` · ${hist.length} mudanças de fronteira` : ''}</p>
-          ${s.pais && nomes.paisPt(s.pais.info) !== limparNome(e.nome) ? `<p class="hint">Hoje esta região fica em ${esc(nomes.paisPt(s.pais.info))}.</p>` : ''}
-          <div class="globo-acoes">
-            <button class="primary-btn" data-ia="lugar">✨ O que acontecia aqui em ${esc(T.formatar(y))}?</button>
-            <button class="secondary-btn" data-chat="lugar">💬 Conversar</button>
-            ${e.wikipedia ? `<a class="secondary-btn" href="https://en.wikipedia.org/wiki/${encodeURIComponent(e.wikipedia.replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikipedia (inglês)</a>` : ''}
-          </div>
-          <div class="globo-ia" data-ia-saida="lugar"></div>`;
-      }
-      if (s.pais) {
-        return `<div class="globo-rotulo">Lugar em ${esc(T.formatar(y))}</div>
-          <h3>Onde hoje fica ${esc(nomes.paisPt(s.pais.info))}</h3>
-          <p class="hint">${y < dados.acervo.primeiroAno ? 'Ainda não há registros de Estados nesta época.' : 'Nenhum Estado com fronteira registrada aqui neste ano no acervo. Isso não quer dizer que não havia gente: muitos povos não deixaram Estado ou não têm mapa conhecido.'}</p>
-          <div class="globo-acoes">
-            <button class="primary-btn" data-ia="lugar">✨ O que havia aqui em ${esc(T.formatar(y))}?</button>
-            <button class="secondary-btn" data-chat="lugar">💬 Conversar</button>
-          </div>
-          <div class="globo-ia" data-ia-saida="lugar"></div>`;
-      }
-      return '';
-    }
-
-    function ligarPainel() {
-      painel.querySelectorAll('[data-cont]').forEach(b => b.addEventListener('click', () => {
-        estado.continente = b.dataset.cont || null;
-        if (estado.continente) girarPara(centroContinente(estado.continente));
-        renderPainel(); pedirDesenho();
-      }));
+            </button>`).join('')}</div>` : '<p class="hint">Nenhum evento do acervo nesta faixa de tempo.</p>'}
+        </section>
+        <p class="globo-fontes">Fronteiras: Cliopatria (Seshat, CC BY 4.0), aproximadas e com lacunas. População e PIB: Banco Mundial (CC BY 4.0). Bandeiras: flag-icons (MIT). Litoral: Natural Earth. Eras, eventos e fichas de oceanos e continentes: Eschool.</p>`;
       painel.querySelectorAll('[data-ent]').forEach(b => b.addEventListener('click', () => {
         const e = dados.acervo.entidades[Number(b.dataset.ent)];
-        estado.selecao = { entidade: e, pais: paisEm(e.centro) };
-        girarPara(e.centro); renderPainel(); pedirDesenho();
-        painel.querySelector('#globo-selecao').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        girarPara(e.centro); abrirFichaLugar(e, paisEm(e.centro));
       }));
       painel.querySelectorAll('[data-ev]').forEach(b => b.addEventListener('click', () => {
         const ev = dados.eventos[Number(b.dataset.ev)];
-        estado.selecao = { evento: ev };
         if (ev.la != null) girarPara([ev.lo, ev.la]);
-        renderPainel(); pedirDesenho();
-        painel.querySelector('#globo-selecao').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        abrirFichaEvento(ev);
       }));
-      painel.querySelectorAll('[data-ia]').forEach(b => b.addEventListener('click', () => perguntarIA(b.dataset.ia, b)));
-      painel.querySelectorAll('[data-chat]').forEach(b => b.addEventListener('click', () => abrirChat()));
-      // respostas da IA já guardadas aparecem sem novo pedido
-      ['lugar', 'continente'].forEach(tipo => {
-        const alvo = painel.querySelector(`[data-ia-saida="${tipo}"]`);
-        const chave = chaveIA(tipo);
-        const cache = chave && lerCacheIA()[chave];
-        if (alvo && cache) mostrarIA(alvo, cache);
-      });
+      painel.querySelectorAll('[data-ficha-continente]').forEach(b => b.addEventListener('click', () => abrirFichaContinente(b.dataset.fichaContinente)));
     }
 
-    function centroContinente(c) {
-      return ({ 'África': [20, 3], 'Europa': [15, 50], 'Ásia': [90, 35], 'América do Norte': [-95, 35], 'América do Sul': [-60, -15], 'Oceania': [140, -25] })[c] || [0, 0];
+    function renderPainelSolar() {
+      painel.innerHTML = `
+        <section class="globo-bloco">
+          <div class="globo-rotulo">Sistema Solar</div>
+          <h2>O Sol e os oito planetas</h2>
+          <p>Visão heliocêntrica: os planetas giram em volta do Sol em órbitas elípticas, calculadas para a data mostrada embaixo. Arraste para inclinar e girar a vista, e use a roda do mouse para aproximar.</p>
+          <p class="hint">Para caber na tela, as distâncias estão comprimidas e os planetas aparecem muito maiores do que seriam em escala. A ordem, o formato e a inclinação das órbitas e a posição de cada planeta na data são reais.</p>
+        </section>
+        <section class="globo-bloco">
+          <div class="globo-rotulo">Clique num astro para abrir a ficha</div>
+          <div class="globo-eventos">${corpos.map(c => `
+            <button class="globo-evento" data-corpo="${c.id}">
+              <span class="globo-evento-ano">${esc(c.tipo)}</span>
+              <strong><i class="globo-cor" style="background:${c.cor}"></i>${esc(c.nome)}</strong>
+              <small>Gravidade: ${esc(c.dados['Gravidade'] || c.dados['Gravidade na superfície'] || '—')}</small>
+            </button>`).join('')}</div>
+        </section>
+        <p class="globo-fontes">${esc(dados.notaSolar)}</p>`;
+      painel.querySelectorAll('[data-corpo]').forEach(b => b.addEventListener('click', () => abrirFichaCorpo(corpos.find(c => c.id === b.dataset.corpo))));
     }
 
-    // ---------- IA ----------
-    function descreverLugar() {
-      const s = estado.selecao;
-      if (!s) return null;
-      if (s.entidade) return `${limparNome(s.entidade.nome)} (continente: ${s.entidade.continente || '?'}${s.pais ? `, na região onde hoje fica ${nomes.paisPt(s.pais.info)}` : ''})`;
-      if (s.pais) return `a região onde hoje fica ${nomes.paisPt(s.pais.info)} (${s.pais.info.continent || 'continente não identificado'})`;
-      return null;
+    // ---------- fichas (janela ao clicar) ----------
+    let fichaAtual = null, fichaLugarAtual = null, fichaEventoAtual = null;
+    function fecharFicha() {
+      fichaFundo.classList.add('hidden');
+      fichaAtual = null;
+      if (estado.destaque) { estado.destaque = null; pedirDesenho(); }
+    }
+    fichaFundo.addEventListener('click', ev => { if (ev.target === fichaFundo) fecharFicha(); });
+    const aoTeclar = ev => {
+      if (!vivo()) return document.removeEventListener('keydown', aoTeclar);
+      if (ev.key === 'Escape' && fichaAtual) fecharFicha();
+    };
+    document.addEventListener('keydown', aoTeclar);
+
+    function mostrarFicha({ rotulo, titulo, bandeira, legendaBandeira, imagemCor, dadosFicha = {}, texto, secoes = {}, ia, acoes = '' }) {
+      const id = {};
+      fichaAtual = id;
+      ficha.innerHTML = `
+        <button class="globo-ficha-fechar" title="Fechar" aria-label="Fechar">✕</button>
+        <div class="globo-ficha-cabeca">
+          ${bandeira ? `<figure class="globo-bandeira"><img src="${esc(bandeira)}" alt="Bandeira" />${legendaBandeira ? `<figcaption>${esc(legendaBandeira)}</figcaption>` : ''}</figure>` : ''}
+          ${imagemCor ? `<span class="globo-ficha-astro" style="background:radial-gradient(circle at 35% 35%, #fff 0%, ${imagemCor} 35%, #111 100%)"></span>` : ''}
+          <div>
+            <div class="globo-rotulo">${esc(rotulo)}</div>
+            <h2>${esc(titulo)}</h2>
+          </div>
+        </div>
+        ${texto ? `<p class="globo-ficha-texto">${esc(texto)}</p>` : ''}
+        ${Object.keys(dadosFicha).length ? `<dl class="globo-ficha-dados">${Object.entries(dadosFicha).map(([k, v]) =>
+          `<div><dt>${esc(k)}</dt><dd>${v && v.html ? v.html : esc(v)}</dd></div>`).join('')}</dl>` : ''}
+        ${Object.keys(secoes).length ? `<div class="globo-ficha-secoes">${Object.entries(secoes).map(([k, v]) =>
+          `<section><h3>${esc(k)}</h3><p>${esc(v)}</p></section>`).join('')}</div>` : ''}
+        ${ia ? `<div class="globo-ficha-ia-titulo">${esc(ia.titulo)}</div><div class="globo-ficha-ia" id="globo-ficha-ia"></div>` : ''}
+        <div class="globo-acoes">${acoes}</div>`;
+      fichaFundo.classList.remove('hidden');
+      ficha.scrollTop = 0;
+      ficha.querySelector('.globo-ficha-fechar').addEventListener('click', fecharFicha);
+      ficha.querySelectorAll('[data-chat]').forEach(b => b.addEventListener('click', () => abrirChat(b.dataset.chat)));
+      ficha.querySelectorAll('[data-voltar-terra]').forEach(b => b.addEventListener('click', () => trocarModo('terra')));
+      if (ia) prepararIA(ia, id);
     }
 
-    // a resposta fica guardada por lugar e por faixa de tempo (anos próximos usam a mesma resposta)
-    function faixa(y) {
-      const ya = T.PRESENTE - y;
-      if (ya > 20000) return T.arredondar(y);
-      if (y < 1500) return Math.round(y / 25) * 25;
-      return Math.round(y / 5) * 5;
+    // seções que a IA preenche, por tipo de lugar e época
+    function secoesIA(ano, tipo) {
+      if (tipo === 'oceano') return ano < -10000 ? ['Como era', 'Clima', 'Vida'] : ['Como era', 'Clima', 'Vida', 'Navegação e economia', 'Disputas e política'];
+      if (ano < -10000) return ['Ambiente', 'Clima', 'Fauna', 'Flora'];
+      return ['Clima', 'População', 'Fauna', 'Flora', 'Economia', 'Governo', 'Política', 'Sociedade e cultura'];
     }
+    const faixa = y => (T.PRESENTE - y > 20000 ? T.arredondar(y) : y < 1500 ? Math.round(y / 25) * 25 : Math.round(y / 5) * 5);
 
-    function chaveIA(tipo) {
-      if (tipo === 'continente') return estado.continente ? `cont|${estado.continente}|${faixa(estado.ano)}` : null;
-      const lugar = descreverLugar();
-      return lugar ? `lugar|${lugar}|${faixa(estado.ano)}` : null;
-    }
-
-    function mostrarIA(alvo, texto) {
-      alvo.innerHTML = `<div class="globo-ia-texto">${E().md.render(texto)}</div><p class="globo-ia-nota">Texto gerado por IA. Pode conter erros; confira em fontes confiáveis.</p>`;
-    }
-
-    async function perguntarIA(tipo, botao) {
-      const alvo = painel.querySelector(`[data-ia-saida="${tipo}"]`);
-      if (!alvo) return;
+    function prepararIA(ia, id) {
+      const alvo = ficha.querySelector('#globo-ficha-ia');
+      const cache = lerCacheIA()[ia.chave];
+      if (cache) return mostrarSecoesIA(alvo, cache);
       if (!E().ui.temChave()) {
-        alvo.innerHTML = E().ui.avisoChave('Para a IA descrever lugares e épocas, configure sua chave da OpenRouter.');
+        alvo.innerHTML = E().ui.avisoChave(`Para ver ${ia.campos.slice(0, 4).join(', ').toLowerCase()} e mais desta época, configure sua chave da OpenRouter.`);
         E().ui.ligarAvisos(alvo);
         return;
       }
-      const chave = chaveIA(tipo);
-      const quando = T.formatar(estado.ano);
-      const era = eraDoAno(estado.ano).nome;
-      let pedido;
-      if (tipo === 'continente') {
-        const nomes = estado.ativas.filter(e => e.continente === estado.continente).map(e => limparNome(e.nome)).slice(0, 40);
-        pedido = `Época: ${quando} (${era}). Continente (fronteiras de hoje): ${estado.continente}.
-${nomes.length ? `Estados e povos registrados no mapa neste ano: ${nomes.join(', ')}.` : 'Não há Estados registrados no mapa neste ano.'}
-Faça um panorama do que acontecia nesse continente nessa época: principais povos, Estados ou culturas, modo de vida, economia, conflitos e acontecimentos marcantes próximos dessa data. Em até 220 palavras, em Markdown simples, com 3 a 5 tópicos curtos.`;
-      } else {
-        pedido = `Época: ${quando} (${era}). Lugar: ${descreverLugar()}.
-Explique o que acontecia nesse lugar nessa época: quem vivia ou governava ali, como as pessoas viviam, e fatos importantes perto dessa data (diga o ano de cada fato).${estado.ano < -10000 ? ' Se for tempo geológico ou pré-histórico, descreva o ambiente, o clima, a vida e os achados fósseis ou arqueológicos da região, lembrando que os continentes podiam estar em outra posição.' : ''} Em até 200 palavras, em Markdown simples.`;
-      }
-      botao.disabled = true;
-      alvo.innerHTML = '<p class="hint">Gerando…</p>';
-      try {
-        const texto = await E().openrouter.chatCompletion([
-          { role: 'system', content: 'Você é o historiador da enciclopédia Eschool. Escreva em português do Brasil, para um adulto curioso. Seja rigoroso: não invente datas, nomes ou fatos; quando os registros forem escassos ou houver debate entre historiadores, diga isso. Não inclua links.' },
-          { role: 'user', content: pedido },
-        ], { temperature: 0.3, maxTokens: 700 });
-        if (!texto.trim()) throw new Error('resposta vazia');
-        const cache = lerCacheIA(); cache[chave] = texto; salvarCacheIA(cache);
-        if (document.body.contains(alvo)) mostrarIA(alvo, texto);
-      } catch (e) {
-        alvo.innerHTML = `<p class="erro">Não consegui gerar agora (${esc(String(e.message || e).slice(0, 120))}). Tente de novo ou troque o modelo em Configurações.</p>`;
-      } finally {
-        botao.disabled = false;
-      }
+      gerarIA(ia, alvo, id);
     }
 
-    function abrirChat() {
-      const s = estado.selecao;
-      const quando = T.formatar(estado.ano);
-      let contexto = `O usuário está no Globo da história, no ano ${quando}.`;
-      if (s?.evento) contexto += ` Selecionou o evento "${s.evento.t}" (${T.formatar(s.evento.a)}, ${s.evento.l}): ${s.evento.d}`;
-      else if (descreverLugar()) contexto += ` Selecionou ${descreverLugar()}.`;
+    async function gerarIA(ia, alvo, id) {
+      alvo.innerHTML = `<div class="globo-ficha-secoes">${ia.campos.map(c => `<section class="carregando"><h3>${esc(c)}</h3><p>Gerando…</p></section>`).join('')}</div>`;
+      const formato = `{${ia.campos.map(c => `"${c}": "..."`).join(', ')}}`;
+      try {
+        const json = await E().ia.jsonCompletion([
+          { role: 'system', content: 'Você é o historiador e geógrafo da enciclopédia Eschool. Escreva em português do Brasil, para um adulto curioso. Seja rigoroso: não invente datas, nomes, números ou fatos. Quando os registros forem escassos, quando for uma estimativa ou quando houver debate, diga isso no próprio texto. Não inclua links. Responda só com JSON.' },
+          { role: 'user', content: `${ia.pedido}\nPreencha cada campo com 1 a 3 frases curtas sobre esse lugar NESSA época (não sobre hoje, a menos que a época seja atual). Números de população e economia devem vir como estimativas, com a ordem de grandeza. Se um campo não se aplicar, diga por quê em uma frase.\nResponda exatamente neste formato JSON: ${formato}` },
+        ], { temperature: 0.3, maxTokens: 1400 });
+        const secoes = {};
+        ia.campos.forEach(c => { if (json && json[c]) secoes[c] = String(json[c]); });
+        if (!Object.keys(secoes).length) throw new Error('resposta vazia');
+        const cache = lerCacheIA(); cache[ia.chave] = secoes; salvarCacheIA(cache);
+        if (fichaAtual === id) mostrarSecoesIA(alvo, secoes);
+      } catch (e) {
+        if (fichaAtual !== id) return;
+        if (String(e.message || e) === 'NO_API_KEY') {
+          alvo.innerHTML = E().ui.avisoChave('Configure sua chave da OpenRouter para ver estas seções.');
+          return E().ui.ligarAvisos(alvo);
+        }
+        alvo.innerHTML = `<p class="erro">Não consegui gerar agora (${esc(String(e.message || e).slice(0, 120))}).</p><button class="secondary-btn" id="globo-ia-tentar">Tentar de novo</button>`;
+        alvo.querySelector('#globo-ia-tentar').addEventListener('click', () => gerarIA(ia, alvo, id));
+      }
+    }
+    function mostrarSecoesIA(alvo, secoes) {
+      alvo.innerHTML = `<div class="globo-ficha-secoes">${Object.entries(secoes).map(([k, v]) =>
+        `<section><h3>${esc(k)}</h3><p>${esc(v)}</p></section>`).join('')}</div>
+        <p class="globo-ia-nota">✨ Texto gerado por IA. Pode conter erros; confira em fontes confiáveis.</p>`;
+    }
+
+    function dadosDoPaisAtual(pais, ano) {
+      const d = {};
+      const info = pais.info, extra = pais.extra || {};
+      const pop = valorNoAno(extra.pop, ano), pib = valorNoAno(extra.pib, ano);
+      if (pop) d[`População (${pop.ano})`] = `${grande(pop.valor)} de pessoas`;
+      if (pib) d[`PIB (${pib.ano})`] = `US$ ${grande(pib.valor * 1e6)}`;
+      if (pop && pib && pop.ano === pib.ano) d['PIB por pessoa'] = `US$ ${nf.format(Math.round(pib.valor * 1e6 / pop.valor))}`;
+      if (ano >= 1990) {
+        if (info.capital) d['Capital'] = info.capital;
+        if (info.currency && info.currency.length) {
+          let moedas = info.currency;
+          try { const dn = new Intl.DisplayNames(['pt-BR'], { type: 'currency' }); moedas = moedas.map(m => `${dn.of(m)} (${m})`); } catch (e) { /* mantém códigos */ }
+          d['Moeda'] = moedas.join(', ');
+        }
+        if (info.languages && info.languages.length) {
+          let idiomas = info.languages;
+          try { const dn = new Intl.DisplayNames(['pt-BR'], { type: 'language' }); idiomas = idiomas.map(l => dn.of(l)); } catch (e) { /* mantém códigos */ }
+          d['Idiomas'] = idiomas.join(', ');
+        }
+      }
+      return d;
+    }
+
+    function abrirFichaLugar(entidade, pais) {
+      const y = estado.ano;
+      const quando = T.formatar(y);
+      estado.destaque = { entidade, pais };
+      pedirDesenho();
+      const paisNome = pais ? nomes.paisPt(pais.info) : null;
+      const moderno = !!(entidade && pais && limparNome(entidade.nome) === paisNome);
+      const dadosFicha = {};
+      let titulo, rotulo, texto = '';
+      if (entidade) {
+        const hist = dados.acervo.historico(entidade.nome);
+        titulo = limparNome(entidade.nome);
+        rotulo = `${moderno ? 'País' : 'Estado ou povo'} em ${quando}`;
+        dadosFicha['Continente'] = entidade.continente || '—';
+        if (hist.length) dadosFicha['No mapa'] = `de ${anoCurto(hist[0].de)} a ${anoCurto(hist[hist.length - 1].ate)}${hist.length > 1 ? ` (${hist.length} mudanças de fronteira)` : ''}`;
+        const area = d3.geoArea(dados.acervo.feature(entidade)) * RAIO_TERRA_KM * RAIO_TERRA_KM;
+        if (area > 0) dadosFicha['Área no mapa'] = `cerca de ${nf.format(arredondar3(area))} km²`;
+        if (pais && !moderno) dadosFicha['Onde hoje fica'] = { html: `${pais.info.iso2 ? `<img class="globo-bandeira-mini" src="${esc(bandeiraUrl(pais.info))}" alt="" />` : ''}${esc(paisNome)}` };
+        if (moderno) Object.assign(dadosFicha, dadosDoPaisAtual(pais, y));
+      } else {
+        titulo = paisNome;
+        rotulo = `Região em ${quando}`;
+        texto = y < dados.acervo.primeiroAno ? 'Nesta época ainda não há registros de Estados.' : 'Nenhum Estado com fronteira registrada aqui neste ano. Isso não quer dizer que não havia gente: muitos povos não formaram Estados ou não têm mapa conhecido.';
+        dadosFicha['Continente'] = pais.info.continent || '—';
+        if (y >= 1960) Object.assign(dadosFicha, dadosDoPaisAtual(pais, y));
+      }
+      const usarBandeira = !!(pais && pais.info.iso2 && (moderno || (!entidade && y >= 1900)));
+      const lugar = entidade
+        ? `${titulo} (${entidade.continente || '?'}${pais && !moderno ? `, na região onde hoje fica ${paisNome}` : ''})`
+        : `a região onde hoje fica ${paisNome} (${pais.info.continent || '?'})`;
+      fichaLugarAtual = lugar;
+      mostrarFicha({
+        rotulo, titulo, texto, dadosFicha,
+        bandeira: usarBandeira ? bandeiraUrl(pais.info) : null,
+        legendaBandeira: usarBandeira && !moderno ? 'Bandeira atual' : '',
+        ia: { titulo: `Como era em ${quando}`, chave: `ficha|lugar|${lugar}|${faixa(y)}`, campos: secoesIA(y, 'lugar'), pedido: `Época: ${quando} (${eraDoAno(y).nome}). Lugar: ${lugar}.` },
+        acoes: `<button class="secondary-btn" data-chat="lugar">💬 Conversar sobre isso</button>
+          ${entidade && entidade.wikipedia ? `<a class="secondary-btn" href="https://en.wikipedia.org/wiki/${encodeURIComponent(entidade.wikipedia.replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikipedia (inglês)</a>` : ''}`,
+      });
+    }
+
+    function abrirFichaOceano(o) {
+      const y = estado.ano;
+      const quando = T.formatar(y);
+      estado.destaque = { oceano: o };
+      pedirDesenho();
+      fichaLugarAtual = `o ${o.nome}`;
+      mostrarFicha({
+        rotulo: `${o.nome.startsWith('Mar') ? 'Mar' : 'Oceano'} · como é hoje`, titulo: o.nome, dadosFicha: o.dados, secoes: o.secoes,
+        ia: y < 1950 ? { titulo: `Como era em ${quando}`, chave: `ficha|oceano|${o.id}|${faixa(y)}`, campos: secoesIA(y, 'oceano'), pedido: `Época: ${quando} (${eraDoAno(y).nome}). Lugar: ${o.nome}. Diga como era esse oceano (ou a região dele) nessa época: forma e posição, clima, vida e, se havia gente, como era usado.` } : null,
+        acoes: '<button class="secondary-btn" data-chat="lugar">💬 Conversar sobre isso</button>',
+      });
+    }
+
+    function abrirFichaContinente(nome) {
+      const c = dados.continentes[nome];
+      if (!c) return;
+      const y = estado.ano;
+      const quando = T.formatar(y);
+      fichaLugarAtual = `o continente ${nome}`;
+      const panorama = dados.eras.panoramas.find(p => p.continente === nome && y >= p.de && y < p.ate);
+      mostrarFicha({
+        rotulo: 'Continente · como é hoje', titulo: nome, dadosFicha: c.dados, secoes: c.secoes,
+        texto: panorama ? `Em ${quando}: ${panorama.texto}` : '',
+        ia: y < 1950 ? { titulo: `Como era em ${quando}`, chave: `ficha|continente|${nome}|${faixa(y)}`, campos: secoesIA(y, 'lugar'), pedido: `Época: ${quando} (${eraDoAno(y).nome}). Lugar: o continente ${nome} (com as fronteiras de hoje).` } : null,
+        acoes: '<button class="secondary-btn" data-chat="lugar">💬 Conversar sobre isso</button>',
+      });
+    }
+
+    function abrirFichaEvento(ev) {
+      estado.destaque = { evento: ev };
+      fichaLugarAtual = null;
+      fichaEventoAtual = ev;
+      pedirDesenho();
+      mostrarFicha({
+        rotulo: `Evento · ${T.formatar(ev.a)}`, titulo: ev.t, texto: ev.d,
+        dadosFicha: { 'Onde': ev.l, 'Continente': ev.c === 'Global' ? 'O planeta todo' : ev.c },
+        acoes: '<button class="secondary-btn" data-chat="evento">💬 Conversar sobre isso</button>',
+      });
+    }
+
+    function abrirFichaCorpo(c) {
+      if (!c) return;
+      estado.destaque = { corpo: c };
+      fichaLugarAtual = c.nome;
+      mostrarFicha({
+        rotulo: c.tipo, titulo: c.nome, imagemCor: c.cor, texto: c.texto, dadosFicha: c.dados,
+        acoes: `<button class="secondary-btn" data-chat="corpo">💬 Conversar sobre ${esc(c.nome)}</button>
+          ${c.id === 'terra' ? '<button class="primary-btn" data-voltar-terra>🌍 Ver o globo da Terra</button>' : ''}`,
+      });
+    }
+
+    function abrirChat(tipo) {
+      let contexto;
+      if (tipo === 'corpo') contexto = `O usuário está vendo o Sistema Solar no Eschool e abriu a ficha de ${fichaLugarAtual}.`;
+      else if (tipo === 'evento' && fichaEventoAtual) contexto = `O usuário está no Globo da história e abriu o evento "${fichaEventoAtual.t}" (${T.formatar(fichaEventoAtual.a)}, ${fichaEventoAtual.l}): ${fichaEventoAtual.d}`;
+      else contexto = `O usuário está no Globo da história, no ano ${T.formatar(estado.ano)}${fichaLugarAtual ? `, vendo ${fichaLugarAtual}` : ''}.`;
       E().chat.openChat({ agentId: 'historia', context: contexto });
     }
 
-    // ---------- interação com o globo ----------
+    // ---------- interação ----------
     function paisEm(ponto) { return dados.paisesGeo.find(f => d3.geoContains(f, ponto)) || null; }
     function entidadeEm(ponto) {
-      // a menor que contém o ponto (entidades pequenas por cima das grandes)
       let melhor = null, area = Infinity;
       for (const e of estado.ativas) {
+        if (!entidadeVisivel(e)) continue;
         const f = dados.acervo.feature(e);
         if (!f.geometry || !d3.geoContains(f, ponto)) continue;
         const a = d3.geoArea(f);
@@ -488,16 +768,24 @@ Explique o que acontecia nesse lugar nessa época: quem vivia ou governava ali, 
     function eventoEm(x, y) {
       const centro = [-estado.rot[0], -estado.rot[1]];
       for (const ev of estado.eventosJanela) {
-        if (ev.la == null || d3.geoDistance([ev.lo, ev.la], centro) > Math.PI / 2) continue;
+        if (ev.la == null || !eventoVisivel(ev) || d3.geoDistance([ev.lo, ev.la], centro) > Math.PI / 2) continue;
         const p = projecao([ev.lo, ev.la]);
         if (p && Math.hypot(p[0] - x, p[1] - y) < 9) return ev;
       }
       return null;
     }
     function pontoNoGlobo(x, y) {
-      const r = raioBase * estado.escala;
-      if (Math.hypot(x - largura / 2, y - altura / 2) > r) return null;
+      if (Math.hypot(x - centroX, y - centroY) > raioBase * estado.escala) return null;
       return projecao.invert([x, y]);
+    }
+    const emTerra = p => d3.geoContains(dados.terra, p);
+    const oceanoNo = p => dados.oceanos.find(oc => oc.id === oceanoEm(p[0], p[1])) || null;
+    function corpoEm(x, y) {
+      for (let i = posicoesSolares.length - 1; i >= 0; i--) {
+        const p = posicoesSolares[i];
+        if (Math.hypot(p.x - x, p.y - y) <= Math.max(p.r + 4, 10)) return p.corpo;
+      }
+      return null;
     }
 
     let animacao = null;
@@ -522,15 +810,21 @@ Explique o que acontecia nesse lugar nessa época: quem vivia ou governava ali, 
     let arrasto = null;
     canvas.addEventListener('pointerdown', ev => {
       canvas.setPointerCapture(ev.pointerId);
-      arrasto = { x: ev.offsetX, y: ev.offsetY, rot: estado.rot.slice(), moveu: false };
+      arrasto = { x: ev.offsetX, y: ev.offsetY, rot: estado.rot.slice(), az: estado.solarAz, elev: estado.solarElev, moveu: false };
       cancelAnimationFrame(animacao);
     });
     canvas.addEventListener('pointermove', ev => {
       if (arrasto) {
         const dx = ev.offsetX - arrasto.x, dy = ev.offsetY - arrasto.y;
         if (Math.abs(dx) + Math.abs(dy) > 3) arrasto.moveu = true;
-        const k = 0.25 / estado.escala;
-        estado.rot = [arrasto.rot[0] + dx * k, Math.max(-85, Math.min(85, arrasto.rot[1] - dy * k))];
+        if (!arrasto.moveu) return;
+        if (estado.modo === 'solar') {
+          estado.solarAz = arrasto.az - dx * 0.4;
+          estado.solarElev = Math.max(8, Math.min(90, arrasto.elev + dy * 0.3));
+        } else {
+          const k = 0.25 / estado.escala;
+          estado.rot = [arrasto.rot[0] + dx * k, Math.max(-85, Math.min(85, arrasto.rot[1] - dy * k))];
+        }
         tooltip.classList.add('hidden');
         pedirDesenho();
         return;
@@ -540,47 +834,68 @@ Explique o que acontecia nesse lugar nessa época: quem vivia ou governava ali, 
     canvas.addEventListener('pointerup', ev => {
       const a = arrasto; arrasto = null;
       if (!a || a.moveu) return;
-      const evento = eventoEm(ev.offsetX, ev.offsetY);
-      if (evento) { estado.selecao = { evento }; renderPainel(); pedirDesenho(); return; }
-      const p = pontoNoGlobo(ev.offsetX, ev.offsetY);
+      const x = ev.offsetX, y = ev.offsetY;
+      if (estado.modo === 'solar') {
+        const c = corpoEm(x, y);
+        if (c) abrirFichaCorpo(c);
+        return;
+      }
+      const evento = eventoEm(x, y);
+      if (evento) return abrirFichaEvento(evento);
+      const p = pontoNoGlobo(x, y);
       if (!p) return;
       const entidade = entidadeEm(p);
       const pais = paisEm(p);
-      estado.selecao = entidade || pais ? { entidade, pais } : null;
-      renderPainel(); pedirDesenho();
-      if (window.innerWidth < 900) painel.querySelector('#globo-selecao').scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+      if (entidade || pais) return abrirFichaLugar(entidade, pais);
+      if (!emTerra(p)) { const o = oceanoNo(p); if (o) abrirFichaOceano(o); }
     });
-    canvas.addEventListener('pointerleave', () => { tooltip.classList.add('hidden'); if (estado.hover) { estado.hover = null; pedirDesenho(); } });
-    canvas.addEventListener('wheel', ev => {
-      ev.preventDefault();
-      estado.escala = Math.max(0.6, Math.min(12, estado.escala * (ev.deltaY < 0 ? 1.12 : 1 / 1.12)));
+    canvas.addEventListener('pointerleave', () => {
+      tooltip.classList.add('hidden');
+      if (estado.hover || estado.hoverCorpo) { estado.hover = null; estado.hoverCorpo = null; pedirDesenho(); }
+    });
+    function aplicarZoom(f) {
+      if (estado.modo === 'solar') estado.solarZoom = Math.max(0.5, Math.min(25, estado.solarZoom * f));
+      else estado.escala = Math.max(0.6, Math.min(12, estado.escala * f));
       pedirDesenho();
-    }, { passive: false });
+    }
+    canvas.addEventListener('wheel', ev => { ev.preventDefault(); aplicarZoom(ev.deltaY < 0 ? 1.12 : 1 / 1.12); }, { passive: false });
 
     let ultimoHover = 0;
     function atualizarHover(x, y) {
       const agora = performance.now();
       if (agora - ultimoHover < 60) return;
       ultimoHover = agora;
-      const evento = eventoEm(x, y);
-      const p = evento ? null : pontoNoGlobo(x, y);
-      const e = p ? entidadeEm(p) : null;
-      const texto = evento ? `${evento.t} · ${T.formatar(evento.a)}` : e ? limparNome(e.nome) : '';
+      let texto = '', apontar = false;
+      if (estado.modo === 'solar') {
+        const c = corpoEm(x, y);
+        texto = c ? c.nome : '';
+        apontar = !!c;
+        estado.hoverCorpo = c;
+      } else {
+        const evento = eventoEm(x, y);
+        const p = evento ? null : pontoNoGlobo(x, y);
+        const e = p ? entidadeEm(p) : null;
+        if (evento) texto = `${evento.t} · ${T.formatar(evento.a)}`;
+        else if (e) texto = limparNome(e.nome);
+        else if (p) {
+          if (emTerra(p)) { const pais = paisEm(p); texto = pais ? nomes.paisPt(pais.info) : ''; }
+          else { const o = oceanoNo(p); texto = o ? o.nome : ''; }
+        }
+        apontar = !!(evento || p);
+        if (e !== estado.hover) { estado.hover = e; pedirDesenho(); }
+      }
       if (texto) {
         tooltip.textContent = texto;
         tooltip.style.left = (x + 14) + 'px'; tooltip.style.top = (y + 10) + 'px';
         tooltip.classList.remove('hidden');
       } else tooltip.classList.add('hidden');
-      canvas.style.cursor = evento || e ? 'pointer' : 'grab';
-      if (e !== estado.hover) { estado.hover = e; pedirDesenho(); }
+      canvas.style.cursor = apontar ? 'pointer' : 'grab';
     }
 
-    view.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => {
-      estado.escala = Math.max(0.6, Math.min(12, estado.escala * Number(b.dataset.zoom))); pedirDesenho();
-    }));
+    view.querySelectorAll('[data-zoom]').forEach(b => b.addEventListener('click', () => aplicarZoom(Number(b.dataset.zoom))));
     let ultimoGiro = 0;
     function girarSozinho(agora) {
-      if (!estado.girando || !document.body.contains(canvas)) return;
+      if (!estado.girando || !vivo() || estado.modo !== 'terra') return;
       if (!arrasto) { estado.rot = [estado.rot[0] + (agora - ultimoGiro) * 0.006, estado.rot[1]]; desenhar(); }
       ultimoGiro = agora;
       requestAnimationFrame(girarSozinho);
@@ -590,11 +905,26 @@ Explique o que acontecia nesse lugar nessa época: quem vivia ou governava ali, 
       ev.currentTarget.classList.toggle('ativo', estado.girando);
       if (estado.girando) { ultimoGiro = performance.now(); requestAnimationFrame(girarSozinho); }
     });
+    view.querySelectorAll('[data-modo]').forEach(b => b.addEventListener('click', () => { if (estado.modo !== b.dataset.modo) trocarModo(b.dataset.modo); }));
 
-    // ---------- linha do tempo ----------
+    view.querySelector('#globo-filtros').addEventListener('click', ev => {
+      const b = ev.target.closest('button'); if (!b) return;
+      if (b.hasAttribute('data-oceanos')) {
+        estado.oceanos = !estado.oceanos;
+        try { localStorage.setItem(LS_OCEANOS, estado.oceanos ? '1' : '0'); } catch (e) { /* ignora */ }
+      } else {
+        estado.continente = b.dataset.filtro || null;
+        const c = estado.continente && dados.continentes[estado.continente];
+        if (c) girarPara(c.centro);
+        renderPainel();
+      }
+      renderFiltros(); pedirDesenho();
+    });
+
+    // linha do tempo
     slider.addEventListener('input', () => definirAno(T.anoEm(Number(slider.value) / 10000), { mover: false }));
     slider.addEventListener('keydown', ev => {
-      if (ev.key === 'ArrowRight' || ev.key === 'ArrowUp' || ev.key === 'ArrowLeft' || ev.key === 'ArrowDown') {
+      if (['ArrowRight', 'ArrowUp', 'ArrowLeft', 'ArrowDown'].includes(ev.key)) {
         ev.preventDefault();
         definirAno(T.proximo(estado.ano, ev.key === 'ArrowRight' || ev.key === 'ArrowUp' ? 1 : -1));
       }
@@ -617,13 +947,29 @@ Explique o que acontecia nesse lugar nessa época: quem vivia ou governava ali, 
       if (estado.ano >= T.ANO_MAX) definirAno(T.ANO_MIN);
       play.textContent = '❚❚';
       timerPlay = setInterval(() => {
-        if (!document.body.contains(canvas) || estado.ano >= T.ANO_MAX) return pararPlay();
+        if (!vivo() || estado.ano >= T.ANO_MAX || estado.modo !== 'terra') return pararPlay();
         definirAno(T.proximo(estado.ano, 1));
       }, 120);
     });
 
-    const aoRedimensionar = () => { if (!document.body.contains(canvas)) return window.removeEventListener('resize', aoRedimensionar); medir(); pedirDesenho(); };
+    // controles do sistema solar
+    const solarPlay = view.querySelector('#solar-play');
+    solarPlay.addEventListener('click', () => {
+      estado.tocandoSolar = !estado.tocandoSolar;
+      solarPlay.textContent = estado.tocandoSolar ? '❚❚' : '▶';
+    });
+    view.querySelector('#solar-velocidades').addEventListener('click', ev => {
+      const b = ev.target.closest('[data-vel]');
+      if (!b) return;
+      estado.velocidade = Number(b.dataset.vel);
+      view.querySelectorAll('[data-vel]').forEach(x => x.classList.toggle('chip-active', x === b));
+      if (!estado.tocandoSolar) solarPlay.click();
+    });
+    view.querySelector('#solar-hoje').addEventListener('click', () => { estado.data = new Date(); desenhar(); });
+
+    const aoRedimensionar = () => { if (!vivo()) return window.removeEventListener('resize', aoRedimensionar); medir(); pedirDesenho(); };
     window.addEventListener('resize', aoRedimensionar);
+    renderFiltros();
     medir();
     definirAno(estado.ano);
   }

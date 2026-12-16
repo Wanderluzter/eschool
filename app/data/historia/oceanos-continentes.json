@@ -1,0 +1,308 @@
+{
+ "nota": "Textos escritos para o Eschool, com números arredondados de fontes de referência (atlas e organismos internacionais). Descrevem o mundo de hoje.",
+ "oceanos": [
+  {
+   "id": "pacifico",
+   "nome": "Oceano Pacífico",
+   "rotulo": [
+    -160,
+    0
+   ],
+   "rotulos": [
+    [
+     -150,
+     5
+    ],
+    [
+     165,
+     -20
+    ]
+   ],
+   "dados": {
+    "Área": "cerca de 165 milhões de km² (o maior, maior que todos os continentes juntos)",
+    "Profundidade média": "cerca de 4.000 m",
+    "Ponto mais profundo": "Fossa das Marianas, cerca de 10.900 m",
+    "Salinidade": "cerca de 3,5%"
+   },
+   "secoes": {
+    "Clima": "Controla boa parte do clima do planeta. O El Niño e a La Niña, oscilações de temperatura da água no Pacífico equatorial, mudam chuvas e secas em vários continentes.",
+    "Fauna": "Recifes de coral (como a Grande Barreira, na Austrália), baleias, atuns, tubarões, tartarugas marinhas e muita vida nas fossas profundas.",
+    "Flora": "Fitoplâncton, que produz boa parte do oxigênio do planeta, florestas de algas (kelp) nas costas frias e manguezais nas costas tropicais.",
+    "Economia": "Rotas de comércio entre Ásia e Américas, grandes áreas de pesca e portos como Xangai, Singapura e Los Angeles.",
+    "Política": "Os países controlam o mar até 200 milhas náuticas da costa (zona econômica exclusiva, pela Convenção da ONU sobre o Direito do Mar). Há disputas no Mar da China Meridional.",
+    "História": "Foi navegado pelos povos austronésios e polinésios por milhares de anos antes da chegada de Fernão de Magalhães, em 1520–1521, que lhe deu o nome."
+   }
+  },
+  {
+   "id": "atlantico",
+   "nome": "Oceano Atlântico",
+   "rotulo": [
+    -35,
+    10
+   ],
+   "rotulos": [
+    [
+     -40,
+     30
+    ],
+    [
+     -20,
+     -25
+    ]
+   ],
+   "dados": {
+    "Área": "cerca de 106 milhões de km²",
+    "Profundidade média": "cerca de 3.600 m",
+    "Ponto mais profundo": "Fossa de Porto Rico, cerca de 8.400 m",
+    "Salinidade": "cerca de 3,5% (o mais salgado dos grandes oceanos)"
+   },
+   "secoes": {
+    "Clima": "A Corrente do Golfo leva água quente do Caribe para a Europa e deixa o inverno europeu mais ameno. No verão do norte, forma furacões que atingem o Caribe e a América do Norte.",
+    "Fauna": "Bacalhau, arenque, atuns, baleias-jubarte, tartarugas e a vida da Dorsal Mesoatlântica, uma cordilheira submarina.",
+    "Flora": "Fitoplâncton, o Mar de Sargaços (com algas que flutuam) e manguezais nas costas tropicais, como no Brasil.",
+    "Economia": "A rota mais antiga do comércio intercontinental moderno, pesca, petróleo no fundo do mar (como o pré-sal brasileiro) e cabos de internet.",
+    "Política": "Regido pela Convenção da ONU sobre o Direito do Mar. Organizações regionais definem cotas de pesca.",
+    "História": "Separou Europa, África e Américas até as navegações do século XV. Foi a rota do tráfico de pessoas escravizadas da África para as Américas, entre os séculos XVI e XIX."
+   }
+  },
+  {
+   "id": "indico",
+   "nome": "Oceano Índico",
+   "rotulo": [
+    78,
+    -20
+   ],
+   "rotulos": [
+    [
+     75,
+     -15
+    ]
+   ],
+   "dados": {
+    "Área": "cerca de 70 milhões de km²",
+    "Profundidade média": "cerca de 3.700 m",
+    "Ponto mais profundo": "Fossa de Java (ou da Sunda), cerca de 7.200 m",
+    "Salinidade": "cerca de 3,5%"
+   },
+   "secoes": {
+    "Clima": "As monções, ventos que mudam de direção com as estações, trazem as chuvas do sul da Ásia. É o oceano mais quente.",
+    "Fauna": "Recifes de coral, dugongos, baleias, tubarões-baleia e peixes de recife.",
+    "Flora": "Grandes manguezais, como os Sundarbans (Índia e Bangladesh), e pradarias de ervas marinhas.",
+    "Economia": "Rota do petróleo do Golfo Pérsico para a Ásia e a Europa, pesca e turismo em ilhas como as Maldivas.",
+    "Política": "Passagens estreitas, como os estreitos de Ormuz, Malaca e Bab el-Mandeb, são pontos sensíveis para o comércio mundial.",
+    "História": "Mercadores árabes, indianos, persas, africanos e chineses o atravessavam com as monções muito antes dos europeus. Vasco da Gama chegou à Índia por ele em 1498."
+   }
+  },
+  {
+   "id": "artico",
+   "nome": "Oceano Ártico",
+   "rotulo": [
+    0,
+    84
+   ],
+   "rotulos": [
+    [
+     0,
+     84
+    ]
+   ],
+   "dados": {
+    "Área": "cerca de 14 milhões de km² (o menor)",
+    "Profundidade média": "cerca de 1.200 m",
+    "Ponto mais profundo": "Fossa Molloy, cerca de 5.500 m",
+    "Gelo": "Parte fica coberta de gelo o ano todo; a área de gelo no verão vem diminuindo com o aquecimento global"
+   },
+   "secoes": {
+    "Clima": "Frio extremo, com noites e dias que duram meses perto do polo. Aquece mais rápido que o resto do planeta.",
+    "Fauna": "Ursos-polares, focas, morsas, narvais, belugas e bacalhau-do-ártico.",
+    "Flora": "Algas que crescem embaixo do gelo e fitoplâncton no verão.",
+    "Economia": "Pesca, petróleo e gás. Com menos gelo, novas rotas de navegação entre Europa e Ásia começam a ser usadas.",
+    "Política": "Os países da região (Rússia, Canadá, Estados Unidos, Noruega, Dinamarca pela Groenlândia, entre outros) cooperam no Conselho do Ártico e disputam o fundo do mar.",
+    "História": "Povos como os inuítes vivem nas costas há milhares de anos. Exploradores buscaram por séculos uma passagem pelo norte entre o Atlântico e o Pacífico."
+   }
+  },
+  {
+   "id": "austral",
+   "nome": "Oceano Austral",
+   "rotulo": [
+    30,
+    -63
+   ],
+   "rotulos": [
+    [
+     30,
+     -63
+    ],
+    [
+     -120,
+     -65
+    ]
+   ],
+   "dados": {
+    "Área": "cerca de 21 milhões de km²",
+    "Profundidade média": "cerca de 3.300 m",
+    "Ponto mais profundo": "cerca de 7.400 m, na Fossa das Sandwich do Sul",
+    "Limite": "Envolve a Antártida, ao sul de 60° de latitude"
+   },
+   "secoes": {
+    "Clima": "A Corrente Circumpolar Antártica, a mais forte do mundo, gira em volta da Antártida e isola o continente, mantendo-o gelado.",
+    "Fauna": "Krill (base da cadeia alimentar), pinguins, focas, albatrozes e baleias.",
+    "Flora": "Fitoplâncton e algas do gelo marinho.",
+    "Economia": "Pesca regulada de krill e de merluza-negra, turismo e pesquisa científica.",
+    "Política": "Coberto pelo Tratado da Antártida (1959), que reserva a região para fins pacíficos e para a ciência.",
+    "História": "Só foi reconhecido como oceano separado pela Organização Hidrográfica Internacional em 2000 e pela National Geographic em 2021."
+   }
+  },
+  {
+   "id": "caspio",
+   "nome": "Mar Cáspio",
+   "rotulo": [
+    51,
+    42
+   ],
+   "rotulos": [],
+   "dados": {
+    "Área": "cerca de 370 mil km²",
+    "Tipo": "O maior lago do mundo, de água salobra, sem ligação com o oceano"
+   },
+   "secoes": {
+    "Fauna": "Esturjões (de onde vem o caviar) e a foca-do-cáspio.",
+    "Economia": "Petróleo e gás no fundo do lago.",
+    "Política": "Dividido entre Rússia, Cazaquistão, Turcomenistão, Irã e Azerbaijão por um acordo de 2018."
+   }
+  }
+ ],
+ "continentes": {
+  "África": {
+   "centro": [
+    20,
+    3
+   ],
+   "dados": {
+    "Área": "cerca de 30 milhões de km²",
+    "Países hoje": "54",
+    "População": "cerca de 1,5 bilhão de pessoas (2024)"
+   },
+   "secoes": {
+    "Clima": "Do deserto do Saara e do Kalahari às florestas tropicais do Congo e às savanas do leste.",
+    "Fauna": "Elefantes, leões, girafas, gorilas, hipopótamos e grandes migrações de gnus.",
+    "Flora": "Florestas tropicais, savanas com acácias e baobás, e a vegetação do Cabo, muito rica em espécies.",
+    "Economia": "Agricultura, mineração (ouro, cobre, cobalto, petróleo) e serviços em crescimento.",
+    "Política": "Quase todos os países ficaram independentes entre 1950 e 1980. A União Africana reúne todos os 54.",
+    "História": "Berço da humanidade: o Homo sapiens surgiu aqui há cerca de 300 mil anos."
+   }
+  },
+  "Europa": {
+   "centro": [
+    15,
+    50
+   ],
+   "dados": {
+    "Área": "cerca de 10 milhões de km²",
+    "Países hoje": "cerca de 44",
+    "População": "cerca de 740 milhões de pessoas (2024)"
+   },
+   "secoes": {
+    "Clima": "Temperado na maior parte, mediterrâneo no sul e frio no norte e no leste.",
+    "Fauna": "Cervos, javalis, lobos, ursos-pardos e muitas aves migratórias.",
+    "Flora": "Florestas de carvalho, faia e pinheiro, e vegetação mediterrânea.",
+    "Economia": "Indústria, serviços e agricultura muito produtiva. A União Europeia é um dos maiores mercados do mundo.",
+    "Política": "A maioria dos países é democracia parlamentar. A União Europeia reúne 27 deles.",
+    "História": "Berço da Grécia e de Roma antigas, das navegações, da Revolução Industrial e das duas guerras mundiais."
+   }
+  },
+  "Ásia": {
+   "centro": [
+    90,
+    35
+   ],
+   "dados": {
+    "Área": "cerca de 44,5 milhões de km² (o maior)",
+    "Países hoje": "cerca de 48",
+    "População": "cerca de 4,8 bilhões de pessoas (2024), mais da metade da humanidade"
+   },
+   "secoes": {
+    "Clima": "Do frio da Sibéria às monções do sul e aos desertos do centro e do Oriente Médio.",
+    "Fauna": "Tigres, pandas, orangotangos, elefantes-asiáticos e iaques.",
+    "Flora": "Florestas boreais, bambuzais, florestas tropicais do sudeste e estepes.",
+    "Economia": "Inclui a China, a Índia e o Japão, entre as maiores economias do mundo.",
+    "Política": "Muita variedade: democracias, monarquias e regimes de partido único.",
+    "História": "Berço da Mesopotâmia, da Índia e da China antigas, das grandes religiões e da Rota da Seda."
+   }
+  },
+  "América do Norte": {
+   "centro": [
+    -95,
+    35
+   ],
+   "dados": {
+    "Área": "cerca de 24,7 milhões de km²",
+    "Países hoje": "23",
+    "População": "cerca de 600 milhões de pessoas (2024)"
+   },
+   "secoes": {
+    "Clima": "Do Ártico canadense aos desertos do México e ao clima tropical do Caribe e da América Central.",
+    "Fauna": "Bisões, ursos, alces, águias-americanas e onças.",
+    "Flora": "Florestas boreais, sequoias, pradarias e florestas tropicais no sul.",
+    "Economia": "Os Estados Unidos são a maior economia do mundo; Canadá e México são grandes parceiros.",
+    "Política": "Democracias federais nos maiores países.",
+    "História": "Lar de povos como os maias, astecas e haudenosaunee antes da colonização europeia, a partir de 1492."
+   }
+  },
+  "América do Sul": {
+   "centro": [
+    -60,
+    -15
+   ],
+   "dados": {
+    "Área": "cerca de 17,8 milhões de km²",
+    "Países hoje": "12",
+    "População": "cerca de 440 milhões de pessoas (2024)"
+   },
+   "secoes": {
+    "Clima": "Tropical na Amazônia, árido no Atacama (o deserto mais seco do mundo) e frio na Patagônia e nos Andes.",
+    "Fauna": "Onças, antas, araras, preguiças, lhamas e a maior variedade de espécies do planeta.",
+    "Flora": "A Floresta Amazônica, o Cerrado, a Mata Atlântica e os Pampas.",
+    "Economia": "Agricultura e pecuária, mineração, petróleo e indústria, com o Brasil como maior economia.",
+    "Política": "Repúblicas presidencialistas; o Mercosul reúne parte dos países.",
+    "História": "Lar dos incas e de muitos outros povos antes da colonização espanhola e portuguesa, a partir de 1500."
+   }
+  },
+  "Oceania": {
+   "centro": [
+    140,
+    -25
+   ],
+   "dados": {
+    "Área": "cerca de 8,5 milhões de km²",
+    "Países hoje": "14",
+    "População": "cerca de 45 milhões de pessoas (2024)"
+   },
+   "secoes": {
+    "Clima": "Árido no centro da Austrália, tropical no norte e nas ilhas, temperado na Nova Zelândia.",
+    "Fauna": "Cangurus, coalas, ornitorrincos, kiwis e a Grande Barreira de Corais.",
+    "Flora": "Eucaliptos, acácias e florestas tropicais nas ilhas.",
+    "Economia": "Mineração e agricultura na Austrália, turismo e pesca nas ilhas.",
+    "Política": "Austrália e Nova Zelândia são democracias parlamentares; muitas ilhas ficaram independentes após 1960.",
+    "História": "Os aborígenes australianos chegaram há pelo menos 50 mil anos; os polinésios povoaram as ilhas do Pacífico ao longo de milhares de anos."
+   }
+  },
+  "Antártida": {
+   "centro": [
+    0,
+    -80
+   ],
+   "dados": {
+    "Área": "cerca de 14 milhões de km²",
+    "População": "sem moradores permanentes; alguns milhares de cientistas"
+   },
+   "secoes": {
+    "Clima": "O lugar mais frio, seco e ventoso da Terra. Quase todo coberto por gelo, com cerca de 2 km de espessura em média.",
+    "Fauna": "Pinguins, focas e aves marinhas nas costas.",
+    "Flora": "Musgos, liquens e apenas duas plantas com flores.",
+    "Política": "O Tratado da Antártida (1959) reserva o continente para a paz e a ciência.",
+    "História": "Avistada em 1820 e alcançada no Polo Sul em 1911, pela expedição de Roald Amundsen."
+   }
+  }
+ }
+}

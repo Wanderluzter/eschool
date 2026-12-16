@@ -1,0 +1,394 @@
+{
+ "nota": "Dados arredondados da NASA (Planetary Fact Sheet, domínio público). Órbitas: elementos keplerianos aproximados do JPL (Standish), válidos de 1800 a 2050; fora disso as posições são ilustrativas. Contagem de luas de 2025, pode mudar com novas descobertas.",
+ "corpos": [
+  {
+   "id": "sol",
+   "nome": "Sol",
+   "tipo": "Estrela",
+   "cor": "#fbbf24",
+   "raio_km": 696340,
+   "dados": {
+    "Diâmetro": "1.392.700 km (109 Terras)",
+    "Massa": "333 mil vezes a da Terra (99,8% da massa do Sistema Solar)",
+    "Gravidade na superfície": "274 m/s² (28 vezes a da Terra)",
+    "Rotação": "cerca de 25 dias no equador e 35 nos polos",
+    "Temperatura": "cerca de 5.500 °C na superfície e 15 milhões °C no núcleo",
+    "Composição": "Hidrogênio (cerca de 73%) e hélio (cerca de 25%)",
+    "Idade": "cerca de 4,6 bilhões de anos"
+   },
+   "texto": "Uma estrela anã amarela. A fusão de hidrogênio em hélio no núcleo produz a luz e o calor que mantêm a vida na Terra. A luz leva cerca de 8 minutos e 20 segundos para chegar até nós."
+  },
+  {
+   "id": "mercurio",
+   "nome": "Mercúrio",
+   "tipo": "Planeta rochoso",
+   "cor": "#a8a29e",
+   "raio_km": 2440,
+   "orbita": {
+    "a": [
+     0.38709927,
+     3.7e-07
+    ],
+    "e": [
+     0.20563593,
+     1.906e-05
+    ],
+    "I": [
+     7.00497902,
+     -0.00594749
+    ],
+    "L": [
+     252.2503235,
+     149472.67411175
+    ],
+    "w": [
+     77.45779628,
+     0.16047689
+    ],
+    "O": [
+     48.33076593,
+     -0.12534081
+    ]
+   },
+   "dados": {
+    "Diâmetro": "4.879 km",
+    "Massa": "0,055 Terra",
+    "Gravidade": "3,7 m/s² (38% da Terra)",
+    "Velocidade de escape": "4,3 km/s",
+    "Distância média do Sol": "57,9 milhões de km (0,39 UA)",
+    "Ano": "88 dias terrestres",
+    "Dia solar": "176 dias terrestres",
+    "Temperatura": "de −180 °C à noite a 430 °C de dia",
+    "Atmosfera": "Quase nenhuma: uma exosfera muito rarefeita de oxigênio, sódio, hidrogênio, hélio e potássio",
+    "Luas": "0"
+   },
+   "texto": "O menor planeta e o mais próximo do Sol. Sem atmosfera para guardar calor, tem a maior variação de temperatura do Sistema Solar. A superfície é cheia de crateras, como a da Lua."
+  },
+  {
+   "id": "venus",
+   "nome": "Vênus",
+   "tipo": "Planeta rochoso",
+   "cor": "#fcd34d",
+   "raio_km": 6052,
+   "orbita": {
+    "a": [
+     0.72333566,
+     3.9e-06
+    ],
+    "e": [
+     0.00677672,
+     -4.107e-05
+    ],
+    "I": [
+     3.39467605,
+     -0.0007889
+    ],
+    "L": [
+     181.9790995,
+     58517.81538729
+    ],
+    "w": [
+     131.60246718,
+     0.00268329
+    ],
+    "O": [
+     76.67984255,
+     -0.27769418
+    ]
+   },
+   "dados": {
+    "Diâmetro": "12.104 km",
+    "Massa": "0,815 Terra",
+    "Gravidade": "8,9 m/s² (91% da Terra)",
+    "Velocidade de escape": "10,4 km/s",
+    "Distância média do Sol": "108,2 milhões de km (0,72 UA)",
+    "Ano": "225 dias terrestres",
+    "Rotação": "243 dias terrestres, ao contrário dos outros planetas",
+    "Temperatura": "cerca de 464 °C, o planeta mais quente",
+    "Atmosfera": "Muito densa (pressão 92 vezes a da Terra): 96,5% de gás carbônico e 3,5% de nitrogênio, com nuvens de ácido sulfúrico",
+    "Luas": "0"
+   },
+   "texto": "Tem quase o tamanho da Terra, mas um efeito estufa descontrolado o deixa mais quente que Mercúrio. É o objeto mais brilhante do céu noturno depois da Lua."
+  },
+  {
+   "id": "terra",
+   "nome": "Terra",
+   "tipo": "Planeta rochoso",
+   "cor": "#3b82f6",
+   "raio_km": 6371,
+   "orbita": {
+    "a": [
+     1.00000261,
+     5.62e-06
+    ],
+    "e": [
+     0.01671123,
+     -4.392e-05
+    ],
+    "I": [
+     -1.531e-05,
+     -0.01294668
+    ],
+    "L": [
+     100.46457166,
+     35999.37244981
+    ],
+    "w": [
+     102.93768193,
+     0.32327364
+    ],
+    "O": [
+     0.0,
+     0.0
+    ]
+   },
+   "dados": {
+    "Diâmetro": "12.756 km",
+    "Massa": "5,97 × 10²⁴ kg",
+    "Gravidade": "9,8 m/s²",
+    "Velocidade de escape": "11,2 km/s",
+    "Distância média do Sol": "149,6 milhões de km (1 UA)",
+    "Ano": "365,25 dias",
+    "Dia": "24 horas",
+    "Temperatura média": "cerca de 15 °C",
+    "Atmosfera": "78% de nitrogênio, 21% de oxigênio, 0,9% de argônio e traços de gás carbônico e vapor d'água",
+    "Luas": "1 (a Lua)"
+   },
+   "texto": "O único lugar conhecido com vida. Tem água líquida na superfície, placas tectônicas e um campo magnético que protege da radiação do Sol."
+  },
+  {
+   "id": "marte",
+   "nome": "Marte",
+   "tipo": "Planeta rochoso",
+   "cor": "#dc6b3c",
+   "raio_km": 3390,
+   "orbita": {
+    "a": [
+     1.52371034,
+     1.847e-05
+    ],
+    "e": [
+     0.0933941,
+     7.882e-05
+    ],
+    "I": [
+     1.84969142,
+     -0.00813131
+    ],
+    "L": [
+     -4.55343205,
+     19140.30268499
+    ],
+    "w": [
+     -23.94362959,
+     0.44441088
+    ],
+    "O": [
+     49.55953891,
+     -0.29257343
+    ]
+   },
+   "dados": {
+    "Diâmetro": "6.792 km",
+    "Massa": "0,107 Terra",
+    "Gravidade": "3,7 m/s² (38% da Terra)",
+    "Velocidade de escape": "5,0 km/s",
+    "Distância média do Sol": "227,9 milhões de km (1,52 UA)",
+    "Ano": "687 dias terrestres",
+    "Dia": "24 h 40 min",
+    "Temperatura média": "cerca de −65 °C",
+    "Atmosfera": "Fina (menos de 1% da pressão da Terra): 95% de gás carbônico, 2,8% de nitrogênio e 2% de argônio",
+    "Luas": "2 (Fobos e Deimos)"
+   },
+   "texto": "O planeta vermelho, cor que vem do óxido de ferro do solo. Tem o maior vulcão conhecido, o Monte Olimpo, e sinais de que já teve água líquida. É estudado por robôs na superfície."
+  },
+  {
+   "id": "jupiter",
+   "nome": "Júpiter",
+   "tipo": "Gigante gasoso",
+   "cor": "#d6b48a",
+   "raio_km": 69911,
+   "aneis": true,
+   "orbita": {
+    "a": [
+     5.202887,
+     -0.00011607
+    ],
+    "e": [
+     0.04838624,
+     -0.00013253
+    ],
+    "I": [
+     1.30439695,
+     -0.00183714
+    ],
+    "L": [
+     34.39644051,
+     3034.74612775
+    ],
+    "w": [
+     14.72847983,
+     0.21252668
+    ],
+    "O": [
+     100.47390909,
+     0.20469106
+    ]
+   },
+   "dados": {
+    "Diâmetro": "142.984 km (11 Terras)",
+    "Massa": "318 Terras",
+    "Gravidade": "23,1 m/s² (2,4 vezes a da Terra, no nível das nuvens)",
+    "Velocidade de escape": "59,5 km/s",
+    "Distância média do Sol": "778,5 milhões de km (5,2 UA)",
+    "Ano": "11,9 anos terrestres",
+    "Dia": "9 h 56 min, o mais curto",
+    "Temperatura": "cerca de −110 °C no topo das nuvens",
+    "Atmosfera": "Cerca de 90% de hidrogênio e 10% de hélio, com amônia e metano",
+    "Luas": "Mais de 90, entre elas Io, Europa, Ganimedes e Calisto"
+   },
+   "texto": "O maior planeta. A Grande Mancha Vermelha é uma tempestade maior que a Terra que dura há séculos. Tem anéis finos e escuros."
+  },
+  {
+   "id": "saturno",
+   "nome": "Saturno",
+   "tipo": "Gigante gasoso",
+   "cor": "#e8d29a",
+   "raio_km": 58232,
+   "aneis": true,
+   "orbita": {
+    "a": [
+     9.53667594,
+     -0.0012506
+    ],
+    "e": [
+     0.05386179,
+     -0.00050991
+    ],
+    "I": [
+     2.48599187,
+     0.00193609
+    ],
+    "L": [
+     49.95424423,
+     1222.49362201
+    ],
+    "w": [
+     92.59887831,
+     -0.41897216
+    ],
+    "O": [
+     113.66242448,
+     -0.28867794
+    ]
+   },
+   "dados": {
+    "Diâmetro": "120.536 km (9,5 Terras)",
+    "Massa": "95 Terras",
+    "Gravidade": "9,0 m/s² (no nível das nuvens)",
+    "Velocidade de escape": "35,5 km/s",
+    "Distância média do Sol": "1,43 bilhão de km (9,5 UA)",
+    "Ano": "29,4 anos terrestres",
+    "Dia": "10 h 33 min",
+    "Temperatura": "cerca de −140 °C",
+    "Atmosfera": "Cerca de 96% de hidrogênio e 3% de hélio",
+    "Luas": "Mais de 270 conhecidas, entre elas Titã, com atmosfera densa"
+   },
+   "texto": "Famoso pelos anéis largos e brilhantes, feitos de gelo e rocha. É tão pouco denso que, em teoria, boiaria na água."
+  },
+  {
+   "id": "urano",
+   "nome": "Urano",
+   "tipo": "Gigante de gelo",
+   "cor": "#7dd3fc",
+   "raio_km": 25362,
+   "aneis": true,
+   "orbita": {
+    "a": [
+     19.18916464,
+     -0.00196176
+    ],
+    "e": [
+     0.04725744,
+     -4.397e-05
+    ],
+    "I": [
+     0.77263783,
+     -0.00242939
+    ],
+    "L": [
+     313.23810451,
+     428.48202785
+    ],
+    "w": [
+     170.9542763,
+     0.40805281
+    ],
+    "O": [
+     74.01692503,
+     0.04240589
+    ]
+   },
+   "dados": {
+    "Diâmetro": "51.118 km (4 Terras)",
+    "Massa": "14,5 Terras",
+    "Gravidade": "8,7 m/s²",
+    "Velocidade de escape": "21,3 km/s",
+    "Distância média do Sol": "2,87 bilhões de km (19,2 UA)",
+    "Ano": "84 anos terrestres",
+    "Dia": "17 h 14 min",
+    "Temperatura": "cerca de −195 °C",
+    "Atmosfera": "Hidrogênio (cerca de 83%), hélio (15%) e metano (2%), que dá a cor azul-esverdeada",
+    "Luas": "Cerca de 29, entre elas Titânia e Oberon"
+   },
+   "texto": "Gira deitado: o eixo é inclinado cerca de 98°, então cada polo passa 42 anos de dia e 42 de noite. Foi o primeiro planeta descoberto com telescópio, em 1781."
+  },
+  {
+   "id": "netuno",
+   "nome": "Netuno",
+   "tipo": "Gigante de gelo",
+   "cor": "#3b5bdb",
+   "raio_km": 24622,
+   "aneis": true,
+   "orbita": {
+    "a": [
+     30.06992276,
+     0.00026291
+    ],
+    "e": [
+     0.00859048,
+     5.105e-05
+    ],
+    "I": [
+     1.77004347,
+     0.00035372
+    ],
+    "L": [
+     -55.12002969,
+     218.45945325
+    ],
+    "w": [
+     44.96476227,
+     -0.32241464
+    ],
+    "O": [
+     131.78422574,
+     -0.00508664
+    ]
+   },
+   "dados": {
+    "Diâmetro": "49.528 km (3,9 Terras)",
+    "Massa": "17 Terras",
+    "Gravidade": "11,0 m/s²",
+    "Velocidade de escape": "23,5 km/s",
+    "Distância média do Sol": "4,5 bilhões de km (30,1 UA)",
+    "Ano": "165 anos terrestres",
+    "Dia": "16 h 6 min",
+    "Temperatura": "cerca de −200 °C",
+    "Atmosfera": "Hidrogênio (cerca de 80%), hélio (19%) e metano",
+    "Luas": "16, entre elas Tritão, que gira ao contrário"
+   },
+   "texto": "O planeta mais distante do Sol, com os ventos mais rápidos do Sistema Solar, de mais de 2.000 km/h. Foi descoberto em 1846 por cálculo, antes de ser visto."
+  }
+ ]
+}
