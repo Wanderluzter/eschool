@@ -379,3 +379,65 @@ a.tema-linha:hover { text-decoration: none; background: #f8fafc; border-color: #
   .resultado-topo { flex-direction: column; align-items: flex-start; gap: 4px; }
   .barra-linha { grid-template-columns: 1fr 1fr 64px; }
 }
+
+/* ---------- Globo da história (js/globo/view.js) ---------- */
+.globo-wrap { display: grid; grid-template-columns: minmax(0, 1fr) 360px; gap: 20px; align-items: start; }
+.globo-palco { position: relative; background: radial-gradient(circle at 50% 45%, #1e293b 0%, #0b1120 70%); border-radius: var(--radius); overflow: hidden; box-shadow: var(--shadow); min-height: 320px; }
+.globo-palco canvas { display: block; touch-action: none; cursor: grab; }
+.globo-palco canvas:active { cursor: grabbing; }
+.globo-controles { position: absolute; right: 12px; top: 12px; display: flex; flex-direction: column; gap: 6px; }
+.globo-controles .icon-btn { background: rgba(255,255,255,0.9); }
+.globo-controles .icon-btn.ativo { background: var(--accent); color: #fff; border-color: var(--accent); }
+.globo-aviso { position: absolute; left: 12px; right: 64px; bottom: 12px; background: rgba(15,23,42,0.78); color: #f1f5f9; font-size: 0.82rem; padding: 8px 12px; border-radius: 8px; }
+.globo-aviso.hidden, .globo-tooltip.hidden { display: none; }
+.globo-tooltip { position: absolute; pointer-events: none; background: #0f172a; color: #fff; font-size: 0.8rem; padding: 4px 8px; border-radius: 6px; white-space: nowrap; }
+.globo-carregando { position: absolute; inset: 0; display: flex; align-items: center; justify-content: center; color: #cbd5e1; padding: 20px; text-align: center; }
+.globo-painel { display: flex; flex-direction: column; gap: 12px; max-height: 78vh; overflow-y: auto; }
+.globo-bloco { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 16px; box-shadow: var(--shadow); }
+.globo-bloco h2 { font-size: 1.15rem; margin: 2px 0 6px; }
+.globo-bloco h3 { font-size: 1.05rem; margin: 2px 0 4px; display: flex; align-items: center; gap: 8px; }
+.globo-bloco p { margin: 6px 0; line-height: 1.5; font-size: 0.92rem; }
+.globo-rotulo { font-size: 0.72rem; text-transform: uppercase; letter-spacing: 0.06em; color: var(--text-muted); font-weight: 600; }
+.globo-sub { font-size: 0.8rem; color: var(--text-muted); margin: 10px 0 6px; font-weight: 600; }
+.globo-chips { display: flex; flex-wrap: wrap; gap: 6px; margin: 8px 0; }
+.globo-chips .chip { padding: 4px 10px; font-size: 0.8rem; }
+.globo-lugar { color: var(--text-muted); font-size: 0.85rem !important; }
+.globo-cor { display: inline-block; width: 12px; height: 12px; border-radius: 3px; flex: none; }
+.globo-acoes { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 10px; }
+.globo-acoes .primary-btn, .globo-acoes .secondary-btn, .globo-ia-btn { font-size: 0.85rem; padding: 7px 12px; }
+.globo-ia-btn { margin-top: 10px; }
+.globo-ia { margin-top: 10px; }
+.globo-ia-texto { font-size: 0.9rem; line-height: 1.5; }
+.globo-ia-nota { font-size: 0.75rem !important; color: var(--text-muted); }
+.globo-lista-entidades { display: flex; flex-wrap: wrap; gap: 4px; max-height: 160px; overflow-y: auto; }
+.globo-entidade { display: inline-flex; align-items: center; gap: 5px; border: 1px solid var(--border); background: var(--surface); border-radius: 6px; padding: 3px 7px; font-size: 0.78rem; cursor: pointer; color: var(--text); }
+.globo-entidade i { width: 9px; height: 9px; border-radius: 2px; }
+.globo-entidade:hover { background: #f1f5f9; }
+.globo-eventos { display: flex; flex-direction: column; gap: 6px; margin-top: 8px; }
+.globo-evento { text-align: left; border: 1px solid var(--border); background: var(--surface); border-radius: 8px; padding: 7px 10px; cursor: pointer; display: grid; gap: 1px; color: var(--text); }
+.globo-evento:hover, .globo-evento.ativo { border-color: var(--accent); background: #eef2ff; }
+.globo-evento strong { font-size: 0.88rem; }
+.globo-evento small { color: var(--text-muted); font-size: 0.76rem; }
+.globo-evento-ano { font-size: 0.72rem; color: var(--accent); font-weight: 600; }
+.globo-tempo { margin-top: 18px; background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 14px 18px 12px; box-shadow: var(--shadow); }
+.globo-tempo-topo { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.globo-play { width: 44px; height: 44px; border-radius: 999px; padding: 0; font-size: 1rem; }
+.globo-ano { display: flex; flex-direction: column; flex: 1; min-width: 180px; }
+.globo-ano strong { font-size: 1.5rem; line-height: 1.2; }
+.globo-ano span { color: var(--text-muted); font-size: 0.85rem; }
+.globo-ir { display: flex; gap: 6px; }
+.globo-ir input { border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; width: 230px; font: inherit; font-size: 0.85rem; }
+.globo-trilho { position: relative; margin: 14px 0 30px; }
+.globo-trilho input[type=range] { width: 100%; margin: 0; accent-color: var(--accent); height: 28px; cursor: pointer; }
+.globo-marcas { position: absolute; left: 0; right: 0; top: 30px; height: 20px; pointer-events: none; }
+.globo-marca { position: absolute; transform: translateX(-2px); font-size: 0.68rem; color: var(--text-muted); white-space: nowrap; }
+.globo-marca i { position: absolute; left: 0; top: -8px; width: 1px; height: 7px; background: var(--text-muted); }
+.globo-atalhos { display: flex; flex-wrap: wrap; gap: 6px; }
+.globo-atalhos .chip { font-size: 0.78rem; padding: 4px 10px; }
+.globo-fontes { font-size: 0.75rem; color: var(--text-muted); margin-top: 12px; line-height: 1.5; }
+@media (max-width: 900px) {
+  .globo-wrap { grid-template-columns: 1fr; }
+  .globo-painel { max-height: none; }
+  .globo-marca:nth-child(even) { display: none; }
+  .globo-ir input { width: 160px; }
+}

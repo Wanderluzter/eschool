@@ -253,8 +253,12 @@ Sempre que possível, adicionar apoio visual — gravuras, fotos históricas, di
 - Mapa mundi (navegável, com países).
 - Tabela periódica (interativa, com dados por elemento).
 
-### 10.6 Visão de futuro (não implementada ainda)
-Mapa mundi renderizado em 3D do planeta, com um filtro de tempo/idade que altera o visual e a descrição de cada país conforme a época histórica selecionada (ex.: arrastar uma linha do tempo e ver fronteiras, nomes e eventos daquele período). Registrado aqui como visão de longo prazo — não faz parte do escopo do protótipo atual.
+### 10.6 Globo da história (primeira versão implementada em 16/12/2026)
+Mapa mundi renderizado em 3D do planeta, com um filtro de tempo/idade que altera o visual e a descrição de cada país conforme a época histórica selecionada (ex.: arrastar uma linha do tempo e ver fronteiras, nomes e eventos daquele período).
+
+**Primeira versão (aba Globo):** globo ortográfico em canvas (d3-geo), linha do tempo arrastável da formação da Terra até 2024 (escala logarítmica no tempo profundo e linear na história), fronteiras históricas do Cliopatria (CC BY 4.0) de 3400 a.C. a 2024, eras do planeta, panoramas por continente e cerca de 215 eventos com lugar no mapa. Onde não há registro, a IA descreve o lugar e a época, marcada como texto da IA.
+
+**Próximas versões:** continentes na posição da época (paleogeografia), relevo e textura em WebGL, mais eventos locais (Wikidata) e povos sem Estado.
 
 ### 10.7 Objetivo final
 A plataforma deve se tornar a **Enciclopédia definitiva do conhecimento acadêmico**: um sistema de referência completo, multidisciplinar, visualmente rico e didaticamente ativo (tutor + enciclopédia + banco de ferramentas), acessível a qualquer aprendiz.
@@ -286,7 +290,7 @@ A plataforma deve se tornar a **Enciclopédia definitiva do conhecimento acadêm
 | Ferramentas: calculadora | ✅ Feito |
 | Ferramentas: mapa mundi (2D navegável) | ✅ Feito |
 | Ferramentas: tabela periódica interativa | ✅ Feito |
-| Mapa mundi 3D com filtro de época | ⏳ Não implementado (visão de futuro, Seção 10.6) |
+| Mapa mundi 3D com filtro de época | ✅ Primeira versão (aba Globo, Seção 10.6) |
 | Demais áreas (Física, Química, Biologia, Geografia, Sociologia, Línguas, Artes, etc.) | ⏳ Não implementado — próximo passo natural de expansão |
 | Diagnóstico inicial adaptativo, revisão espaçada, analytics de progresso | ⏳ Não implementado — protótipo atual foca em conteúdo + chat + ferramentas |
 

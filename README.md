@@ -55,6 +55,11 @@ app/
     settings.js           painel de configurações (chave de API)
     glossary.js           telas do glossário (lista + página por termo)
     trilhas.js            telas de trilhas (grafo de pré-requisitos + atividades)
+    globo/
+      tempo.js             escala da linha do tempo (log no tempo profundo, linear na história)
+      fronteiras.js        decodifica as fronteiras históricas e diz quais existiam em cada ano
+      nomes.js             nomes em português para os Estados (dicionário + Intl.DisplayNames)
+      view.js              aba Globo: globo 3D em canvas, linha do tempo, painel e IA
     tools/
       calculator.js       calculadora
       worldmap.js          mapa mundi navegável (SVG real, gerado a partir do Natural Earth)
@@ -68,6 +73,12 @@ app/
     countries.json         dados de ~170 países (continente, capital, idioma, moeda)
     periodic-table.json    dados dos 118 elementos químicos
     world-index.json       índice auxiliar id → nome de país
+    historia/
+      fronteiras.json      fronteiras de 3400 a.C. a 2024 (Cliopatria, simplificado; scripts/gen_historia_fronteiras.js)
+      eras.json            eras do planeta e panoramas por continente (texto do Eschool)
+      eventos.json         ~215 eventos com data e lugar, da formação da Terra até hoje (texto do Eschool)
+      land-110m.json, countries-110m.json   litoral e países atuais (world-atlas / Natural Earth)
+  vendor/                  d3-array, d3-geo e topojson-client (ISC), ver LICENCAS.md
   assets/
     world-map.svg          mapa mundi em SVG (177 países, projeção Natural Earth)
 ```
@@ -88,7 +99,7 @@ app/
 
 - **Temas novos:** edite a lista em `scripts/gen_catalogo.py` e rode `python3 scripts/gen_catalogo.py app/data/catalogo.json`. Os ids dos temas existentes não mudam.
 - **Lição escrita à mão:** crie `app/data/licoes/<id-do-tema>.json` seguindo o formato das lições que já existem (`secoes` em Markdown, `conceitos`, `erros_comuns`, `conexoes`, `questoes`) e rode o gerador de novo para marcar o tema como "lição pronta".
-- **Testes automáticos:** `node tests/motor.test.js` confere todas as perguntas das lições, a correção, a rubrica, a calibração e a revisão espaçada.
+- **Testes automáticos:** `node tests/globo.test.js` confere a linha do tempo, as fronteiras, os nomes e os dados do Globo. `node tests/motor.test.js` confere todas as perguntas das lições, a correção, a rubrica, a calibração e a revisão espaçada.
 - **Formato das perguntas:** veja `FORMATO_QUESTOES` em `app/js/ia.js`. Todo item tem `tipo`, `enunciado`, `explicacao`, `conceitos`, `bloom` e `dificuldade` (1 a 5); dissertativas têm `resposta_esperada` e `rubrica`.
 
 ## O que já funciona
@@ -100,17 +111,32 @@ app/
 - Glossário com página própria por termo (16 verbetes nas 3 áreas piloto), com imagens de referência histórica/visual quando disponíveis.
 - Trilhas com grafo de pré-requisitos (8 temas por área) e atividades práticas por tema.
 - Calculadora científica básica.
-- Mapa mundi real e navegável (clique em qualquer país para ver capital, continente, idioma e moeda).
+- Mapa mundi real e navegável em 2D (clique em qualquer país para ver capital, continente, idioma e moeda).
 - Tabela periódica interativa com os 118 elementos.
+- **Globo da história** (aba Globo, `#/globo`): o planeta em 3D que você gira e aproxima, com uma linha do tempo arrastável da formação da Terra (4,54 bilhões de anos atrás) até 2024. Ao arrastar, o globo e o painel mudam na hora, do macro ao micro: a era do planeta, o panorama de cada continente, os Estados e povos com fronteira registrada naquele ano (de 3400 a.C. em diante) e os eventos com lugar no mapa. Clique num Estado, num país ou num ponto vermelho para ver os detalhes; com a chave da OpenRouter, a IA descreve o que acontecia naquele lugar e época (marcado como texto da IA e guardado no navegador).
 
 ## O que ainda não existe (próximos passos)
 
 - Lições escritas e revisadas para todos os 171 temas (hoje são 6; os demais usam lição gerada por IA).
 - Diagnóstico inicial que posiciona você em cada matéria antes do primeiro tema.
-- Mapa mundi em 3D com filtro de época histórica (visão de futuro registrada na spec, Seção 10.6).
+- Globo da história, próximas versões: posição real dos continentes no tempo profundo (reconstruções paleogeográficas, como GPlates/PALEOMAP), relevo e textura em WebGL, muito mais eventos locais (por exemplo, importados do Wikidata) e fronteiras de povos sem Estado.
 - Backend/persistência em nuvem (hoje tudo fica local no navegador via `localStorage`).
 
 A especificação completa do produto (visão, arquitetura de agentes, modelo de dados) está no documento `spec-projeto-aprendizado-agentes.md`, mantido no Claude Project "Eschool".
+
+## Globo da história: fontes, licenças e como regenerar
+
+- **Fronteiras:** [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria), do Seshat Global History Databank, licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Alterações feitas aqui: só entidades do tipo POLITY, geometria simplificada (1%) e codificação compacta própria. Cobre de 3400 a.C. a 2024; as fronteiras antigas são aproximadas e nem todo povo aparece.
+- **Litoral e países atuais:** [world-atlas](https://github.com/topojson/world-atlas) (ISC), derivado do Natural Earth (domínio público).
+- **Bibliotecas:** d3-array, d3-geo e topojson-client (ISC), copiadas em `app/vendor/` (ver `app/vendor/LICENCAS.md`).
+- **Eras, panoramas e eventos:** escritos para o Eschool, com datas aproximadas para os tempos antigos.
+
+Para regenerar `app/data/historia/fronteiras.json` a partir do arquivo original do Cliopatria (`cliopatria.geojson`, dentro do zip do repositório):
+
+```bash
+npm install --no-save mapshaper d3-geo topojson-client world-atlas
+node scripts/gen_historia_fronteiras.js caminho/para/cliopatria.geojson
+```
 
 ## Como os dados em app/data/ e app/assets/world-map.svg foram gerados
 
