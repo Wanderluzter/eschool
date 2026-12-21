@@ -209,4 +209,30 @@ teste('deriva: eventos antigos têm placa e os recentes ficam onde estão', () =
   assert.deepStrictEqual(pal.posicaoEvento(recente, 300), [recente.lo, recente.la]);
 });
 
+teste('oceanos: regiões para pintar cobrem o globo uma vez só, sem anel invertido', () => {
+  const { regioes, limites } = O.regioes(2);
+  let total = 0;
+  for (const [id, coords] of Object.entries(regioes)) {
+    const a = d3.geoArea({ type: 'MultiPolygon', coordinates: coords });
+    assert.ok(a < 2 * Math.PI || id === 'pacifico', `área de ${id}`);
+    total += a;
+  }
+  assert.ok(Math.abs(total / (4 * Math.PI) - 1) < 0.01, 'as regiões somam o globo');
+  assert.deepStrictEqual(Object.keys(regioes).sort(), ['artico', 'atlantico', 'austral', 'caspio', 'indico', 'pacifico']);
+  assert.ok(limites.length > 100);
+  const oc = lerJSON('oceanos-continentes.json');
+  for (const o of oc.oceanos) assert.ok(o.origem && o.origem.ano < 0 && o.origem.texto, `origem de ${o.id}`);
+});
+
+teste('deriva: um ponto de hoje anda com a sua placa e diz desde quando existe no modelo', () => {
+  const pal = P.criar(lerJSON('paleo-merdith2021.json'), { geoArea: d3.geoArea, geoContains: d3.geoContains });
+  const recife = [-34.9, -8.05];
+  assert.strictEqual(pal.desdeQuando(recife), 1000);
+  const hoje = pal.pontoDeHojeEm(recife, 0);
+  assert.ok(d3.geoDistance(hoje.posicao, recife) * 6371 < 5, 'em 0 Ma fica no lugar');
+  const antes = pal.pontoDeHojeEm(recife, 250);
+  assert.ok(d3.geoDistance(antes.posicao, recife) * 6371 > 2000, 'na Pangeia estava longe de onde está hoje');
+  assert.strictEqual(pal.pontoDeHojeEm([-30, 0], 100), null, 'no meio do Atlântico não há terra');
+});
+
 console.log(`\n${ok} testes passaram`);
