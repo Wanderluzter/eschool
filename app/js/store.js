@@ -5,6 +5,7 @@
     progresso: 'eschool.progresso.v1',
     licoes: 'eschool.licoes.geradas.v1',
     banco: 'eschool.banco.gerado.v1',
+    desafio: 'eschool.desafio.v1',
   };
   const MAX_TENTATIVAS = 500;
   const MAX_BANCO_POR_TEMA = 80;
@@ -27,11 +28,15 @@
   }
   function salvarProgresso(p) { gravar(K.progresso, p); }
 
-  function registrarTentativa(tentativa) {
+  /**
+   * Registra uma tentativa. opts.agendar = false não mexe na revisão espaçada do tema: é o caso
+   * do Desafio, que tira só uma ou duas perguntas de cada tema, pouco para reagendar a revisão.
+   */
+  function registrarTentativa(tentativa, { agendar = true } = {}) {
     const p = progresso();
     p.tentativas.push(tentativa);
     if (p.tentativas.length > MAX_TENTATIVAS) p.tentativas = p.tentativas.slice(-MAX_TENTATIVAS);
-    p.temas[tentativa.temaId] = window.Eschool.analise.agendarRevisao(p.temas[tentativa.temaId], tentativa.nota, tentativa.data);
+    if (agendar) p.temas[tentativa.temaId] = window.Eschool.analise.agendarRevisao(p.temas[tentativa.temaId], tentativa.nota, tentativa.data);
     salvarProgresso(p);
     return p;
   }
@@ -67,11 +72,16 @@
     gravar(K.banco, all);
   }
 
+  // Desafio: sequência de dias, desafio de hoje e recordes do modo infinito.
+  function desafio() { return window.Eschool.desafioCore.normalizarEstado(ler(K.desafio, null)); }
+  function salvarDesafio(estado) { return gravar(K.desafio, estado); }
+
   function exportar() {
     return {
       app: 'eschool', formato: 1, exportado_em: new Date().toISOString(),
       progresso: progresso(), licoes: licoesGeradas(), banco: ler(K.banco, {}),
       caderno: window.Eschool.caderno ? window.Eschool.caderno.exportarBackup() : [],
+      desafio: desafio(),
     };
   }
 
@@ -97,6 +107,7 @@
     });
     gravar(K.banco, banco);
     if (Array.isArray(dados.caderno) && window.Eschool.caderno) window.Eschool.caderno.importarBackup(dados.caderno);
+    if (dados.desafio) salvarDesafio(window.Eschool.desafioCore.mesclarEstado(desafio(), dados.desafio));
   }
 
   function apagarProgresso() { localStorage.removeItem(K.progresso); }
@@ -105,6 +116,6 @@
   window.Eschool.store = {
     progresso, registrarTentativa, estadoTema, marcarLicaoLida,
     licaoGerada, salvarLicaoGerada, apagarLicaoGerada, bancoGerado, adicionarAoBanco,
-    exportar, importar, apagarProgresso,
+    desafio, salvarDesafio, exportar, importar, apagarProgresso,
   };
 })();
