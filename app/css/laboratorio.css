@@ -1,0 +1,147 @@
+/* =====================================================================
+   Laboratório: Museu 3D e bancadas de física e química.
+   Usa as mesmas variáveis de style.css, então segue o modo claro e o escuro.
+   ===================================================================== */
+.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+/* Entrada do laboratório */
+.lab-portas { display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 18px; }
+.lab-porta {
+  display: flex; flex-direction: column; gap: 8px; padding: 24px 22px; color: var(--text);
+  background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); box-shadow: var(--shadow);
+  transition: transform .22s var(--ease), box-shadow .22s var(--ease), border-color .22s;
+}
+.lab-porta:hover { transform: translateY(-3px); box-shadow: var(--shadow-hover); border-color: var(--border-strong); text-decoration: none; }
+.lab-porta-icone { font-size: 2.2rem; }
+.lab-porta h2 { margin: 0; font-size: 1.25rem; }
+.lab-porta p { margin: 0; color: var(--text-2); font-size: 0.95rem; }
+.lab-porta-lista { margin-top: auto; padding-top: 6px; color: var(--text-muted); font-size: 0.82rem; }
+.view.entrando .lab-portas > * { animation: subir .4s var(--ease) both; }
+.view.entrando .lab-portas > *:nth-child(2) { animation-delay: .06s; }
+.view.entrando .lab-portas > *:nth-child(3) { animation-delay: .12s; }
+
+.lab-abas, .museu-eras { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 20px; }
+.museu-eras { gap: 14px 22px; align-items: flex-start; }
+.museu-era { display: flex; flex-direction: column; gap: 6px; }
+.museu-era-nome { font-size: 0.72rem; font-weight: 700; letter-spacing: .04em; text-transform: uppercase; color: var(--text-muted); }
+.museu-era-itens { display: flex; flex-wrap: wrap; gap: 6px; }
+
+.lab-temas { display: flex; flex-wrap: wrap; gap: 6px; }
+.lab-chip-tema small { color: inherit; opacity: .7; margin-left: 2px; }
+.lab-creditos { margin-top: 22px; color: var(--text-muted); font-size: 0.8rem; }
+
+/* Museu 3D */
+.museu { display: grid; grid-template-columns: minmax(0, 1.45fr) minmax(280px, 1fr); gap: 22px; align-items: start; }
+.museu-palco {
+  position: relative; border: 1px solid var(--border); border-radius: var(--radius); overflow: hidden;
+  background: radial-gradient(ellipse at 50% 30%, var(--surface) 0%, var(--surface-2) 70%);
+  box-shadow: var(--shadow);
+}
+.museu-canvas { display: block; width: 100%; aspect-ratio: 4 / 3; cursor: grab; touch-action: none; outline: none; }
+.museu-canvas.arrastando { cursor: grabbing; }
+.museu-canvas:focus-visible { box-shadow: inset 0 0 0 3px var(--ring); }
+.museu-palco.sem-3d .museu-canvas { aspect-ratio: 16 / 5; }
+.museu-etiquetas { position: absolute; inset: 0; pointer-events: none; overflow: hidden; }
+.museu-etiquetas.hidden { display: none; }
+.museu-etiqueta {
+  position: absolute; left: 0; top: 0; margin: -11px 0 0 8px; padding: 2px 8px; border-radius: 999px; white-space: nowrap;
+  font-size: 0.72rem; font-weight: 600; color: var(--text); background: var(--glass-chip); border: 1px solid var(--border);
+  box-shadow: var(--shadow); will-change: transform;
+}
+.museu-etiqueta::before { content: ''; position: absolute; left: -7px; top: 50%; width: 6px; height: 6px; margin-top: -3px; border-radius: 50%; background: var(--accent); }
+.museu-aviso { position: absolute; left: 50%; top: 44%; transform: translate(-50%, -50%); margin: 0; padding: 10px 14px; max-width: 80%; text-align: center; color: var(--text-muted); background: var(--glass); border-radius: var(--radius-sm); }
+.museu-aviso.hidden { display: none; }
+.museu-controles { display: flex; flex-wrap: wrap; align-items: center; gap: 10px 14px; padding: 10px 12px; border-top: 1px solid var(--border); background: var(--surface); }
+.museu-controles .secondary-btn { padding: 7px 14px; }
+.museu-fase { display: flex; align-items: center; gap: 8px; flex: 1 1 200px; font-size: 0.82rem; color: var(--text-muted); }
+.museu-fase input { flex: 1; accent-color: var(--accent); }
+.museu-ficha { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 20px 22px; box-shadow: var(--shadow); }
+.museu-ficha h2 { margin: 2px 0 10px; font-size: 1.4rem; }
+.museu-ficha h3 { margin: 18px 0 8px; font-size: 1rem; }
+.museu-ficha p { color: var(--text-2); }
+.museu-meta { margin: 0; font-size: 0.82rem; color: var(--amber-fg) !important; font-weight: 600; }
+.museu-passos { margin: 0; padding-left: 20px; color: var(--text-2); }
+.museu-passos li { margin: 4px 0; }
+.museu-curiosidade { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--marker); color: var(--text) !important; font-size: 0.92rem; }
+.museu-acoes { margin-top: 16px; }
+.museu-navegar { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 0.88rem; }
+
+/* Bancadas */
+.lab-bancada { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 22px; align-items: start; }
+.lab-palco { border: 1px solid var(--border); border-radius: var(--radius); background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
+.lab-canvas { display: block; width: 100%; aspect-ratio: 16 / 11; touch-action: none; }
+.lab-botoes { display: flex; flex-wrap: wrap; gap: 10px; padding: 10px 12px; border-top: 1px solid var(--border); }
+.lab-botoes .primary-btn, .lab-botoes .secondary-btn { padding: 8px 16px; }
+.lab-botoes .chip-active { background: var(--accent-soft); border-color: var(--accent-line); color: var(--accent-ink); }
+.lab-painel { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+.lab-painel h2 { margin: 0 0 6px; font-size: 1.3rem; }
+.lab-painel h3 { margin: 18px 0 8px; font-size: 1rem; }
+.lab-painel > p { color: var(--text-2); margin-top: 0; }
+.lab-controles { display: flex; flex-direction: column; gap: 12px; margin: 14px 0; }
+.lab-controle { display: grid; grid-template-columns: 1fr auto; gap: 4px 10px; align-items: center; font-size: 0.86rem; }
+.lab-controle-rotulo { grid-column: 1 / -1; color: var(--text-2); font-weight: 600; }
+.lab-controle input[type=range] { width: 100%; accent-color: var(--accent); }
+.lab-controle output { min-width: 66px; text-align: right; font-variant-numeric: tabular-nums; color: var(--text); }
+.lab-controle select { grid-column: 1 / -1; padding: 7px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); }
+.lab-opcao { font-size: 0.84rem; }
+.lab-medidas { margin: 0; display: grid; gap: 6px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--surface-2); border: 1px solid var(--border); }
+.lab-medidas > div { display: flex; justify-content: space-between; gap: 10px; font-size: 0.86rem; }
+.lab-medidas dt { color: var(--text-muted); }
+.lab-medidas dd { margin: 0; text-align: right; font-weight: 600; font-variant-numeric: tabular-nums; }
+.lab-formula { margin: 12px 0 0; padding: 8px 12px; border-left: 2px solid var(--margin-line); font-family: var(--font-serif); font-size: 1.05rem; color: var(--text); }
+.lab-observar { margin: 0; padding-left: 20px; color: var(--text-2); font-size: 0.92rem; }
+.lab-observar li { margin: 4px 0; }
+
+/* Química */
+.quimica { display: grid; grid-template-columns: minmax(220px, 0.9fr) minmax(0, 1.4fr) minmax(250px, 1fr); gap: 20px; align-items: start; }
+.quimica h2 { font-size: 1.1rem; margin: 0 0 10px; }
+.quimica h3 { font-size: 0.98rem; margin: 16px 0 6px; }
+.quimica-prateleira, .quimica-diario, .quimica-bancada { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 16px; box-shadow: var(--shadow); }
+.quimica-reagentes { display: grid; grid-template-columns: 1fr; gap: 6px; }
+.quimica-reagente {
+  display: grid; grid-template-columns: 24px 1fr; grid-template-rows: auto auto; column-gap: 10px; align-items: center; text-align: left;
+  padding: 7px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: grab;
+  transition: background-color .18s, border-color .18s, transform .18s;
+}
+.quimica-reagente:hover { background: var(--surface-3); border-color: var(--border-strong); }
+.quimica-reagente:active { transform: translateY(1px); }
+.quimica-reagente-nome { font-weight: 600; font-size: 0.88rem; }
+.quimica-reagente small { grid-column: 2; color: var(--text-muted); font-size: 0.74rem; }
+.quimica-frasco { grid-row: 1 / 3; width: 20px; height: 26px; border-radius: 4px 4px 7px 7px; border: 1.5px solid var(--border-strong); background: linear-gradient(to top, var(--cor) 62%, transparent 62%); }
+.quimica-frasco-solido, .quimica-frasco-metal { border-radius: 50% 50% 6px 6px; background: radial-gradient(circle at 50% 70%, var(--cor) 55%, transparent 56%); }
+.quimica-frasco-indicador { width: 14px; margin-left: 3px; border-radius: 7px 7px 4px 4px; }
+.quimica-palco { border-radius: var(--radius-sm); background: linear-gradient(to bottom, var(--surface) 0%, var(--surface-2) 100%); border: 1px dashed transparent; transition: border-color .18s, background-color .18s; }
+.quimica-palco.soltando { border-color: var(--accent); background: var(--accent-soft); }
+.quimica-canvas { aspect-ratio: 5 / 4; }
+.quimica-ph { display: flex; align-items: center; gap: 10px; margin: 10px 0; font-size: 0.85rem; color: var(--text-muted); }
+.quimica-ph b { min-width: 34px; text-align: right; color: var(--text); font-variant-numeric: tabular-nums; }
+.quimica-ph-barra { position: relative; flex: 1; height: 10px; border-radius: 999px; background: linear-gradient(to right, #d0263d, #e26a2c, #e8c43a, #59b54a, #2a8fbf, #4b4fc4, #7b3aa6); }
+.quimica-ph-barra i { position: absolute; top: -4px; width: 4px; height: 18px; margin-left: -2px; border-radius: 2px; background: var(--text); box-shadow: 0 0 0 2px var(--surface); transition: left .3s var(--ease); }
+.quimica .lab-botoes { padding: 10px 0 0; border-top: 0; }
+.quimica-aviso { margin: 10px 0 0; padding: 8px 12px; border-radius: var(--radius-sm); background: var(--warn-bg); color: var(--warn-fg); border: 1px solid var(--warn-border); font-size: 0.86rem; }
+.quimica-aviso.hidden { display: none; }
+.quimica-obs { margin: 0; padding-left: 18px; color: var(--text-2); font-size: 0.9rem; }
+.quimica-obs li { margin: 3px 0; }
+.quimica-reacoes { display: flex; flex-direction: column; gap: 10px; }
+.quimica-reacao { padding: 10px 12px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface-2); animation: subir .35s var(--ease) both; }
+.quimica-reacao h4 { margin: 0 0 4px; font-size: 0.92rem; }
+.quimica-reacao p { margin: 4px 0; font-size: 0.86rem; color: var(--text-2); }
+.quimica-equacao { font-family: var(--font-serif); font-size: 1rem !important; color: var(--text) !important; background: var(--marker); display: inline-block; padding: 1px 6px; border-radius: 4px; }
+.quimica-ideias { display: flex; flex-direction: column; gap: 6px; }
+.quimica-ideia { text-align: left; padding: 8px 10px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); cursor: pointer; display: flex; flex-direction: column; gap: 2px; transition: background-color .18s, border-color .18s; }
+.quimica-ideia:hover { background: var(--surface-3); border-color: var(--border-strong); }
+.quimica-ideia strong { font-size: 0.88rem; }
+.quimica-ideia span { font-size: 0.8rem; color: var(--text-muted); }
+.lab-aviso-seguranca { margin-top: 14px; font-size: 0.8rem; color: var(--warn-fg); background: var(--warn-bg); border: 1px solid var(--warn-border); border-radius: var(--radius-sm); padding: 8px 10px; }
+
+@media (max-width: 1100px) {
+  .quimica { grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); }
+  .quimica-diario { grid-column: 1 / -1; }
+}
+@media (max-width: 860px) {
+  .museu, .lab-bancada, .quimica { grid-template-columns: 1fr; }
+  .quimica-reagentes { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .quimica-ph-barra i { transition: none; }
+}
