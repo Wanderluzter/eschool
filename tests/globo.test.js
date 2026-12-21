@@ -250,6 +250,7 @@ teste('ligações: dados válidos, ligados a eventos que existem, com tipos, cor
     assert.ok(Number.isInteger(l.de) && Number.isInteger(l.ate) && l.de <= l.ate && l.ate <= T.ANO_MAX, `datas de ${l.id}`);
     assert.ok(l.c.length && l.c.every(c => continentes.has(c)), `continentes de ${l.id}`);
     for (const t of l.ev || []) assert.ok(eventos.has(t), `evento "${t}" de ${l.id} existe`);
+    assert.ok(l.g && l.g.length && l.g.every(g => bruto.grupos[g]), `categorias de ${l.id}`);
     assert.ok(l.trechos.length && l.trechos.every(tr => tr.length >= 2), `trechos de ${l.id}`);
     for (const tr of l.trechos) for (const p of tr) {
       assert.ok(Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 90, `coordenada de ${l.id}`);
@@ -293,6 +294,14 @@ teste('ligações: trajetos amostrados pelo globo, ponto a uma fração do camin
   assert.ok(comPadroes.length && comPadroes.every(x => x.lig.padrao));
   const soOceania = L.noAno(1500, T.janela(1500), { continente: 'Oceania' });
   assert.ok(soOceania.every(x => x.lig.c.includes('Oceania')));
+  // filtro por categoria: só as que estão em pelo menos uma categoria ligada
+  assert.deepStrictEqual(Object.keys(L.grupos), ['geopolitico', 'economico', 'migracoes', 'exploracoes', 'saude', 'ambiental', 'cultural']);
+  const so = L.noAno(1347, T.janela(1347), { grupos: ['saude'] });
+  assert.ok(so.length && so.every(x => x.lig.g.includes('saude')) && so.some(x => x.lig.id === 'peste'));
+  const doisGrupos = L.noAno(1500, T.janela(1500), { grupos: ['economico'] });
+  assert.ok(doisGrupos.some(x => x.lig.id === 'trafico-atlantico') && !doisGrupos.some(x => x.lig.id === 'cabral'));
+  assert.strictEqual(L.noAno(1500, T.janela(1500), { grupos: [] }).length, 0, 'sem categoria ligada, nada aparece');
+  for (const id of Object.keys(L.grupos)) assert.ok(L.lista.some(l => l.g.includes(id)), `categoria ${id} tem ligações`);
   // evento ligado ao trajeto
   assert.deepStrictEqual(L.porEvento('Peste Negra').map(l => l.id), ['peste']);
   assert.ok(colombo.paradas.some(p => p.nome === 'Canárias'));
