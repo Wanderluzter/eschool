@@ -45,6 +45,8 @@ app/
     enciclopedia.js      matérias, temas e página de lição (com geração por IA)
     teste.js             fluxo do teste: formato, perguntas, correção, resultado
     progresso.js         painel de progresso, revisões e backup
+    desafio-core.js      regras do Desafio, sem tela: temas estudados, sorteio, sequência de dias, estado salvo
+    desafio.js           Desafio (#/desafio): desafio do dia com sequência e modo infinito
     quiz/engine.js       tipos de pergunta, validação, correção local e seleção adaptativa
     analise.js           análise em camadas, consolidação e revisão espaçada
     ia.js                prompts de lição, de perguntas e de correção por rubrica
@@ -111,6 +113,8 @@ app/
 
 **Cinco camadas de análise.** 1) nota por tipo de pergunta; 2) domínio por conceito; 3) nível de raciocínio pela taxonomia de Bloom (lembrar, compreender, aplicar, analisar, avaliar, criar), com o nível mais alto que você já domina; 4) confiança x acerto, separando domínio, acerto no chute, lacuna e erro convicto, com índice de calibração; 5) evolução no tempo, em que testes recentes pesam mais (meia-vida de 30 dias). O progresso agenda revisões espaçadas (1, 3, 7, 16, 35 e 90 dias).
 
+**Desafio.** Em `#/desafio`, perguntas sorteadas só dos temas que você já estudou: lição marcada como lida, tema já testado ou com alguma tentativa. O **desafio do dia** tem 10 perguntas, sorteadas uma vez por dia (no primeiro "Começar" do dia, no fuso do aparelho), revezando entre os temas para que um tema com muitas perguntas não tome o desafio inteiro, e deixando para o fim as perguntas do desafio de ontem. Terminar o desafio conta um dia na sequência; pular um dia zera a sequência, e o recorde fica guardado. O **modo infinito** vai até você parar, mostra os acertos seguidos e o recorde, e não conta para a sequência. As perguntas vêm do banco de cada tema (as da lição escrita, as atividades antigas e as já geradas por IA), só dos tipos corrigidos na hora: múltipla escolha, várias corretas e verdadeiro ou falso. Com a chave da OpenRouter, a IA gera perguntas novas quando faltam: para completar as 10 do dia e quando a fila do modo infinito está acabando. Sem chave, o desafio do dia usa as perguntas que houver (pode ter menos de 10) e o modo infinito repete as perguntas, embaralhadas, depois de passar por todas. As respostas entram como tentativas de cada tema (modos "Desafio do dia" e "Modo infinito"), então contam no domínio e nas análises do Progresso, mas não mudam a revisão espaçada dos temas. A sequência, o desafio de hoje e o recorde ficam na chave `eschool.desafio.v1` e entram no backup.
+
 **Seus dados.** Tudo fica no `localStorage`. Em Progresso dá para exportar um backup em JSON e importar em outro navegador.
 
 ### Como adicionar conteúdo
@@ -119,12 +123,13 @@ app/
 - **Agentes e textos das matérias:** `scripts/gen_agentes.py` e `scripts/gen_textos_materias.py`, do mesmo jeito.
 - **Temas novos:** edite a lista em `scripts/gen_catalogo.py` e rode `python3 scripts/gen_catalogo.py app/data/catalogo.json`. Os ids dos temas existentes não mudam.
 - **Lição escrita à mão:** crie `app/data/licoes/<id-do-tema>.json` seguindo o formato das lições que já existem (`secoes` em Markdown, `conceitos`, `erros_comuns`, `conexoes`, `questoes`) e rode o gerador de novo para marcar o tema como "lição pronta".
-- **Testes automáticos:** `node tests/conteudo.test.js` confere as ligações das linhas do tempo, os agentes, os textos das matérias e o roteamento do Orquestrador. `node tests/globo.test.js` confere a linha do tempo, as fronteiras, os nomes e os dados do Globo. `node tests/motor.test.js` confere todas as perguntas das lições, a correção, a rubrica, a calibração e a revisão espaçada. `node tests/caderno.test.js` confere as regras do caderno (títulos, busca, ordem, migração do bloco antigo, backup e exportação).
+- **Testes automáticos:** `node tests/conteudo.test.js` confere as ligações das linhas do tempo, os agentes, os textos das matérias e o roteamento do Orquestrador. `node tests/globo.test.js` confere a linha do tempo, as fronteiras, os nomes e os dados do Globo. `node tests/motor.test.js` confere todas as perguntas das lições, a correção, a rubrica, a calibração e a revisão espaçada. `node tests/caderno.test.js` confere as regras do caderno (títulos, busca, ordem, migração do bloco antigo, backup e exportação). `node tests/desafio.test.js` confere as regras do Desafio (temas estudados, sorteio, sequência de dias, tentativas e backup).
 - **Formato das perguntas:** veja `FORMATO_QUESTOES` em `app/js/ia.js`. Todo item tem `tipo`, `enunciado`, `explicacao`, `conceitos`, `bloom` e `dificuldade` (1 a 5); dissertativas têm `resposta_esperada` e `rubrica`.
 
 ## O que já funciona
 
 - Enciclopédia, testes, análise em camadas, progresso e revisões (seção acima).
+- **Desafio** (`#/desafio`): desafio do dia com 10 perguntas dos temas já estudados e sequência de dias, e modo infinito sem sequência (seção acima).
 - Chat com 16 agentes: o Orquestrador, um especialista para cada uma das 14 matérias e o agente de Glossário, acessível em qualquer tela via botão flutuante 💬 (ver "Como funcionam os agentes").
 - Modo socrático (padrão) vs. modo direto, alternável no próprio painel de chat.
 - **Caderno** (`#/caderno`): páginas pautadas para anotar a qualquer hora. Abre de qualquer tela pelo botão do caderno no topo ou pelo atalho Alt+N, num painel lateral, e em tela cheia com a lista de páginas, busca (sem ligar para acentos), páginas fixadas no topo e modo Ver, que mostra o Markdown formatado. Na página de um tema, "Anotar sobre este tema" abre uma página ligada ao tema, com um atalho de volta para ele. Salva sozinho neste navegador (chave `eschool.caderno.v1` do localStorage), entra no backup de Progresso e cada página, ou o caderno inteiro, pode ser baixada em `.md`. Apagar mostra um aviso com Desfazer. O texto do antigo bloco de notas vira a primeira página na primeira abertura.

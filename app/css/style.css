@@ -937,3 +937,23 @@ body.modo-globo .view { max-width: none; padding: 0; margin: 0; min-height: 0; }
 .toast.saindo { animation: toast-sai .2s var(--ease) forwards; }
 @keyframes toast-entra { from { opacity: 0; transform: translate(-50%, 12px); } to { opacity: 1; transform: translate(-50%, 0); } }
 @keyframes toast-sai { to { opacity: 0; transform: translate(-50%, 8px); } }
+
+/* ---------- Desafio ---------- */
+.desafio-cards { display: grid; grid-template-columns: repeat(auto-fill, minmax(300px, 1fr)); gap: 16px; margin-bottom: 18px; }
+.desafio-card { background: var(--surface); border: 1px solid var(--border); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); display: flex; flex-direction: column; gap: 2px; }
+.desafio-card-diario { border-top: 3px solid var(--amber-fg); }
+.desafio-card h2 { margin: 0; font-size: 1.2rem; }
+.desafio-card p { margin: 6px 0; }
+.desafio-card .acoes-linha { margin-top: auto; padding-top: 8px; }
+.desafio-card-topo { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+.streak-selo { display: inline-flex; align-items: center; gap: 4px; font-weight: 700; font-size: 0.9rem; padding: 3px 10px; border-radius: 999px; background: var(--warn-bg); color: var(--amber-fg); border: 1px solid var(--warn-border); white-space: nowrap; }
+.streak-apagado { background: var(--surface-3); color: var(--text-muted); border-color: var(--border); filter: grayscale(1); }
+.dias-faixa { display: flex; gap: 5px; margin: 8px 0 2px; flex-wrap: wrap; }
+.dia-quad { width: 16px; height: 16px; border-radius: 4px; background: var(--track); border: 1px solid var(--border); }
+.dia-feito { background: var(--amber-fg); border-color: var(--amber-fg); opacity: 0.85; }
+.dia-hoje { outline: 2px solid var(--accent); outline-offset: 1px; }
+.desafio-materia { display: flex; flex-wrap: wrap; gap: 4px 10px; padding: 6px 0; border-bottom: 1px dashed var(--border); font-size: 0.92rem; }
+.desafio-materia:last-of-type { border-bottom: 0; }
+.desafio-materia small { color: var(--text-muted); }
+.desafio-revisao small { display: block; color: var(--text-muted); margin: 2px 0 0; }
+.infinito-topo { justify-content: space-between; flex-wrap: wrap; }

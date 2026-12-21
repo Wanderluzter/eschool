@@ -54,7 +54,7 @@
           <p>${esc(cons.calibracao.leitura)}${cons.calibracao.indice != null ? ` <small>(índice de calibração: ${E.ui.pct(cons.calibracao.indice)})</small>` : ''}</p></section>
 
         <section class="camada"><h2>Últimos testes</h2>
-          ${prog.tentativas.slice(-12).reverse().map(t => `<div class="tema-linha"><span>${esc(nomeTema(t.temaId))} <small>${esc((E.quiz.MODOS[t.modo] || {}).nome || t.modo)}</small></span><span class="tema-linha-meta">${E.ui.data(t.data)} · <strong style="color:${E.ui.corNivel(t.nota)}">${E.ui.pct(t.nota)}</strong></span></div>`).join('')}</section>
+          ${prog.tentativas.slice(-12).reverse().map(t => `<div class="tema-linha"><span>${esc(nomeTema(t.temaId))} <small>${esc((E.quiz.MODOS[t.modo] || {}).nome || E.desafio.NOMES_MODO[t.modo] || t.modo)}</small></span><span class="tema-linha-meta">${E.ui.data(t.data)} · <strong style="color:${E.ui.corNivel(t.nota)}">${E.ui.pct(t.nota)}</strong></span></div>`).join('')}</section>
       </div>`}
 
       <section class="camada"><h2>Backup</h2>

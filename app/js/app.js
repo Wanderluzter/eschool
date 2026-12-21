@@ -19,7 +19,9 @@
     const materias = E.data.catalogo.materias;
     const prog = E.store.progresso();
     const pend = E.analise.revisoesPendentes(prog.temas);
-    const ultima = prog.tentativas[prog.tentativas.length - 1];
+    // "Continuar em" aponta para o último teste de um tema, não para uma pergunta solta do Desafio
+    const ultima = [...prog.tentativas].reverse().find(t => !E.desafio.NOMES_MODO[t.modo]);
+    const des = E.desafio.resumo();
     const ultimoCtx = ultima && E.data.contexto(ultima.temaId);
     const totalTemas = E.data.todosTemas().length;
     view.innerHTML = `
@@ -34,10 +36,11 @@
         ${E.ui.temChave() ? '' : `<p class="hint">Para gerar lições e perguntas com IA, configure sua chave da OpenRouter em ⚙️.</p>`}
       </section>
 
-      ${pend.length || ultimoCtx ? `
+      ${pend.length || ultimoCtx || des.temas ? `
       <section class="home-section">
         <h2>Para hoje</h2>
         <div class="temas-lista">
+          ${des.temas ? `<a class="tema-linha" href="#/desafio${des.feitoHoje ? '' : '/diario'}"><span>🔥 ${des.feitoHoje ? 'Desafio do dia feito' : des.emAndamento ? 'Continuar o <strong>desafio do dia</strong>' : 'Fazer o <strong>desafio do dia</strong>'} <small>10 perguntas do que você já estudou</small></span><span class="tema-linha-meta">${des.feitoHoje ? `${E.ui.pct(des.nota)} · ` : ''}sequência de ${des.streak} ${des.streak === 1 ? 'dia' : 'dias'}</span></a>` : ''}
           ${pend.slice(0, 5).map(p => {
             const c = E.data.contexto(p.temaId);
             return c ? `<a class="tema-linha" href="#/teste/${encodeURIComponent(p.temaId)}"><span>🔁 Revisar <strong>${esc(c.tema.titulo)}</strong> <small>${esc(c.materia.nome)}</small></span><span class="tema-linha-meta">última nota ${E.ui.pct(p.ultima_nota)}</span></a>` : '';
@@ -115,6 +118,7 @@
           <li><strong>Correção</strong>: objetivas na hora; abertas corrigidas por IA com critérios (rubrica) ou por autoavaliação guiada.</li>
           <li><strong>Análise em camadas</strong>: nota, domínio por conceito, nível de raciocínio (taxonomia de Bloom), confiança x acerto e evolução com revisão espaçada.</li>
           <li><strong>Progresso</strong> salvo neste navegador, com backup para exportar e importar.</li>
+          <li><strong>Desafio</strong>: um desafio do dia com 10 perguntas sorteadas dos temas que você já estudou, que conta uma sequência de dias seguidos, e um modo infinito, com perguntas até você parar e sem sequência.</li>
           <li><strong>Trilhas</strong> como linhas do tempo: uma linha por matéria, com as áreas e os temas na ordem de estudo, e uma linha do tempo geral com as ligações entre matérias, mostrando onde um conhecimento sustenta, é aplicado ou dá contexto a outro.</li>
           <li><strong>Agentes</strong>: um especialista por matéria (14) e um Orquestrador que escolhe o especialista certo ou junta vários quando a pergunta cruza matérias.</li>
           <li><strong>Caderno</strong>: páginas pautadas para anotar a qualquer hora, pelo botão do topo, pelo atalho Alt+N ou em tela cheia. Ficam salvas neste navegador e podem ser baixadas em Markdown.</li>
@@ -158,6 +162,9 @@
     } else if (parts[0] === 'progresso') {
       setActiveNav('progresso');
       window.Eschool.progressoView.render(view);
+    } else if (parts[0] === 'desafio' && parts.length <= 2) {
+      setActiveNav('desafio');
+      window.Eschool.desafio.render(view, parts[1]);
     } else if (parts[0] === 'trilhas' && parts.length === 1) {
       setActiveNav('trilhas');
       window.Eschool.trilhasView.renderList(view);
