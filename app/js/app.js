@@ -24,11 +24,12 @@
     const totalTemas = E.data.todosTemas().length;
     view.innerHTML = `
       <section class="hero">
-        <h1>🎓 Eschool</h1>
+        <h1>Eschool<svg class="hero-rabisco" viewBox="0 0 200 12" preserveAspectRatio="none" aria-hidden="true"><path d="M3 8c30-5 62-6 96-3s68 4 98-2" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/></svg></h1>
         <p class="hero-tagline">Sua enciclopédia de estudo: ${materias.length} matérias e ${totalTemas} temas, com lição completa, testes gerados por IA e uma análise em camadas do que você realmente sabe.</p>
         <div class="hero-actions">
           <a class="primary-btn" href="#/enciclopedia">📚 Abrir a enciclopédia</a>
           <button class="secondary-btn" id="hero-chat-btn">💬 Conversar com o tutor</button>
+          <a class="secondary-btn" href="#/caderno">✍️ Abrir o caderno</a>
         </div>
         ${E.ui.temChave() ? '' : `<p class="hint">Para gerar lições e perguntas com IA, configure sua chave da OpenRouter em ⚙️.</p>`}
       </section>
@@ -48,8 +49,8 @@
       <section class="home-section">
         <h2>Matérias</h2>
         <div class="materias-grid">
-          ${materias.map(m => `
-            <a class="materia-card" href="#/enciclopedia/${m.id}" style="border-top-color:${m.cor}">
+          ${materias.map((m, i) => `
+            <a class="materia-card" href="#/enciclopedia/${m.id}" style="border-top-color:${m.cor};--i:${i}">
               <div class="materia-icone">${m.icone}</div>
               <h2>${esc(m.nome)}</h2>
               <p>${m.areas.reduce((n, a) => n + a.temas.length, 0)} temas</p>
@@ -73,6 +74,7 @@
           <a class="tool-card" href="#/ferramentas/mapa">🗺️<span>Mapa Mundi</span></a>
           <a class="tool-card" href="#/ferramentas/tabela-periodica">🧪<span>Tabela Periódica</span></a>
           <a class="tool-card" href="#/glossario">📖<span>Glossário</span></a>
+          <a class="tool-card" href="#/caderno">✍️<span>Caderno</span></a>
         </div>
       </section>
     `;
@@ -90,6 +92,7 @@
         <a class="tool-card" href="#/ferramentas/calculadora">🧮<span>Calculadora</span></a>
         <a class="tool-card" href="#/ferramentas/mapa">🗺️<span>Mapa Mundi</span></a>
         <a class="tool-card" href="#/ferramentas/tabela-periodica">🧪<span>Tabela Periódica</span></a>
+        <a class="tool-card" href="#/caderno">✍️<span>Caderno</span></a>
       </div>
       <div class="page-note">
         <p><strong>Novo:</strong> o <a href="#/globo">Globo da história</a> mostra o planeta em 3D com uma linha do tempo, da formação da Terra até hoje (Seção 10.6 da especificação).</p>
@@ -114,6 +117,8 @@
           <li><strong>Progresso</strong> salvo neste navegador, com backup para exportar e importar.</li>
           <li><strong>Trilhas</strong> como linhas do tempo: uma linha por matéria, com as áreas e os temas na ordem de estudo, e uma linha do tempo geral com as ligações entre matérias, mostrando onde um conhecimento sustenta, é aplicado ou dá contexto a outro.</li>
           <li><strong>Agentes</strong>: um especialista por matéria (14) e um Orquestrador que escolhe o especialista certo ou junta vários quando a pergunta cruza matérias.</li>
+          <li><strong>Caderno</strong>: páginas pautadas para anotar a qualquer hora, pelo botão do topo, pelo atalho Alt+N ou em tela cheia. Ficam salvas neste navegador e podem ser baixadas em Markdown.</li>
+          <li><strong>Modo claro e escuro</strong>, com a opção de seguir o aparelho.</li>
           <li>Glossário, calculadora, mapa mundi e tabela periódica.</li>
         </ul>
         <h2>Próximos passos</h2>
@@ -134,6 +139,7 @@
     const parts = hash.split('/').filter(Boolean).map(decodeURIComponent);
     // o Globo ocupa a tela toda, abaixo da barra do topo
     document.body.classList.toggle('modo-globo', parts[0] === 'globo');
+    document.body.classList.toggle('modo-caderno', parts[0] === 'caderno');
 
     if (parts.length === 0 || parts[0] === 'inicio') {
       renderHome();
@@ -180,14 +186,38 @@
       setActiveNav('globo');
       renderLoading();
       window.Eschool.globo.render(view, parts[1] !== undefined ? Number(parts[1]) : undefined);
+    } else if (parts[0] === 'caderno') {
+      setActiveNav('caderno');
+      window.Eschool.caderno.render(view);
     } else if (parts[0] === 'sobre') {
       renderSobre();
     } else {
       view.innerHTML = `<div class="page-header"><h1>Página não encontrada</h1><a href="#/inicio">← Voltar ao início</a></div>`;
     }
     window.scrollTo(0, 0);
+    animarEntrada();
   }
 
+  // a tela nova entra com um leve deslizar (desligado se o sistema pede menos movimento)
+  function animarEntrada() {
+    view.classList.remove('entrando');
+    void view.offsetWidth;
+    view.classList.add('entrando');
+    clearTimeout(animarEntrada.t);
+    animarEntrada.t = setTimeout(() => view.classList.remove('entrando'), 1200);
+  }
+
+  // Esc fecha o painel que estiver aberto (chat, caderno ou configurações)
+  document.addEventListener('keydown', e => {
+    if (e.key !== 'Escape') return;
+    const E = window.Eschool;
+    if (!document.getElementById('notepad-panel').classList.contains('hidden')) E.caderno.close();
+    else if (!document.getElementById('chat-panel').classList.contains('hidden')) E.chat.closeChat();
+    else if (!document.getElementById('settings-panel').classList.contains('hidden')) E.settings.close();
+  });
+
+  window.Eschool = window.Eschool || {};
+  window.Eschool.app = { setActiveNav };
   window.addEventListener('hashchange', router);
   document.addEventListener('DOMContentLoaded', () => {
     renderLoading();

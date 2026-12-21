@@ -4,36 +4,64 @@
 <meta charset="UTF-8" />
 <meta name="viewport" content="width=device-width, initial-scale=1.0" />
 <title>Eschool — Enciclopédia de Aprendizado</title>
+<meta name="theme-color" content="#f6f4ee" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='6' y='3' width='21' height='26' rx='3' fill='%233b5bdb'/%3E%3Cpath d='M11 3v26' stroke='%23fff' stroke-width='1.6'/%3E%3Cpath d='M15 10h8M15 15h8M15 20h5' stroke='%23fff' stroke-width='1.6' stroke-linecap='round'/%3E%3C/svg%3E" />
+<script>
+  // aplica o tema salvo antes de pintar, para a página não piscar no modo errado
+  (function () {
+    try {
+      var p = localStorage.getItem('eschool.tema');
+      var escuro = p === 'escuro' || (p !== 'claro' && window.matchMedia && window.matchMedia('(prefers-color-scheme: dark)').matches);
+      document.documentElement.dataset.tema = escuro ? 'escuro' : 'claro';
+    } catch (e) { document.documentElement.dataset.tema = 'claro'; }
+  })();
+</script>
 <link rel="stylesheet" href="css/style.css" />
 </head>
 <body>
 
 <header class="topbar">
-  <a class="brand" href="#/inicio">
-    <span class="brand-icon">🎓</span>
+  <a class="brand" href="#/inicio" aria-label="Eschool, início">
+    <span class="brand-icon" aria-hidden="true">
+      <svg viewBox="0 0 32 32" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="7" y="3.5" width="20" height="25" rx="3"/><path d="M11.5 3.5v25"/><path d="M4 9h5M4 16h5M4 23h5"/><path d="M16 10h7M16 15h7M16 20h4"/></svg>
+    </span>
     <span class="brand-name">Eschool</span>
   </a>
-  <nav class="topnav">
+  <nav class="topnav" aria-label="Navegação principal">
     <a href="#/inicio" data-route="inicio">Início</a>
     <a href="#/enciclopedia" data-route="enciclopedia">Enciclopédia</a>
     <a href="#/progresso" data-route="progresso">Progresso</a>
     <a href="#/trilhas" data-route="trilhas">Trilhas</a>
+    <a href="#/caderno" data-route="caderno">Caderno</a>
     <a href="#/glossario" data-route="glossario">Glossário</a>
     <a href="#/globo" data-route="globo">Globo</a>
     <a href="#/ferramentas" data-route="ferramentas">Ferramentas</a>
     <a href="#/sobre" data-route="sobre">Sobre</a>
   </nav>
   <div class="topbar-actions">
-    <button id="btn-open-notepad" class="icon-btn" title="Bloco de notas">📝</button>
-    <button id="btn-open-settings" class="icon-btn" title="Configurações">⚙️</button>
-    <button id="btn-open-chat" class="chat-fab-inline" title="Abrir chat">💬 Chat</button>
+    <button id="btn-tema" class="icon-btn tema-btn" type="button" title="Mudar para o modo escuro" aria-label="Mudar para o modo escuro">
+      <svg class="svg-ico ico-sol" viewBox="0 0 24 24"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+      <svg class="svg-ico ico-lua" viewBox="0 0 24 24"><path d="M20 14.5A8 8 0 0 1 9.5 4a8 8 0 1 0 10.5 10.5z"/></svg>
+    </button>
+    <button id="btn-open-notepad" class="icon-btn" type="button" title="Caderno (Alt+N)" aria-label="Abrir o caderno">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M5 4.5A1.5 1.5 0 0 1 6.5 3H18a1 1 0 0 1 1 1v16a1 1 0 0 1-1 1H6.5A1.5 1.5 0 0 1 5 19.5z"/><path d="M9 3v18"/><path d="M12.5 8h3.5M12.5 12h3.5"/></svg>
+    </button>
+    <button id="btn-open-settings" class="icon-btn" type="button" title="Configurações" aria-label="Configurações">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M4 6h10M18 6h2M4 12h4M12 12h8M4 18h12M20 18h0"/><circle cx="16" cy="6" r="2"/><circle cx="10" cy="12" r="2"/><circle cx="18" cy="18" r="2"/></svg>
+    </button>
+    <button id="btn-open-chat" class="chat-fab-inline" type="button" title="Abrir chat">
+      <svg class="svg-ico" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>
+      <span class="rotulo">Chat</span>
+    </button>
   </div>
 </header>
 
 <main id="view" class="view"></main>
 
 <!-- Botão flutuante de chat (visível em qualquer tela) -->
-<button id="chat-fab" class="chat-fab" title="Perguntar a um agente">💬</button>
+<button id="chat-fab" class="chat-fab" type="button" title="Perguntar a um agente" aria-label="Perguntar a um agente">
+  <svg class="svg-ico" viewBox="0 0 24 24"><path d="M20 12a8 8 0 0 1-11.6 7.1L4 20l1-4.2A8 8 0 1 1 20 12z"/></svg>
+</button>
 
 <!-- Painel de chat global -->
 <aside id="chat-panel" class="side-panel chat-panel hidden">
@@ -46,8 +74,8 @@
         <input type="checkbox" id="chat-socratic-toggle" checked />
         <span>Socrático</span>
       </label>
-      <button id="chat-clear-btn" class="icon-btn" title="Limpar conversa">🗑️</button>
-      <button id="chat-close-btn" class="icon-btn" title="Fechar">✕</button>
+      <button id="chat-clear-btn" class="icon-btn" type="button" title="Limpar conversa" aria-label="Limpar conversa"><svg class="svg-ico" viewBox="0 0 24 24"><path d="M4 7h16"/><path d="M10 11v6M14 11v6"/><path d="M6 7l1 13h10l1-13"/><path d="M9 7V4h6v3"/></svg></button>
+      <button id="chat-close-btn" class="icon-btn" type="button" title="Fechar" aria-label="Fechar">✕</button>
     </div>
   </div>
   <div id="chat-messages" class="chat-messages"></div>
@@ -58,27 +86,37 @@
   </form>
 </aside>
 
-<!-- Painel de bloco de notas -->
-<aside id="notepad-panel" class="side-panel notepad-panel hidden">
+<!-- Caderno (painel lateral; a versão em tela cheia fica em #/caderno) -->
+<aside id="notepad-panel" class="side-panel notepad-panel hidden" aria-label="Caderno">
   <div class="panel-header">
-    <div class="panel-header-title"><strong>📝 Bloco de notas</strong></div>
+    <div class="panel-header-title"><strong>Caderno</strong></div>
     <div class="panel-header-actions">
-      <span id="notepad-save-status" class="save-status"></span>
-      <button id="notepad-close-btn" class="icon-btn" title="Fechar">✕</button>
+      <a id="notepad-expand-btn" class="icon-btn" href="#/caderno" title="Abrir o caderno em tela cheia" aria-label="Abrir o caderno em tela cheia">
+        <svg class="svg-ico" viewBox="0 0 24 24"><path d="M14 4h6v6M10 20H4v-6M20 4l-7 7M4 20l7-7"/></svg>
+      </a>
+      <button id="notepad-close-btn" class="icon-btn" type="button" title="Fechar" aria-label="Fechar">✕</button>
     </div>
   </div>
-  <textarea id="notepad-textarea" placeholder="Suas anotações ficam salvas automaticamente neste navegador…"></textarea>
+  <div id="painel-caderno-corpo" class="painel-caderno-corpo"></div>
 </aside>
 
 <!-- Painel de configurações -->
 <aside id="settings-panel" class="side-panel settings-panel hidden">
   <div class="panel-header">
-    <div class="panel-header-title"><strong>⚙️ Configurações</strong></div>
+    <div class="panel-header-title"><strong>Configurações</strong></div>
     <div class="panel-header-actions">
-      <button id="settings-close-btn" class="icon-btn" title="Fechar">✕</button>
+      <button id="settings-close-btn" class="icon-btn" type="button" title="Fechar" aria-label="Fechar">✕</button>
     </div>
   </div>
   <div class="settings-body">
+    <label class="settings-label" id="aparencia-rotulo">Aparência</label>
+    <div class="aparencia" role="radiogroup" aria-labelledby="aparencia-rotulo">
+      <label><input type="radio" name="aparencia" value="claro" /><span><i class="amostra-claro"></i>Claro</span></label>
+      <label><input type="radio" name="aparencia" value="escuro" /><span><i class="amostra-escuro"></i>Escuro</span></label>
+      <label><input type="radio" name="aparencia" value="sistema" /><span><i class="amostra-sistema"></i>Automático</span></label>
+    </div>
+    <p class="settings-hint">Automático segue o modo claro ou escuro do seu aparelho. O botão do sol e da lua no topo troca na hora.</p>
+    <hr/>
     <p class="settings-intro">O chat, a geração de lições e de perguntas e a correção das respostas abertas usam a <strong>OpenRouter</strong>. Cole abaixo sua própria chave de API — ela fica salva apenas neste navegador (localStorage) e é enviada só para a OpenRouter, nunca para outro servidor.</p>
     <label class="settings-label">Chave de API da OpenRouter</label>
     <input id="settings-api-key" type="password" placeholder="sk-or-v1-…" />
@@ -94,6 +132,7 @@
 
 <div id="overlay" class="overlay hidden"></div>
 
+<script src="js/tema.js"></script>
 <script src="js/agents.js"></script>
 <script src="js/openrouter.js"></script>
 <script src="js/markdown.js"></script>
@@ -104,7 +143,8 @@
 <script src="js/orquestrador.js"></script>
 <script src="js/ui.js"></script>
 <script src="js/data.js"></script>
-<script src="js/notepad.js"></script>
+<script src="js/caderno-core.js"></script>
+<script src="js/caderno.js"></script>
 <script src="js/chat.js"></script>
 <script src="js/settings.js"></script>
 <script src="js/tools/calculator.js"></script>

@@ -39,7 +39,7 @@ A chave fica salva **apenas no localStorage do seu navegador** — nunca é envi
 ```
 app/
   index.html            shell principal do app (nav, painéis globais)
-  css/style.css         estilos
+  css/style.css         estilos (visual de caderno, com variáveis para o modo claro e o escuro)
   js/
     app.js              router (SPA baseada em hash), início e sobre
     enciclopedia.js      matérias, temas e página de lição (com geração por IA)
@@ -56,8 +56,10 @@ app/
     orquestrador.js      roteamento das perguntas, base de conhecimento de cada agente e respostas conjuntas
     openrouter.js        integração client-side com a API da OpenRouter
     chat.js              painel de chat global
-    notepad.js            bloco de notas on-demand (persistente)
-    settings.js           painel de configurações (chave de API)
+    tema.js               modo claro e escuro (botão do topo e escolha em Configurações)
+    caderno-core.js       regras do caderno, sem tela: páginas, busca, ordem, migração, Markdown
+    caderno.js            caderno: painel lateral (Alt+N) e tela cheia em #/caderno
+    settings.js           painel de configurações (aparência, chave de API)
     glossary.js           telas do glossário (lista + página por termo)
     trilhas.js            linhas do tempo: geral (uma linha por matéria, com ligações entre matérias) e por matéria (uma linha por área)
     globo/
@@ -115,7 +117,7 @@ app/
 - **Agentes e textos das matérias:** `scripts/gen_agentes.py` e `scripts/gen_textos_materias.py`, do mesmo jeito.
 - **Temas novos:** edite a lista em `scripts/gen_catalogo.py` e rode `python3 scripts/gen_catalogo.py app/data/catalogo.json`. Os ids dos temas existentes não mudam.
 - **Lição escrita à mão:** crie `app/data/licoes/<id-do-tema>.json` seguindo o formato das lições que já existem (`secoes` em Markdown, `conceitos`, `erros_comuns`, `conexoes`, `questoes`) e rode o gerador de novo para marcar o tema como "lição pronta".
-- **Testes automáticos:** `node tests/conteudo.test.js` confere as ligações das linhas do tempo, os agentes, os textos das matérias e o roteamento do Orquestrador. `node tests/globo.test.js` confere a linha do tempo, as fronteiras, os nomes e os dados do Globo. `node tests/motor.test.js` confere todas as perguntas das lições, a correção, a rubrica, a calibração e a revisão espaçada.
+- **Testes automáticos:** `node tests/conteudo.test.js` confere as ligações das linhas do tempo, os agentes, os textos das matérias e o roteamento do Orquestrador. `node tests/globo.test.js` confere a linha do tempo, as fronteiras, os nomes e os dados do Globo. `node tests/motor.test.js` confere todas as perguntas das lições, a correção, a rubrica, a calibração e a revisão espaçada. `node tests/caderno.test.js` confere as regras do caderno (títulos, busca, ordem, migração do bloco antigo, backup e exportação).
 - **Formato das perguntas:** veja `FORMATO_QUESTOES` em `app/js/ia.js`. Todo item tem `tipo`, `enunciado`, `explicacao`, `conceitos`, `bloom` e `dificuldade` (1 a 5); dissertativas têm `resposta_esperada` e `rubrica`.
 
 ## O que já funciona
@@ -123,7 +125,8 @@ app/
 - Enciclopédia, testes, análise em camadas, progresso e revisões (seção acima).
 - Chat com 16 agentes: o Orquestrador, um especialista para cada uma das 14 matérias e o agente de Glossário, acessível em qualquer tela via botão flutuante 💬 (ver "Como funcionam os agentes").
 - Modo socrático (padrão) vs. modo direto, alternável no próprio painel de chat.
-- Bloco de notas pessoal (📝), salvo automaticamente no navegador.
+- **Caderno** (`#/caderno`): páginas pautadas para anotar a qualquer hora. Abre de qualquer tela pelo botão do caderno no topo ou pelo atalho Alt+N, num painel lateral, e em tela cheia com a lista de páginas, busca (sem ligar para acentos), páginas fixadas no topo e modo Ver, que mostra o Markdown formatado. Na página de um tema, "Anotar sobre este tema" abre uma página ligada ao tema, com um atalho de volta para ele. Salva sozinho neste navegador (chave `eschool.caderno.v1` do localStorage), entra no backup de Progresso e cada página, ou o caderno inteiro, pode ser baixada em `.md`. Apagar mostra um aviso com Desfazer. O texto do antigo bloco de notas vira a primeira página na primeira abertura.
+- **Modo claro e escuro**: o botão do sol e da lua no topo troca na hora; em Configurações dá para escolher Claro, Escuro ou Automático (segue o aparelho). A escolha fica no navegador e é aplicada antes da página aparecer, sem piscar. As animações são curtas e somem quando o sistema pede menos movimento.
 - Glossário com página própria por termo (16 verbetes nas 3 áreas piloto), com imagens de referência histórica/visual quando disponíveis.
 - Trilhas em linha do tempo (`#/trilhas`): a linha do tempo geral tem uma linha por matéria, do nível Fundamentos ao Especialista, com 128 ligações entre matérias (por exemplo, Revolução Industrial dá contexto às leis da termodinâmica; função exponencial é base para juros compostos e pH). Clique num tema para destacar o que leva até ele e o que ele abre, com alcance ajustável. Cada matéria tem a sua linha do tempo (`#/trilhas/<matéria>`), com uma linha por área, os temas na ordem de estudo, as ligações entre áreas e as pontes que chegam de outras matérias e saem para elas. Temas já testados mostram o seu domínio.
 - Texto de apresentação em cada matéria (o que é, por que estudar, como estudar, obras de referência, texto de cada área) e um quadro do que a matéria já tem e do que falta.
