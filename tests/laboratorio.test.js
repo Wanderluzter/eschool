@@ -24,11 +24,36 @@ const perto = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a
       assert.ok(!ids.has(o.id), 'id repetido: ' + o.id); ids.add(o.id);
       assert.ok(MD.ERAS.some(e => e.id === o.era), 'era desconhecida: ' + o.era);
       assert.ok(MM.MODELOS[o.modelo], 'sem modelo 3D: ' + o.id);
-      for (const campo of ['nome', 'quando', 'lugar', 'resumo', 'principio', 'curiosidade', 'movimento']) assert.ok(o[campo] && o[campo].length > 2, `${o.id} sem ${campo}`);
+      assert.ok(MD.TIPOS.some(t => t.id === o.tipo), 'tipo desconhecido: ' + o.id);
+      const campos = ['nome', 'quando', 'lugar', 'resumo', 'principio', 'curiosidade'];
+      if (o.tipo === 'objeto' || o.tipo === 'livro') campos.push('movimento'); if (o.tipo !== 'objeto') campos.push('autor', 'acervo', 'tecnica');
+      for (const campo of campos) assert.ok(o[campo] && o[campo].length > 2, `${o.id} sem ${campo}`);
       assert.ok(o.comoFunciona.length >= 3, o.id + ' precisa de passos');
       assert.ok(o.temas.length >= 1, o.id + ' sem temas');
       for (const t of o.temas) assert.ok(temas.has(t), `${o.id} liga a um tema que não existe: ${t}`);
     }
+  });
+
+  await teste('obras e documentos com imagem apontam para o arquivo certo do Wikimedia Commons', () => {
+    const crypto = require('crypto');
+    for (const o of MD.OBJETOS) {
+      if (o.tipo === 'arte') assert.ok(o.imagem, o.id + ': obra de arte sem imagem');
+      if (o.imagem) {
+        const nome = o.imagem.arquivo.replace(/ /g, '_');
+        assert.strictEqual(o.imagem.h, crypto.createHash('md5').update(nome, 'utf8').digest('hex').slice(0, 2), o.id + ': hash do endereço');
+        assert.ok(o.imagem.licenca, o.id + ': sem licença');
+        const img = MD.imagem(o.imagem);
+        assert.strictEqual(img.urls.length, 2);
+        for (const u of img.urls) assert.ok(u.startsWith(`https://upload.wikimedia.org/wikipedia/commons/thumb/${o.imagem.h[0]}/${o.imagem.h}/`), u);
+        assert.ok(img.urls[0].includes('/960px-') && img.urls[1].includes('/500px-'));
+        assert.ok(img.pagina.startsWith('https://commons.wikimedia.org/wiki/File:'));
+      } else if (o.tipo === 'documento') assert.ok(o.texto && o.texto.length >= 2, o.id + ': documento sem imagem precisa do texto');
+      for (const p of o.pontos || []) assert.ok(p.nome && p.x >= 0 && p.x <= 1 && p.y >= 0 && p.y <= 1, o.id + ': ponto fora da imagem');
+      for (const l of o.ler || []) assert.ok(l.rotulo && /^https:\/\/(www\.gutenberg\.org|pt\.wikisource\.org)\//.test(l.url), o.id + ': link de leitura');
+      if (o.tipo === 'livro') assert.ok(/^#[0-9a-f]{6}$/i.test(o.cor), o.id + ': cor da capa');
+    }
+    assert.strictEqual(MD.imagem(null), null);
+    for (const t of MD.TIPOS) assert.ok(MD.emOrdem(t.id).length >= 7, 'poucos itens em ' + t.id);
   });
 
   await teste('os objetos ficam em ordem do tempo e as eras seguem a mesma ordem', () => {
@@ -40,11 +65,21 @@ const perto = (a, b, tol, msg) => assert.ok(Math.abs(a - b) <= tol, `${msg}: ${a
 
   await teste('cada modelo 3D monta, anima sem números inválidos e tem as peças dentro dele', async () => {
     const T = await import(pathToFileURL(path.join(__dirname, '../app/vendor/three/three.module.min.js')).href);
+    const falso = new Proxy({}, { get(t, k) { if (k === 'measureText') return s => ({ width: String(s).length * 14 }); if (k === 'createRadialGradient' || k === 'createLinearGradient') return () => ({ addColorStop() {} }); if (k in t) return t[k]; return () => {}; }, set(t, k, v) { t[k] = v; return true; } });
     for (const o of MD.OBJETOS) {
-      const m = MM.MODELOS[o.modelo](T);
+      let trocou = 0;
+      const img = MD.imagem(o.imagem);
+      const ctx = {
+        urls: img ? img.urls : null,
+        textura(w, h, desenhar) { assert.ok(w > 0 && h > 0); desenhar(falso, w, h); return new T.Texture(); },
+        imagem(urls, ok, falhou) { assert.deepStrictEqual(urls, img.urls); ok(new T.Texture(), 800, 600); falhou(); },
+        mudou() { trocou++; },
+      };
+      const m = MM.MODELOS[o.modelo](T, o, ctx);
+      if (img) assert.ok(trocou >= 1, o.id + ': não pediu novo quadro ao trocar a imagem');
       assert.ok(m.grupo instanceof T.Group, o.id);
       assert.ok(m.periodo > 0 && m.camera.raio > 0 && m.camera.alvo.length === 3, o.id + ' sem câmera ou período');
-      assert.ok(m.pecas.length >= 2, o.id + ' precisa nomear peças');
+      assert.ok(m.pecas.length >= (o.tipo === 'objeto' || o.tipo === 'livro' ? 2 : 1), o.id + ' precisa nomear peças');
       for (let f = 0; f < 1; f += 0.05) {
         m.animar(f);
         m.grupo.updateMatrixWorld(true);
