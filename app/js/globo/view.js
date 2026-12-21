@@ -119,7 +119,11 @@
               <button class="globo-modo" data-modo="solar">☀️ Sistema solar</button>
             </div>
           </div>
-          <div class="globo-filtros" id="globo-filtros"></div>
+          <div class="globo-filtros-barra" id="globo-filtros-barra">
+            <button class="globo-filtros-botao" id="globo-filtros-botao" aria-expanded="false" aria-controls="globo-filtros" aria-haspopup="dialog"></button>
+            <div class="globo-filtros-resumo" id="globo-filtros-resumo" aria-live="polite"></div>
+          </div>
+          <div class="globo-filtros-painel hidden" id="globo-filtros" role="dialog" aria-label="Filtros do globo"></div>
         </div>
         <div class="globo-controles">
           <button class="icon-btn" data-zoom="1.25" title="Aproximar">＋</button>
@@ -196,22 +200,107 @@
     const base = document.createElement('canvas');
     const bctx = base.getContext('2d');
 
-    // filtros de continente (e oceanos)
+    // ---------- filtros: um botão "Filtros" abre um painel com chaves de ligar e desligar ----------
+    // Em cima do globo fica só o botão (com quantos filtros estão mudados) e, ao lado, o resumo do que
+    // está filtrado, com um ✕ para desfazer cada coisa. O painel tem o continente, as camadas do mapa
+    // e as sete categorias das ligações, cada uma com quantas aparecem perto da data.
+    let filtrosAbertos = false, timerFiltros = null;
+    // ao arrastar a linha do tempo, as contagens do painel aberto se atualizam sem redesenhar a cada ano
+    function agendarFiltros() { clearTimeout(timerFiltros); timerFiltros = setTimeout(() => { if (vivo() && filtrosAbertos) renderFiltros(); }, 150); }
+    const grupoIds = () => (dados.ligacoes ? Object.keys(dados.ligacoes.grupos) : []);
+    function filtrosMudados() {
+      let n = 0;
+      if (estado.continente) n++;
+      if (!estado.oceanos) n++;
+      if (dados.ligacoes) {
+        if (!estado.ligacoes) n++;
+        if (estado.correntes) n++;
+        if (estado.gruposDesligados.length) n++;
+      }
+      return n;
+    }
+    /** Quantas ligações de cada categoria aparecem perto da data (com o continente escolhido). */
+    function contagemGrupos() {
+      const conta = {};
+      if (!dados.ligacoes) return conta;
+      const itens = dados.ligacoes.noAno(estado.ano, T.janela(estado.ano), { padroes: estado.correntes, historicas: true, continente: estado.continente });
+      for (const { lig } of itens) for (const g of lig.g) conta[g] = (conta[g] || 0) + 1;
+      return conta;
+    }
+    const chave = ({ attr, ligado, titulo, texto, extra = '', desabilitado = false }) => `
+      <button class="globo-switch${ligado ? ' ligado' : ''}" role="switch" aria-checked="${ligado}" ${attr}${desabilitado ? ' disabled' : ''}>
+        <span class="globo-switch-texto"><strong>${titulo}</strong>${texto ? `<small>${texto}</small>` : ''}</span>
+        ${extra}<span class="globo-switch-trilho" aria-hidden="true"><span></span></span>
+      </button>`;
     function renderFiltros() {
-      view.querySelector('#globo-filtros').innerHTML = `
-        <button class="chip ${!estado.continente ? 'chip-active' : ''}" data-filtro="">Todos</button>
-        ${CONTINENTES.map(c => `<button class="chip ${estado.continente === c ? 'chip-active' : ''}" data-filtro="${esc(c)}">${esc(c)}</button>`).join('')}
-        <button class="chip globo-chip-oceanos ${estado.oceanos ? 'chip-active' : ''}" data-oceanos title="Mostrar os nomes dos oceanos">🌊 Oceanos</button>
-        ${dados.ligacoes ? `<span class="globo-filtros-quebra" aria-hidden="true"></span>
-        <div class="globo-filtros-ligacoes${estado.ligacoes ? '' : ' desligado'}" role="group" aria-label="Filtro das ligações por categoria">
-          <button class="chip globo-chip-camada ${estado.ligacoes ? 'chip-active' : ''}" data-camada="ligacoes" aria-pressed="${estado.ligacoes}" title="Mostrar ou esconder todas as ligações e trajetos">↗ Ligações</button>
-          ${Object.entries(dados.ligacoes.grupos).map(([id, g]) => {
-            const ligado = !estado.gruposDesligados.includes(id);
-            return `<button class="chip globo-chip-grupo ${ligado ? 'chip-active' : ''}" data-grupo="${esc(id)}" aria-pressed="${ligado}" title="${esc(g.nome)}: ${esc(g.texto)}"${estado.ligacoes ? '' : ' disabled'}>${esc(g.icone)} ${esc(g.nome)}</button>`;
+      // guarda o foco do teclado para devolver depois de redesenhar o painel
+      const foco = document.activeElement && view.contains(document.activeElement) ? document.activeElement : null;
+      const marca = foco && ['data-filtro', 'data-oceanos', 'data-camada', 'data-grupo', 'data-grupos-todas', 'data-grupos-nenhuma', 'data-filtros-fechar', 'data-filtros-padrao']
+        .map(a => (foco.hasAttribute(a) ? `[${a}${foco.getAttribute(a) ? `="${(window.CSS && CSS.escape) ? CSS.escape(foco.getAttribute(a)) : foco.getAttribute(a).replace(/["\\]/g, '\\$&')}"` : ''}]` : '')).find(Boolean);
+      const n = filtrosMudados();
+      view.querySelector('#globo-filtros-botao').innerHTML = `<span aria-hidden="true">☰</span> Filtros${n ? ` <span class="globo-filtros-conta" aria-label="${n} filtro${n > 1 ? 's' : ''} mudado${n > 1 ? 's' : ''}">${n}</span>` : ''}`;
+      view.querySelector('#globo-filtros-botao').setAttribute('aria-expanded', String(filtrosAbertos));
+      view.querySelector('#globo-filtros-botao').classList.toggle('ativo', filtrosAbertos);
+      // resumo do que está filtrado, ao lado do botão
+      const resumo = [];
+      if (estado.continente) resumo.push(`<button class="globo-resumo-chip" data-filtro="" title="Voltar a todos os continentes">${esc(estado.continente)} <span aria-hidden="true">✕</span></button>`);
+      if (dados.ligacoes && !estado.ligacoes) resumo.push(`<button class="globo-resumo-chip" data-camada="ligacoes" title="Mostrar as ligações de novo">Ligações escondidas <span aria-hidden="true">✕</span></button>`);
+      else if (dados.ligacoes && estado.gruposDesligados.length) {
+        const ligadas = grupoIds().filter(id => !estado.gruposDesligados.includes(id));
+        const nomes = ligadas.length <= 2 ? ligadas.map(id => `${dados.ligacoes.grupos[id].icone} ${dados.ligacoes.grupos[id].nome}`).join(' e ') : `${ligadas.length} de ${grupoIds().length} categorias`;
+        resumo.push(`<button class="globo-resumo-chip" data-grupos-todas title="Mostrar todas as categorias">${ligadas.length ? esc(nomes) : 'Nenhuma categoria'} <span aria-hidden="true">✕</span></button>`);
+      }
+      if (dados.ligacoes && estado.correntes) resumo.push(`<button class="globo-resumo-chip" data-camada="correntes" title="Esconder as correntes e os ventos">🌀 Correntes e ventos <span aria-hidden="true">✕</span></button>`);
+      if (!estado.oceanos) resumo.push(`<button class="globo-resumo-chip" data-oceanos title="Mostrar os oceanos de novo">Oceanos escondidos <span aria-hidden="true">✕</span></button>`);
+      view.querySelector('#globo-filtros-resumo').innerHTML = resumo.join('');
+
+      const el = view.querySelector('#globo-filtros');
+      el.classList.toggle('hidden', !filtrosAbertos);
+      if (!filtrosAbertos) { el.innerHTML = ''; return; }
+      const conta = contagemGrupos();
+      const L = dados.ligacoes;
+      const todasLigadas = !estado.gruposDesligados.length, nenhuma = L && estado.gruposDesligados.length >= grupoIds().length;
+      el.innerHTML = `
+        <div class="globo-filtros-cabeca">
+          <strong>Filtros do globo</strong>
+          <button class="globo-ficha-fechar" data-filtros-fechar title="Fechar (Esc)" aria-label="Fechar os filtros">✕</button>
+        </div>
+        <section class="globo-filtros-secao">
+          <div class="globo-rotulo">Continente</div>
+          <div class="globo-segmentos" role="radiogroup" aria-label="Continente">
+            ${['', ...CONTINENTES].map(c => `<button class="globo-segmento${(estado.continente || '') === c ? ' ativo' : ''}" role="radio" aria-checked="${(estado.continente || '') === c}" data-filtro="${esc(c)}">${esc(c || 'Todos')}</button>`).join('')}
+          </div>
+        </section>
+        <section class="globo-filtros-secao">
+          <div class="globo-rotulo">No mapa</div>
+          ${chave({ attr: 'data-oceanos', ligado: estado.oceanos, titulo: '🌊 Oceanos', texto: 'Nomes, cores e limites de cada oceano' })}
+          ${L ? chave({ attr: 'data-camada="ligacoes"', ligado: estado.ligacoes, titulo: '↗ Ligações e trajetos', texto: 'Rotas, viagens, migrações, guerras, difusões e clima, com setas' }) : ''}
+          ${L ? chave({ attr: 'data-camada="correntes"', ligado: estado.correntes, titulo: '🌀 Correntes e ventos', texto: 'As grandes correntes oceânicas e os ventos constantes' }) : ''}
+        </section>
+        ${L ? `<section class="globo-filtros-secao${estado.ligacoes ? '' : ' desligada'}">
+          <div class="globo-filtros-linha">
+            <div class="globo-rotulo">Categorias das ligações</div>
+            <span class="globo-filtros-atalhos">
+              <button class="link-btn" data-grupos-todas${todasLigadas || !estado.ligacoes ? ' disabled' : ''}>Todas</button>
+              <button class="link-btn" data-grupos-nenhuma${nenhuma || !estado.ligacoes ? ' disabled' : ''}>Nenhuma</button>
+            </span>
+          </div>
+          ${!estado.ligacoes ? '<p class="hint">Ligue "Ligações e trajetos" para escolher as categorias.</p>' : ''}
+          ${Object.entries(L.grupos).map(([id, g]) => {
+            const q = conta[id] || 0;
+            return chave({ attr: `data-grupo="${esc(id)}"`, ligado: !estado.gruposDesligados.includes(id), titulo: `${esc(g.icone)} ${esc(g.nome)}`, texto: esc(g.texto),
+              extra: `<span class="globo-switch-conta${q ? '' : ' zero'}" title="${q} perto desta data">${q}</span>`, desabilitado: !estado.ligacoes });
           }).join('')}
-          ${estado.gruposDesligados.length ? `<button class="chip globo-chip-grupo-todas" data-grupos-todas${estado.ligacoes ? '' : ' disabled'}>Todas</button>` : ''}
-          <button class="chip globo-chip-camada ${estado.correntes ? 'chip-active' : ''}" data-camada="correntes" aria-pressed="${estado.correntes}" title="Mostrar as grandes correntes oceânicas e os ventos constantes (nos últimos 2 milhões de anos). Fazem parte da categoria Ambiental e climático.">🌀 Correntes e ventos</button>
-        </div>` : ''}`;
+          <p class="globo-filtros-nota">O número diz quantas ligações de cada categoria aparecem perto de ${esc(T.formatar(estado.ano))}. Uma ligação pode estar em mais de uma categoria.</p>
+        </section>` : ''}
+        ${filtrosMudados() ? '<button class="secondary-btn globo-filtros-padrao" data-filtros-padrao>Voltar ao padrão</button>' : ''}`;
+      if (marca) { const alvo = view.querySelector(marca); if (alvo) alvo.focus(); }
+    }
+    function abrirFiltros(abrir) {
+      filtrosAbertos = abrir;
+      renderFiltros();
+      if (abrir) { const b = view.querySelector('#globo-filtros [data-filtro][aria-checked="true"]'); if (b) b.focus(); }
+      else view.querySelector('#globo-filtros-botao').focus();
     }
 
     function medir() {
@@ -806,7 +895,8 @@
       view.querySelectorAll('[data-modo]').forEach(b => b.classList.toggle('ativo', b.dataset.modo === modo));
       view.querySelector('#globo-tempo').classList.toggle('hidden', modo === 'solar');
       view.querySelector('#globo-solar-tempo').classList.toggle('hidden', modo !== 'solar');
-      view.querySelector('#globo-filtros').classList.toggle('hidden', modo === 'solar');
+      view.querySelector('#globo-filtros-barra').classList.toggle('hidden', modo === 'solar');
+      if (modo === 'solar' && filtrosAbertos) { filtrosAbertos = false; renderFiltros(); }
       view.querySelector('#globo-girar').classList.toggle('hidden', modo === 'solar');
       if (modo === 'solar') {
         view.querySelector('#globo-aviso').classList.add('hidden');
@@ -887,6 +977,7 @@
       const j = T.janela(y);
       estado.eventosJanela = dados.eventos.filter(ev => ev.a >= j.de && ev.a <= j.ate).sort((a, b) => Math.abs(a.a - y) - Math.abs(b.a - y));
       atualizarLigacoes();
+      if (filtrosAbertos) agendarFiltros();
       if (estado.destaque?.entidade && !estado.ativas.includes(estado.destaque.entidade)) estado.destaque = null;
       view.querySelector('#globo-ano').innerHTML = `<strong>${esc(T.formatar(y))}</strong><span>${esc(eraDoAno(y).nome)}</span>`;
       const aviso = view.querySelector('#globo-aviso');
@@ -978,11 +1069,11 @@
       const profundo = pesoPaleo(maDoAno(estado.ano)) > 0;
       let corpo;
       if (profundo) corpo = '<p class="hint">Nesta época os continentes estavam em outro lugar, então o globo não mostra rotas nem correntes de hoje.</p>';
-      else if (!estado.ligacoes && !estado.correntes) corpo = '<p class="hint">Ligue ↗ Ligações, em cima do globo, para ver rotas, viagens, migrações, guerras e fenômenos do clima desenhados no mapa.</p>';
+      else if (!estado.ligacoes && !estado.correntes) corpo = '<p class="hint">Em ☰ Filtros, em cima do globo, ligue "Ligações e trajetos" para ver rotas, viagens, migrações, guerras e fenômenos do clima desenhados no mapa.</p>';
       else {
         corpo = '';
         const nenhuma = dados.ligacoes && estado.gruposDesligados.length >= Object.keys(dados.ligacoes.grupos).length;
-        if (estado.ligacoes && nenhuma) corpo += '<p class="hint">Todas as categorias do filtro estão desligadas. Ligue uma delas, em cima do globo, ou toque em Todas.</p>';
+        if (estado.ligacoes && nenhuma) corpo += '<p class="hint">Todas as categorias estão desligadas. Ligue uma delas em ☰ Filtros, em cima do globo.</p>';
         else if (estado.ligacoes) corpo += historicas.length
           ? `<p class="hint">Com seta no sentido do trajeto. As que acontecem neste ano aparecem mais fortes e com movimento. Clique numa delas, aqui ou no globo, para ver o caminho com os nomes.</p>
             <div class="globo-eventos">${historicas.slice(0, 14).map(botaoLigacao).join('')}</div>`
@@ -1048,6 +1139,7 @@
     }
     const aoTeclar = ev => {
       if (!vivo()) return document.removeEventListener('keydown', aoTeclar);
+      if (ev.key === 'Escape' && filtrosAbertos) return abrirFiltros(false);
       if (ev.key === 'Escape' && estado.selecao && !(ev.target.closest && ev.target.closest('input, textarea'))) limparSelecao();
     };
     document.addEventListener('keydown', aoTeclar);
@@ -1655,15 +1747,26 @@
     });
     view.querySelectorAll('[data-modo]').forEach(b => b.addEventListener('click', () => { if (estado.modo !== b.dataset.modo) trocarModo(b.dataset.modo); }));
 
-    view.querySelector('#globo-filtros').addEventListener('click', ev => {
-      const b = ev.target.closest('button'); if (!b) return;
-      if (b.hasAttribute('data-oceanos')) {
+    function aoFiltrar(ev) {
+      const b = ev.target.closest('button'); if (!b || b.disabled) return;
+      if (b.hasAttribute('data-filtros-fechar')) return abrirFiltros(false);
+      if (b.hasAttribute('data-filtros-padrao')) {
+        estado.continente = null; estado.oceanos = true; estado.ligacoes = true; estado.correntes = false; estado.gruposDesligados = [];
+        try {
+          localStorage.setItem(LS_OCEANOS, '1'); localStorage.setItem(LS_LIGACOES, '1'); localStorage.setItem(LS_CORRENTES, '0'); localStorage.setItem(LS_GRUPOS, '[]');
+        } catch (e) { /* ignora */ }
+        atualizarLigacoes();
+        if (!estado.selecao) renderPainel();
+      } else if (b.hasAttribute('data-oceanos')) {
         estado.oceanos = !estado.oceanos;
         try { localStorage.setItem(LS_OCEANOS, estado.oceanos ? '1' : '0'); } catch (e) { /* ignora */ }
-      } else if (b.dataset.grupo || b.hasAttribute('data-grupos-todas')) {
+      } else if (b.dataset.grupo || b.hasAttribute('data-grupos-todas') || b.hasAttribute('data-grupos-nenhuma')) {
         const id = b.dataset.grupo;
-        estado.gruposDesligados = !id ? [] : estado.gruposDesligados.includes(id)
-          ? estado.gruposDesligados.filter(x => x !== id) : [...estado.gruposDesligados, id];
+        if (b.hasAttribute('data-grupos-nenhuma')) estado.gruposDesligados = grupoIds();
+        else if (!id) estado.gruposDesligados = [];
+        else estado.gruposDesligados = estado.gruposDesligados.includes(id) ? estado.gruposDesligados.filter(x => x !== id) : [...estado.gruposDesligados, id];
+        // ligar uma categoria com as ligações escondidas mostra as ligações de novo
+        if (!estado.ligacoes && (id || b.hasAttribute('data-grupos-todas'))) { estado.ligacoes = true; try { localStorage.setItem(LS_LIGACOES, '1'); } catch (e) { /* ignora */ } }
         try { localStorage.setItem(LS_GRUPOS, JSON.stringify(estado.gruposDesligados)); } catch (e) { /* ignora */ }
         atualizarLigacoes();
         if (!estado.selecao) renderPainel();
@@ -1681,7 +1784,18 @@
         renderPainel();
       }
       renderFiltros(); pedirDesenho();
-    });
+    }
+    view.querySelector('#globo-filtros').addEventListener('click', aoFiltrar);
+    view.querySelector('#globo-filtros-resumo').addEventListener('click', aoFiltrar);
+    view.querySelector('#globo-filtros-botao').addEventListener('click', () => abrirFiltros(!filtrosAbertos));
+    // clicar fora do painel de filtros fecha o painel
+    const aoClicarFora = ev => {
+      if (!vivo()) return document.removeEventListener('pointerdown', aoClicarFora);
+      if (!filtrosAbertos) return;
+      if (ev.target.closest && (ev.target.closest('#globo-filtros') || ev.target.closest('#globo-filtros-botao'))) return;
+      filtrosAbertos = false; renderFiltros();
+    };
+    document.addEventListener('pointerdown', aoClicarFora);
 
     // linha do tempo
     slider.addEventListener('input', () => definirAno(anoDaPos(Number(slider.value) / 10000), { mover: false }));
