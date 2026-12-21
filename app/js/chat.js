@@ -45,10 +45,17 @@
     for (const msg of history) {
       const div = document.createElement('div');
       div.className = `chat-msg chat-msg-${msg.role}`;
-      div.innerHTML = `<div class="chat-msg-bubble">${formatContent(msg.content)}</div>`;
+      div.innerHTML = `${msg.rota ? rotaHTML(msg.rota) : ''}<div class="chat-msg-bubble">${formatContent(msg.content)}</div>`;
       box.appendChild(div);
     }
     box.scrollTop = box.scrollHeight;
+  }
+
+  // "🧭 → 📐 Matemática + ⚛️ Física": por onde o Orquestrador mandou a pergunta
+  function rotaHTML(rota) {
+    const A = window.Eschool.AGENTS;
+    const nomes = (rota || []).filter(id => A[id]).map(id => `${A[id].icone} ${A[id].nome}`);
+    return `<div class="chat-rota">🧭 → ${nomes.length ? nomes.join(' + ') : 'Orquestrador'}</div>`;
   }
 
   function formatContent(text) {
@@ -86,30 +93,28 @@
     box.appendChild(placeholder);
     box.scrollTop = box.scrollHeight;
 
-    let systemPrompt = agent.systemPrompt;
-    if (!socratic) {
-      systemPrompt += '\n\nIMPORTANTE: o usuário ativou o "modo direto" — responda de forma direta e objetiva, SEM fazer perguntas socráticas antes de explicar. Vá direto à explicação, mas ainda finalize com uma sugestão de atividade prática.';
-    }
-    if (pendingContext) {
-      systemPrompt += `\n\nContexto adicional desta conversa (trazido de outra tela do app pelo usuário): ${pendingContext}`;
-    }
-
-    const messages = [
-      { role: 'system', content: systemPrompt },
-      ...history.slice(-20),
-    ];
+    const O = window.Eschool.orquestrador;
+    let rota = null;
+    const onChunk = (delta, fullSoFar) => {
+      placeholder.querySelector('.chat-msg-bubble').innerHTML = formatContent(fullSoFar);
+      box.scrollTop = box.scrollHeight;
+    };
 
     try {
-      let full = '';
-      await window.Eschool.openrouter.chatCompletion(messages, {
-        onChunk: (delta, fullSoFar) => {
-          full = fullSoFar;
-          placeholder.querySelector('.chat-msg-bubble').innerHTML = formatContent(full);
-          box.scrollTop = box.scrollHeight;
-        },
-      });
+      let full;
+      if (agent.id === window.Eschool.ORCHESTRATOR_ID) {
+        full = await O.responder({
+          history, socratico: socratic, contexto: pendingContext, onChunk,
+          onRota: r => {
+            rota = r.materias;
+            placeholder.insertAdjacentHTML('afterbegin', rotaHTML(rota));
+          },
+        });
+      } else {
+        full = await O.responderComo(agent.id, { history, socratico: socratic, contexto: pendingContext, onChunk });
+      }
       if (!full) full = '(sem resposta do modelo)';
-      history.push({ role: 'assistant', content: full });
+      history.push({ role: 'assistant', content: full, ...(rota ? { rota } : {}) });
       saveHistory();
       renderMessages();
     } catch (err) {
@@ -157,10 +162,8 @@
     if (!anyOpen) document.getElementById('overlay').classList.add('hidden');
   }
 
-  function init() {
+  async function init() {
     loadHistory();
-    populateAgentSelect();
-    renderMessages();
 
     el('chat-agent-select').addEventListener('change', (e) => {
       currentAgentId = e.target.value;
@@ -193,6 +196,11 @@
       window.Eschool.notepad && window.Eschool.notepad.close();
       window.Eschool.settings && window.Eschool.settings.close();
     });
+
+    await window.Eschool.data.ready; // os agentes de cada matéria são registrados ao carregar os dados
+    if (!window.Eschool.AGENTS[currentAgentId]) currentAgentId = window.Eschool.ORCHESTRATOR_ID;
+    populateAgentSelect();
+    renderMessages();
   }
 
   window.Eschool = window.Eschool || {};

@@ -48,7 +48,7 @@ Cada agente especialista deve ter instruções próprias com:
 - Metodologia de ensino característica (ex.: Matemática → resolução guiada passo a passo; Filosofia → diálogo socrático; História → análise de fontes e contextos).
 - Regras de quando "chamar" outro agente (ex.: Física pede ajuda de Matemática para uma equação).
 
-> **Implementado (piloto):** Orquestrador + Matemática + História + Filosofia, com prompts de sistema em `app/js/agents.js`. Demais áreas ficam como próximos passos (ver Seção 12).
+> **Implementado (21/12/2026):** um agente especialista para cada uma das 14 matérias do catálogo, definido em `app/data/agentes.json` (persona, metodologia, regras, o que nunca fazer, quando chamar outro agente, palavras-chave) e montado em `app/js/agents.js`. Cada agente recebe como base de conhecimento o mapa da sua matéria, o texto da matéria, as pontes com outras matérias, o progresso do aluno e trechos das lições ligadas à pergunta. O Orquestrador (`app/js/orquestrador.js`) roteia a pergunta (palavras-chave locais e, se preciso, uma classificação curta por IA) e, quando a pergunta cruza matérias, consulta até 3 especialistas em paralelo e integra as respostas. Não há ajuste fino de modelo: a especialização é por instruções e base de conhecimento.
 
 ### 2.3 Agentes de Suporte (funcionais, cruzam todas as áreas)
 - **Agente de Diagnóstico/Avaliação Inicial**: define ponto de partida do aprendiz em cada área.
@@ -288,12 +288,15 @@ A plataforma deve se tornar a **Enciclopédia definitiva do conhecimento acadêm
 | Bloco de notas on demand, persistente | ✅ Feito |
 | Glossário com página própria por termo + referências visuais | ✅ Feito (piloto: termos de Matemática/História/Filosofia) |
 | Trilhas (grafo de pré-requisitos) das 3 áreas piloto | ✅ Feito |
+| Trilhas como linha do tempo por matéria e linha do tempo geral com ligações entre matérias (`app/data/conexoes.json`) | ✅ Feito (21/12/2026) |
+| Agente especialista por matéria (14) + Orquestrador com respostas conjuntas | ✅ Feito (21/12/2026) |
+| Texto de apresentação de cada matéria e área + relatório de conferência do conteúdo | ✅ Feito (21/12/2026), ver `docs/conferencia-conteudo.md` |
 | Banco de atividades das 3 áreas piloto | ✅ Feito |
 | Ferramentas: calculadora | ✅ Feito |
 | Ferramentas: mapa mundi (2D navegável) | ✅ Feito |
 | Ferramentas: tabela periódica interativa | ✅ Feito |
 | Mapa mundi 3D com filtro de época | ✅ Segunda versão (aba Globo, Seção 10.6): tela cheia, filtros, oceanos, fichas e Sistema Solar |
-| Demais áreas (Física, Química, Biologia, Geografia, Sociologia, Línguas, Artes, etc.) | ⏳ Não implementado — próximo passo natural de expansão |
+| Demais áreas (Física, Química, Biologia, Geografia, Sociologia, Línguas, Artes, etc.) | ✅ No catálogo, com agente, texto e linha do tempo; ⏳ faltam lições escritas, glossário e atividades prontas |
 | Diagnóstico inicial adaptativo, revisão espaçada, analytics de progresso | ⏳ Não implementado — protótipo atual foca em conteúdo + chat + ferramentas |
 
 **Como rodar o protótipo:** ver `README.md` na entrega do app.

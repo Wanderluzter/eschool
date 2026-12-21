@@ -33,7 +33,8 @@
   }
 
   function agenteDaMateria(materia) {
-    return { matematica: 'matematica', historia: 'historia', filosofia: 'filosofia' }[materia && materia.id] || 'orquestrador';
+    const id = materia && materia.id;
+    return id && window.Eschool.AGENTS[id] ? id : 'orquestrador';
   }
 
   function temChave() { return !!window.Eschool.openrouter.getApiKey(); }

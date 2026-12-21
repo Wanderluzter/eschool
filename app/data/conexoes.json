@@ -1,0 +1,952 @@
+{
+ "versao": 1,
+ "tipos": {
+  "base": "é base para: ajuda a entender ou é pré-requisito",
+  "aplicacao": "é aplicado em: o conceito reaparece mais aprofundado ou usado",
+  "contexto": "dá contexto: influência histórica ou de ideias"
+ },
+ "ligacoes": [
+  {
+   "de": "matematica.fracoes",
+   "para": "quimica.reacoes_e_calculos.solucoes_e_concentracao",
+   "tipo": "base",
+   "porque": "Concentração é uma razão entre quantidade de soluto e de solução; diluir é operar com frações."
+  },
+  {
+   "de": "matematica.aritmetica.numeros_decimais_e_porcentagem",
+   "para": "financas.financas_pessoais.juros_simples_e_compostos",
+   "tipo": "base",
+   "porque": "Taxas de juros são porcentagens aplicadas sobre um capital."
+  },
+  {
+   "de": "matematica.aritmetica.numeros_decimais_e_porcentagem",
+   "para": "financas.financas_pessoais.inflacao_e_poder_de_compra",
+   "tipo": "base",
+   "porque": "Inflação e taxa real são variações percentuais acumuladas."
+  },
+  {
+   "de": "matematica.aritmetica.razao_proporcao_e_regra_de_tres",
+   "para": "quimica.reacoes_e_calculos.estequiometria",
+   "tipo": "base",
+   "porque": "A estequiometria é regra de três entre mols, massas e volumes."
+  },
+  {
+   "de": "matematica.aritmetica.razao_proporcao_e_regra_de_tres",
+   "para": "geografia.cartografia.mapas_e_escalas",
+   "tipo": "base",
+   "porque": "Escala cartográfica é uma razão entre a distância no mapa e a distância real."
+  },
+  {
+   "de": "matematica.algebra.expressoes_algebricas",
+   "para": "programacao.programacao.variaveis_tipos_e_operadores",
+   "tipo": "base",
+   "porque": "Variável e expressão em programação seguem a mesma ideia de variável e expressão da álgebra."
+  },
+  {
+   "de": "matematica.algebra.equacoes_1grau",
+   "para": "fisica.mecanica.cinematica",
+   "tipo": "base",
+   "porque": "Resolver problemas de movimento uniforme é isolar uma variável em s = s0 + v·t."
+  },
+  {
+   "de": "matematica.algebra.equacoes_1grau",
+   "para": "fisica.mecanica.leis_de_newton",
+   "tipo": "base",
+   "porque": "Aplicar F = m·a é montar e resolver equações do 1º grau."
+  },
+  {
+   "de": "matematica.algebra.equacoes_2grau",
+   "para": "fisica.mecanica.cinematica",
+   "tipo": "base",
+   "porque": "No movimento uniformemente variado a posição é uma função quadrática do tempo."
+  },
+  {
+   "de": "matematica.funcoes",
+   "para": "fisica.mecanica.cinematica",
+   "tipo": "base",
+   "porque": "Gráficos de posição e velocidade em função do tempo são funções afim e quadrática."
+  },
+  {
+   "de": "matematica.funcoes",
+   "para": "programacao.programacao.funcoes_e_modularizacao",
+   "tipo": "contexto",
+   "porque": "A função da programação herda a ideia matemática de entrada que gera uma saída."
+  },
+  {
+   "de": "matematica.algebra.funcoes_exponencial_e_logaritmica",
+   "para": "financas.financas_pessoais.juros_simples_e_compostos",
+   "tipo": "base",
+   "porque": "O montante a juros compostos cresce de forma exponencial; o tempo para dobrar sai de um logaritmo."
+  },
+  {
+   "de": "matematica.algebra.funcoes_exponencial_e_logaritmica",
+   "para": "quimica.fisico_quimica.equilibrio_quimico_e_ph",
+   "tipo": "base",
+   "porque": "O pH é definido por um logaritmo da concentração de íons H+."
+  },
+  {
+   "de": "matematica.algebra.funcoes_exponencial_e_logaritmica",
+   "para": "geografia.geografia_humana.populacao",
+   "tipo": "aplicacao",
+   "porque": "Modelos de crescimento populacional usam funções exponenciais."
+  },
+  {
+   "de": "matematica.algebra.funcoes_exponencial_e_logaritmica",
+   "para": "programacao.programacao.algoritmos_de_busca_e_ordenacao",
+   "tipo": "base",
+   "porque": "A busca binária leva um tempo proporcional a log n."
+  },
+  {
+   "de": "matematica.geometria.trigonometria_no_triangulo_retangulo",
+   "para": "fisica.mecanica.leis_de_newton",
+   "tipo": "base",
+   "porque": "Decompor forças em componentes (plano inclinado) usa seno e cosseno."
+  },
+  {
+   "de": "matematica.geometria.trigonometria_no_triangulo_retangulo",
+   "para": "fisica.ondas_e_optica.ondas_e_som",
+   "tipo": "base",
+   "porque": "Ondas simples são descritas por funções seno."
+  },
+  {
+   "de": "matematica.geometria.plana",
+   "para": "artes.historia_da_arte.renascimento_e_barroco",
+   "tipo": "contexto",
+   "porque": "A perspectiva linear do Renascimento é uma aplicação de geometria."
+  },
+  {
+   "de": "matematica.estatistica_e_probabilidade.estatistica_descritiva",
+   "para": "geografia.geografia_humana.populacao",
+   "tipo": "base",
+   "porque": "Taxas, médias e pirâmides etárias são estatística descritiva."
+  },
+  {
+   "de": "matematica.estatistica_e_probabilidade.estatistica_descritiva",
+   "para": "sociologia.temas.desigualdade_e_estratificacao",
+   "tipo": "base",
+   "porque": "Medir desigualdade exige comparar média, mediana e distribuição de renda."
+  },
+  {
+   "de": "matematica.estatistica_e_probabilidade.estatistica_descritiva",
+   "para": "programacao.computacao.inteligencia_artificial_e_aprendizado_de_maquina",
+   "tipo": "base",
+   "porque": "Aprendizado de máquina começa por descrever e resumir dados."
+  },
+  {
+   "de": "matematica.estatistica_e_probabilidade.probabilidade",
+   "para": "biologia.genetica_e_evolucao.genetica_mendeliana",
+   "tipo": "base",
+   "porque": "As proporções de Mendel (como 3:1) são probabilidades de combinação de alelos."
+  },
+  {
+   "de": "matematica.estatistica_e_probabilidade.probabilidade",
+   "para": "programacao.computacao.inteligencia_artificial_e_aprendizado_de_maquina",
+   "tipo": "base",
+   "porque": "Modelos de aprendizado de máquina estimam probabilidades a partir de dados."
+  },
+  {
+   "de": "matematica.estatistica_e_probabilidade.probabilidade",
+   "para": "financas.investimentos.renda_variavel",
+   "tipo": "base",
+   "porque": "Risco em investimentos é a incerteza do retorno, medida com probabilidade e variância."
+  },
+  {
+   "de": "matematica.calculo.derivadas",
+   "para": "fisica.mecanica.cinematica",
+   "tipo": "aplicacao",
+   "porque": "Velocidade e aceleração instantâneas são derivadas da posição em relação ao tempo."
+  },
+  {
+   "de": "matematica.calculo.derivadas",
+   "para": "programacao.computacao.inteligencia_artificial_e_aprendizado_de_maquina",
+   "tipo": "aplicacao",
+   "porque": "O treino de redes neurais ajusta pesos pelo gradiente, que é feito de derivadas."
+  },
+  {
+   "de": "matematica.calculo.integrais",
+   "para": "fisica.mecanica.trabalho_energia_e_potencia",
+   "tipo": "aplicacao",
+   "porque": "O trabalho de uma força que varia é a integral da força ao longo do caminho."
+  },
+  {
+   "de": "matematica.fracoes",
+   "para": "matematica.algebra.expressoes_algebricas",
+   "tipo": "base",
+   "porque": "Simplificar expressões algébricas usa as regras das frações."
+  },
+  {
+   "de": "matematica.aritmetica.razao_proporcao_e_regra_de_tres",
+   "para": "matematica.estatistica_e_probabilidade.probabilidade",
+   "tipo": "base",
+   "porque": "Probabilidade é a razão entre casos favoráveis e casos possíveis."
+  },
+  {
+   "de": "matematica.algebra.equacoes_2grau",
+   "para": "matematica.geometria.trigonometria_no_triangulo_retangulo",
+   "tipo": "base",
+   "porque": "Problemas com o teorema de Pitágoras caem em equações do 2º grau."
+  },
+  {
+   "de": "matematica.funcoes",
+   "para": "matematica.geometria.geometria_analitica",
+   "tipo": "base",
+   "porque": "A equação da reta é o gráfico de uma função afim."
+  },
+  {
+   "de": "matematica.funcoes",
+   "para": "matematica.calculo.limites",
+   "tipo": "base",
+   "porque": "Limite é o comportamento de uma função perto de um ponto."
+  },
+  {
+   "de": "fisica.mecanica.grandezas_fisicas_e_unidades",
+   "para": "quimica.quimica_geral.materia_e_suas_transformacoes",
+   "tipo": "base",
+   "porque": "Massa, volume e densidade são as grandezas usadas para descrever a matéria."
+  },
+  {
+   "de": "fisica.termodinamica.temperatura_e_calor",
+   "para": "quimica.fisico_quimica.termoquimica",
+   "tipo": "base",
+   "porque": "A termoquímica mede o calor trocado nas reações."
+  },
+  {
+   "de": "fisica.termodinamica.temperatura_e_calor",
+   "para": "geografia.geografia_fisica.clima",
+   "tipo": "base",
+   "porque": "Aquecimento desigual, convecção e massas de ar explicam o clima."
+  },
+  {
+   "de": "fisica.termodinamica.leis_da_termodinamica",
+   "para": "quimica.fisico_quimica.termoquimica",
+   "tipo": "base",
+   "porque": "Entalpia e conservação de energia nas reações vêm da primeira lei."
+  },
+  {
+   "de": "fisica.termodinamica.leis_da_termodinamica",
+   "para": "biologia.citologia.metabolismo_energetico",
+   "tipo": "aplicacao",
+   "porque": "A célula transforma energia sem criá-la: respiração e fotossíntese obedecem às leis da termodinâmica."
+  },
+  {
+   "de": "fisica.mecanica.trabalho_energia_e_potencia",
+   "para": "biologia.ecologia.cadeias_alimentares_e_ciclos",
+   "tipo": "aplicacao",
+   "porque": "O fluxo de energia numa cadeia alimentar perde energia a cada nível, como prevê a conservação de energia."
+  },
+  {
+   "de": "fisica.eletromagnetismo.carga_eletrica_e_campo_eletrico",
+   "para": "quimica.quimica_geral.estrutura_atomica",
+   "tipo": "base",
+   "porque": "Prótons e elétrons são partículas com carga; o átomo se mantém por atração elétrica."
+  },
+  {
+   "de": "fisica.eletromagnetismo.carga_eletrica_e_campo_eletrico",
+   "para": "quimica.quimica_geral.ligacoes_quimicas",
+   "tipo": "base",
+   "porque": "A ligação iônica é atração elétrica entre íons (lei de Coulomb)."
+  },
+  {
+   "de": "fisica.eletromagnetismo.circuitos_eletricos",
+   "para": "quimica.fisico_quimica.eletroquimica",
+   "tipo": "base",
+   "porque": "Uma pilha é uma fonte de tensão que move corrente num circuito."
+  },
+  {
+   "de": "fisica.eletromagnetismo.magnetismo_e_inducao",
+   "para": "geografia.geografia_humana.espaco_agrario_e_industrial",
+   "tipo": "aplicacao",
+   "porque": "Usinas geram eletricidade por indução eletromagnética, base da matriz energética e da indústria."
+  },
+  {
+   "de": "fisica.ondas_e_optica.ondas_e_som",
+   "para": "artes.linguagens.musica_elementos_e_historia",
+   "tipo": "base",
+   "porque": "Altura do som é frequência; timbre vem dos harmônicos da onda."
+  },
+  {
+   "de": "fisica.ondas_e_optica.optica_geometrica",
+   "para": "artes.linguagens.elementos_da_linguagem_visual",
+   "tipo": "aplicacao",
+   "porque": "Cor, luz e sombra na imagem dependem de como a luz se reflete e refrata."
+  },
+  {
+   "de": "fisica.fisica_moderna.introducao_a_fisica_quantica",
+   "para": "quimica.quimica_geral.estrutura_atomica",
+   "tipo": "aplicacao",
+   "porque": "O modelo atual do átomo (orbitais) é quântico."
+  },
+  {
+   "de": "fisica.fisica_moderna.relatividade_restrita",
+   "para": "filosofia.contemporanea.filosofia_da_ciencia",
+   "tipo": "contexto",
+   "porque": "A relatividade é um exemplo clássico de mudança de paradigma na ciência."
+  },
+  {
+   "de": "fisica.fisica_moderna.introducao_a_fisica_quantica",
+   "para": "filosofia.contemporanea.filosofia_da_ciencia",
+   "tipo": "contexto",
+   "porque": "A física quântica reabriu debates sobre causalidade, medida e realidade."
+  },
+  {
+   "de": "fisica.mecanica.leis_de_newton",
+   "para": "filosofia.etica.livre_arbitrio",
+   "tipo": "contexto",
+   "porque": "A mecânica de Newton inspirou o determinismo: se tudo segue leis, há espaço para escolha livre?"
+  },
+  {
+   "de": "fisica.mecanica.trabalho_energia_e_potencia",
+   "para": "fisica.termodinamica.leis_da_termodinamica",
+   "tipo": "base",
+   "porque": "A primeira lei da termodinâmica estende a conservação de energia ao calor."
+  },
+  {
+   "de": "fisica.ondas_e_optica.ondas_e_som",
+   "para": "fisica.fisica_moderna.introducao_a_fisica_quantica",
+   "tipo": "base",
+   "porque": "A dualidade onda-partícula pressupõe entender o que é uma onda."
+  },
+  {
+   "de": "fisica.eletromagnetismo.magnetismo_e_inducao",
+   "para": "fisica.fisica_moderna.relatividade_restrita",
+   "tipo": "contexto",
+   "porque": "Einstein chegou à relatividade estudando a eletrodinâmica dos corpos em movimento (1905)."
+  },
+  {
+   "de": "quimica.quimica_geral.ligacoes_quimicas",
+   "para": "biologia.genetica_e_evolucao.dna_rna_e_sintese_de_proteinas",
+   "tipo": "base",
+   "porque": "As duas fitas do DNA se unem por ligações de hidrogênio entre as bases."
+  },
+  {
+   "de": "quimica.quimica_organica.introducao_a_quimica_organica",
+   "para": "biologia.citologia.a_celula",
+   "tipo": "base",
+   "porque": "Carboidratos, lipídios e proteínas da célula são moléculas orgânicas."
+  },
+  {
+   "de": "quimica.quimica_organica.funcoes_organicas",
+   "para": "biologia.citologia.metabolismo_energetico",
+   "tipo": "base",
+   "porque": "Glicose, ácidos e álcool aparecem na respiração e na fermentação."
+  },
+  {
+   "de": "quimica.fisico_quimica.cinetica_quimica",
+   "para": "biologia.citologia.metabolismo_energetico",
+   "tipo": "base",
+   "porque": "Enzimas são catalisadores: aceleram reações baixando a energia de ativação."
+  },
+  {
+   "de": "quimica.reacoes_e_calculos.reacoes_quimicas_e_balanceamento",
+   "para": "biologia.citologia.metabolismo_energetico",
+   "tipo": "base",
+   "porque": "Fotossíntese e respiração são reações químicas balanceadas."
+  },
+  {
+   "de": "quimica.reacoes_e_calculos.reacoes_quimicas_e_balanceamento",
+   "para": "biologia.ecologia.cadeias_alimentares_e_ciclos",
+   "tipo": "base",
+   "porque": "O ciclo do carbono passa por fotossíntese, respiração e combustão."
+  },
+  {
+   "de": "quimica.fisico_quimica.equilibrio_quimico_e_ph",
+   "para": "biologia.ecologia.impactos_ambientais",
+   "tipo": "aplicacao",
+   "porque": "Chuva ácida e acidificação dos oceanos são problemas de pH."
+  },
+  {
+   "de": "quimica.quimica_organica.isomeria_e_polimeros",
+   "para": "biologia.ecologia.impactos_ambientais",
+   "tipo": "aplicacao",
+   "porque": "Plásticos são polímeros; entender sua estrutura explica por que demoram a se degradar."
+  },
+  {
+   "de": "quimica.quimica_geral.ligacoes_quimicas",
+   "para": "quimica.quimica_organica.introducao_a_quimica_organica",
+   "tipo": "base",
+   "porque": "O carbono forma quatro ligações covalentes; daí a variedade das cadeias."
+  },
+  {
+   "de": "quimica.reacoes_e_calculos.estequiometria",
+   "para": "quimica.fisico_quimica.termoquimica",
+   "tipo": "base",
+   "porque": "Calcular o calor de uma reação exige saber quantos mols reagem."
+  },
+  {
+   "de": "biologia.ecologia.conceitos_de_ecologia",
+   "para": "geografia.geografia_fisica.biomas",
+   "tipo": "base",
+   "porque": "Bioma é um conjunto de ecossistemas; usa os conceitos de ecologia."
+  },
+  {
+   "de": "biologia.seres_vivos.botanica",
+   "para": "geografia.geografia_fisica.biomas",
+   "tipo": "base",
+   "porque": "A vegetação é o que mais caracteriza cada bioma."
+  },
+  {
+   "de": "biologia.genetica_e_evolucao.evolucao",
+   "para": "historia.pre_historia",
+   "tipo": "contexto",
+   "porque": "A evolução humana explica quem eram os grupos do Paleolítico."
+  },
+  {
+   "de": "biologia.genetica_e_evolucao.evolucao",
+   "para": "historia.idade_contemporanea.imperialismo_e_primeira_guerra_mundial",
+   "tipo": "contexto",
+   "porque": "O darwinismo social, uma distorção da teoria de Darwin, foi usado para justificar o neocolonialismo."
+  },
+  {
+   "de": "biologia.seres_vivos.virus_bacterias_e_fungos",
+   "para": "historia.idade_media",
+   "tipo": "contexto",
+   "porque": "A Peste Negra (século XIV), causada por uma bactéria, aprofundou a crise do feudalismo."
+  },
+  {
+   "de": "biologia.seres_vivos.virus_bacterias_e_fungos",
+   "para": "historia.idade_moderna.grandes_navegacoes",
+   "tipo": "contexto",
+   "porque": "Doenças levadas pelos europeus, como a varíola, devastaram povos da América."
+  },
+  {
+   "de": "biologia.genetica_e_evolucao.biotecnologia",
+   "para": "filosofia.etica_e_politica.etica",
+   "tipo": "contexto",
+   "porque": "Edição genética e clonagem levantam questões de bioética."
+  },
+  {
+   "de": "biologia.corpo_humano.sistema_nervoso_e_endocrino",
+   "para": "filosofia.contemporanea.filosofia_da_mente_e_da_tecnologia",
+   "tipo": "base",
+   "porque": "O problema mente-corpo pergunta como neurônios e sinapses se relacionam com a consciência."
+  },
+  {
+   "de": "biologia.citologia.a_celula",
+   "para": "biologia.genetica_e_evolucao.dna_rna_e_sintese_de_proteinas",
+   "tipo": "base",
+   "porque": "DNA e ribossomos são estruturas da célula."
+  },
+  {
+   "de": "biologia.citologia.divisao_celular",
+   "para": "biologia.genetica_e_evolucao.genetica_mendeliana",
+   "tipo": "base",
+   "porque": "A meiose explica por que cada gameta leva um só alelo de cada gene."
+  },
+  {
+   "de": "biologia.seres_vivos.virus_bacterias_e_fungos",
+   "para": "biologia.corpo_humano.sistemas_circulatorio_e_imunologico",
+   "tipo": "base",
+   "porque": "O sistema imunológico existe para responder a vírus e bactérias."
+  },
+  {
+   "de": "historia.pre_historia",
+   "para": "artes.historia_da_arte.arte_antiga_e_medieval",
+   "tipo": "contexto",
+   "porque": "A arte rupestre é a primeira produção artística conhecida."
+  },
+  {
+   "de": "historia.antiguidade.mesopotamia_egito",
+   "para": "matematica.geometria.plana",
+   "tipo": "contexto",
+   "porque": "Egípcios e mesopotâmicos já calculavam áreas para medir terras e construir."
+  },
+  {
+   "de": "historia.antiguidade.grecia",
+   "para": "filosofia.origens.pre_socraticos",
+   "tipo": "contexto",
+   "porque": "A filosofia nasce nas cidades gregas da Jônia, no século VI a.C."
+  },
+  {
+   "de": "historia.antiguidade.grecia",
+   "para": "filosofia.socrates_platao",
+   "tipo": "contexto",
+   "porque": "Sócrates viveu e foi julgado na Atenas democrática (399 a.C.)."
+  },
+  {
+   "de": "historia.antiguidade.grecia",
+   "para": "artes.historia_da_arte.arte_antiga_e_medieval",
+   "tipo": "contexto",
+   "porque": "A arte grega definiu ideais de proporção e beleza retomados depois."
+  },
+  {
+   "de": "historia.antiguidade.grecia",
+   "para": "sociologia.temas.poder_estado_e_cidadania",
+   "tipo": "contexto",
+   "porque": "A democracia ateniense é a referência antiga da ideia de cidadania."
+  },
+  {
+   "de": "historia.antiguidade.roma",
+   "para": "portugues.gramatica.fonologia_e_ortografia",
+   "tipo": "contexto",
+   "porque": "O português vem do latim vulgar falado no Império Romano."
+  },
+  {
+   "de": "historia.antiguidade.roma",
+   "para": "linguas.espanhol.espanhol_primeiros_passos",
+   "tipo": "contexto",
+   "porque": "O espanhol também vem do latim, por isso é tão próximo do português."
+  },
+  {
+   "de": "historia.idade_media",
+   "para": "filosofia.medieval.fe_razao",
+   "tipo": "contexto",
+   "porque": "A filosofia medieval se desenvolve em mosteiros e universidades da sociedade feudal."
+  },
+  {
+   "de": "historia.idade_media.isla_e_imperio_bizantino",
+   "para": "matematica.algebra.expressoes_algebricas",
+   "tipo": "contexto",
+   "porque": "A palavra álgebra vem do livro de al-Khwarizmi, escrito em Bagdá no século IX."
+  },
+  {
+   "de": "historia.idade_media.isla_e_imperio_bizantino",
+   "para": "filosofia.medieval.fe_razao",
+   "tipo": "contexto",
+   "porque": "Traduções e comentários árabes de Aristóteles, como os de Averróis, chegaram à Europa medieval."
+  },
+  {
+   "de": "historia.idade_media.igreja_e_cultura_medieval",
+   "para": "artes.historia_da_arte.arte_antiga_e_medieval",
+   "tipo": "contexto",
+   "porque": "Catedrais românicas e góticas são arte a serviço da Igreja."
+  },
+  {
+   "de": "historia.idade_moderna.renascimento_e_reforma",
+   "para": "artes.historia_da_arte.renascimento_e_barroco",
+   "tipo": "contexto",
+   "porque": "O humanismo renascentista é o contexto da arte de Leonardo e Michelangelo."
+  },
+  {
+   "de": "historia.idade_moderna.grandes_navegacoes",
+   "para": "geografia.cartografia.mapas_e_escalas",
+   "tipo": "contexto",
+   "porque": "As navegações impulsionaram a cartografia moderna, como a projeção de Mercator (1569)."
+  },
+  {
+   "de": "historia.idade_moderna.grandes_navegacoes",
+   "para": "portugues.literatura.trovadorismo_ao_barroco",
+   "tipo": "contexto",
+   "porque": "Os Lusíadas (1572), de Camões, cantam a viagem de Vasco da Gama."
+  },
+  {
+   "de": "historia.revolucao_cientifica",
+   "para": "fisica.mecanica.leis_de_newton",
+   "tipo": "contexto",
+   "porque": "As leis de Newton (Principia, 1687) coroam a Revolução Científica."
+  },
+  {
+   "de": "historia.revolucao_cientifica",
+   "para": "fisica.mecanica.gravitacao_universal",
+   "tipo": "contexto",
+   "porque": "Copérnico, Kepler e Galileu prepararam a gravitação universal de Newton."
+  },
+  {
+   "de": "historia.revolucao_cientifica",
+   "para": "filosofia.epistemologia.metodo_cientifico",
+   "tipo": "contexto",
+   "porque": "Racionalismo e empirismo discutem o método da nova ciência."
+  },
+  {
+   "de": "historia.idade_moderna.absolutismo_e_iluminismo",
+   "para": "filosofia.iluminismo",
+   "tipo": "contexto",
+   "porque": "O Iluminismo filosófico nasce como crítica ao absolutismo."
+  },
+  {
+   "de": "historia.idade_moderna.absolutismo_e_iluminismo",
+   "para": "filosofia.etica_e_politica.filosofia_politica",
+   "tipo": "contexto",
+   "porque": "Hobbes, Locke e Rousseau pensam o poder em meio a monarquias absolutas."
+  },
+  {
+   "de": "historia.revolucao_francesa",
+   "para": "sociologia.temas.poder_estado_e_cidadania",
+   "tipo": "contexto",
+   "porque": "A Declaração dos Direitos do Homem e do Cidadão (1789) é marco dos direitos civis."
+  },
+  {
+   "de": "historia.revolucao_industrial",
+   "para": "fisica.termodinamica.leis_da_termodinamica",
+   "tipo": "contexto",
+   "porque": "A máquina a vapor motivou o estudo científico do calor (Carnot, 1824)."
+  },
+  {
+   "de": "historia.revolucao_industrial",
+   "para": "sociologia.fundamentos.o_que_e_sociologia",
+   "tipo": "contexto",
+   "porque": "A sociologia nasce no século XIX para explicar a sociedade industrial."
+  },
+  {
+   "de": "historia.revolucao_industrial",
+   "para": "sociologia.fundamentos.classicos_durkheim_weber_e_marx",
+   "tipo": "contexto",
+   "porque": "Marx, Durkheim e Weber analisam o capitalismo industrial."
+  },
+  {
+   "de": "historia.revolucao_industrial",
+   "para": "sociologia.temas.trabalho_e_sociedade",
+   "tipo": "contexto",
+   "porque": "Fábrica, operariado e divisão do trabalho nascem com a industrialização."
+  },
+  {
+   "de": "historia.revolucao_industrial",
+   "para": "geografia.geografia_humana.urbanizacao",
+   "tipo": "contexto",
+   "porque": "A indústria atraiu a população do campo para as cidades."
+  },
+  {
+   "de": "historia.idade_contemporanea.imperialismo_e_primeira_guerra_mundial",
+   "para": "geografia.geopolitica.conflitos_e_ordem_mundial",
+   "tipo": "contexto",
+   "porque": "Muitas fronteiras da África foram traçadas por potências europeias (Conferência de Berlim, 1884–1885)."
+  },
+  {
+   "de": "historia.idade_contemporanea.imperialismo_e_primeira_guerra_mundial",
+   "para": "artes.historia_da_arte.vanguardas_europeias",
+   "tipo": "contexto",
+   "porque": "O dadaísmo surge em 1916, em Zurique, em reação à guerra."
+  },
+  {
+   "de": "historia.idade_contemporanea.entreguerras_e_segunda_guerra_mundial",
+   "para": "filosofia.contemporanea.existencialismo",
+   "tipo": "contexto",
+   "porque": "O existencialismo de Sartre ganha força na França do pós-guerra."
+  },
+  {
+   "de": "historia.idade_contemporanea.entreguerras_e_segunda_guerra_mundial",
+   "para": "programacao.logica.pensamento_computacional",
+   "tipo": "contexto",
+   "porque": "A máquina de Turing (1936) e o esforço de guerra (como a quebra da Enigma) aceleraram os primeiros computadores."
+  },
+  {
+   "de": "historia.idade_contemporanea.entreguerras_e_segunda_guerra_mundial",
+   "para": "financas.investimentos.renda_variavel",
+   "tipo": "contexto",
+   "porque": "A quebra da Bolsa de Nova York em 1929 é o caso clássico de risco na renda variável."
+  },
+  {
+   "de": "historia.idade_contemporanea.guerra_fria",
+   "para": "geografia.geopolitica.globalizacao",
+   "tipo": "contexto",
+   "porque": "O fim da União Soviética (1991) acelerou a globalização."
+  },
+  {
+   "de": "historia.idade_contemporanea.guerra_fria",
+   "para": "programacao.computacao.redes_e_internet",
+   "tipo": "contexto",
+   "porque": "A ARPANET (1969), antecessora da internet, foi financiada pelo Departamento de Defesa dos EUA."
+  },
+  {
+   "de": "historia.historia_do_brasil.brasil_colonia",
+   "para": "geografia.geopolitica.geografia_do_brasil",
+   "tipo": "contexto",
+   "porque": "A ocupação colonial pelo litoral explica parte da desigualdade regional de hoje."
+  },
+  {
+   "de": "historia.historia_do_brasil.brasil_colonia",
+   "para": "portugues.literatura.trovadorismo_ao_barroco",
+   "tipo": "contexto",
+   "porque": "Gregório de Matos escreveu na Bahia colonial."
+  },
+  {
+   "de": "historia.historia_do_brasil.brasil_colonia",
+   "para": "sociologia.temas.desigualdade_e_estratificacao",
+   "tipo": "contexto",
+   "porque": "Mais de três séculos de escravidão marcam a desigualdade racial no Brasil."
+  },
+  {
+   "de": "historia.historia_do_brasil.independencia_e_imperio",
+   "para": "portugues.literatura.romantismo_e_realismo",
+   "tipo": "contexto",
+   "porque": "O Romantismo brasileiro busca uma identidade nacional depois da Independência."
+  },
+  {
+   "de": "historia.historia_do_brasil.republica_velha_e_era_vargas",
+   "para": "portugues.literatura.modernismo_brasileiro",
+   "tipo": "contexto",
+   "porque": "A Semana de Arte Moderna de 1922 acontece na República Velha."
+  },
+  {
+   "de": "historia.historia_do_brasil.republica_velha_e_era_vargas",
+   "para": "artes.historia_da_arte.arte_brasileira",
+   "tipo": "contexto",
+   "porque": "Tarsila do Amaral e Anita Malfatti são do modernismo dos anos 1920."
+  },
+  {
+   "de": "historia.historia_do_brasil.ditadura_militar_e_redemocratizacao",
+   "para": "sociologia.temas.poder_estado_e_cidadania",
+   "tipo": "contexto",
+   "porque": "A Constituição de 1988 ampliou direitos depois da ditadura."
+  },
+  {
+   "de": "historia.idade_moderna.grandes_navegacoes",
+   "para": "historia.historia_do_brasil.brasil_colonia",
+   "tipo": "base",
+   "porque": "A colonização do Brasil começa com a expansão marítima portuguesa."
+  },
+  {
+   "de": "historia.idade_contemporanea.guerra_fria",
+   "para": "historia.historia_do_brasil.ditadura_militar_e_redemocratizacao",
+   "tipo": "contexto",
+   "porque": "O golpe de 1964 aconteceu no contexto da Guerra Fria."
+  },
+  {
+   "de": "geografia.geografia_fisica.hidrografia",
+   "para": "historia.antiguidade.mesopotamia_egito",
+   "tipo": "contexto",
+   "porque": "As primeiras civilizações nasceram junto a rios: Tigre, Eufrates e Nilo."
+  },
+  {
+   "de": "geografia.cartografia.orientacao_e_coordenadas",
+   "para": "matematica.geometria.geometria_analitica",
+   "tipo": "contexto",
+   "porque": "Latitude e longitude são um sistema de coordenadas, como o plano cartesiano."
+  },
+  {
+   "de": "geografia.geografia_fisica.estrutura_da_terra_e_relevo",
+   "para": "biologia.genetica_e_evolucao.evolucao",
+   "tipo": "contexto",
+   "porque": "A deriva dos continentes ajuda a explicar a distribuição das espécies."
+  },
+  {
+   "de": "geografia.geografia_humana.espaco_agrario_e_industrial",
+   "para": "biologia.ecologia.impactos_ambientais",
+   "tipo": "contexto",
+   "porque": "Expansão agrícola e indústria estão por trás do desmatamento e da poluição."
+  },
+  {
+   "de": "geografia.geopolitica.globalizacao",
+   "para": "sociologia.temas.midia_e_sociedade_em_rede",
+   "tipo": "contexto",
+   "porque": "A globalização conecta culturas e mercados pelas redes."
+  },
+  {
+   "de": "geografia.geopolitica.globalizacao",
+   "para": "linguas.ingles.ingles_leitura_e_escrita_academica",
+   "tipo": "contexto",
+   "porque": "O inglês virou a língua franca da ciência e dos negócios globais."
+  },
+  {
+   "de": "geografia.geopolitica.geografia_do_brasil",
+   "para": "sociologia.temas.desigualdade_e_estratificacao",
+   "tipo": "contexto",
+   "porque": "A desigualdade entre regiões é uma das faces da estratificação no Brasil."
+  },
+  {
+   "de": "geografia.geografia_fisica.clima",
+   "para": "geografia.geografia_fisica.biomas",
+   "tipo": "base",
+   "porque": "O clima é o principal fator que define cada bioma."
+  },
+  {
+   "de": "geografia.cartografia.mapas_e_escalas",
+   "para": "geografia.geografia_fisica.estrutura_da_terra_e_relevo",
+   "tipo": "base",
+   "porque": "Ler o relevo exige ler mapas e escalas."
+  },
+  {
+   "de": "filosofia.introducao.logica_e_argumentacao",
+   "para": "programacao.logica.logica_proposicional",
+   "tipo": "base",
+   "porque": "A lógica proposicional formaliza conectivos e validade de argumentos."
+  },
+  {
+   "de": "filosofia.introducao.logica_e_argumentacao",
+   "para": "redacao.escrita.estrategias_de_argumentacao",
+   "tipo": "base",
+   "porque": "Argumentar bem é encadear premissas e evitar falácias."
+  },
+  {
+   "de": "filosofia.aristoteles",
+   "para": "biologia.seres_vivos.classificacao_dos_seres_vivos",
+   "tipo": "contexto",
+   "porque": "Aristóteles foi um dos primeiros a classificar os animais por características."
+  },
+  {
+   "de": "filosofia.etica_e_politica.filosofia_politica",
+   "para": "sociologia.temas.poder_estado_e_cidadania",
+   "tipo": "base",
+   "porque": "As teorias do contrato social fundamentam as ideias de Estado e direitos."
+  },
+  {
+   "de": "filosofia.etica_e_politica.filosofia_politica",
+   "para": "historia.revolucao_francesa",
+   "tipo": "contexto",
+   "porque": "Rousseau e a soberania popular inspiraram os revolucionários franceses."
+  },
+  {
+   "de": "filosofia.iluminismo",
+   "para": "historia.revolucao_francesa",
+   "tipo": "contexto",
+   "porque": "Ideias iluministas de liberdade e igualdade alimentaram a Revolução."
+  },
+  {
+   "de": "filosofia.etica_e_politica.etica",
+   "para": "programacao.computacao.inteligencia_artificial_e_aprendizado_de_maquina",
+   "tipo": "contexto",
+   "porque": "Vieses e responsabilidade de algoritmos são questões éticas."
+  },
+  {
+   "de": "filosofia.o_que_e_filosofia",
+   "para": "sociologia.fundamentos.o_que_e_sociologia",
+   "tipo": "contexto",
+   "porque": "Ambas começam por desconfiar do senso comum."
+  },
+  {
+   "de": "filosofia.socrates_platao",
+   "para": "filosofia.etica_e_politica.etica",
+   "tipo": "base",
+   "porque": "A pergunta socrática sobre como viver bem abre a ética."
+  },
+  {
+   "de": "filosofia.aristoteles",
+   "para": "filosofia.medieval.fe_razao",
+   "tipo": "base",
+   "porque": "Tomás de Aquino concilia a fé cristã com a filosofia de Aristóteles."
+  },
+  {
+   "de": "filosofia.epistemologia.metodo_cientifico",
+   "para": "filosofia.contemporanea.filosofia_da_ciencia",
+   "tipo": "base",
+   "porque": "Popper e Kuhn respondem ao debate entre racionalistas e empiristas."
+  },
+  {
+   "de": "sociologia.temas.cultura_e_identidade",
+   "para": "artes.historia_da_arte.arte_brasileira",
+   "tipo": "contexto",
+   "porque": "A arte indígena e afro-brasileira expressa identidades culturais."
+  },
+  {
+   "de": "sociologia.temas.midia_e_sociedade_em_rede",
+   "para": "portugues.leitura_e_texto.interpretacao_de_texto",
+   "tipo": "aplicacao",
+   "porque": "Reconhecer desinformação exige leitura crítica e checagem de fontes."
+  },
+  {
+   "de": "sociologia.temas.desigualdade_e_estratificacao",
+   "para": "redacao.escrita.proposta_de_intervencao",
+   "tipo": "contexto",
+   "porque": "Temas sociais são frequentes na redação e pedem repertório sociológico."
+  },
+  {
+   "de": "sociologia.temas.poder_estado_e_cidadania",
+   "para": "redacao.escrita.proposta_de_intervencao",
+   "tipo": "base",
+   "porque": "A proposta de intervenção precisa nomear o agente público responsável."
+  },
+  {
+   "de": "sociologia.fundamentos.o_que_e_sociologia",
+   "para": "sociologia.temas.cultura_e_identidade",
+   "tipo": "base",
+   "porque": "Cultura e identidade são lidas com o olhar sociológico."
+  },
+  {
+   "de": "portugues.gramatica.classes_de_palavras",
+   "para": "linguas.ingles.ingles_vocabulario_essencial_e_verb_to_be",
+   "tipo": "base",
+   "porque": "Saber o que é pronome e verbo ajuda a aprender a gramática de outra língua."
+  },
+  {
+   "de": "portugues.gramatica.classes_de_palavras",
+   "para": "linguas.espanhol.espanhol_primeiros_passos",
+   "tipo": "base",
+   "porque": "Artigos, pronomes e verbos funcionam de modo parecido no espanhol."
+  },
+  {
+   "de": "portugues.gramatica.periodo_composto",
+   "para": "redacao.escrita.coesao_e_coerencia",
+   "tipo": "base",
+   "porque": "Conjunções coordenativas e subordinativas são os conectivos da coesão."
+  },
+  {
+   "de": "portugues.gramatica.concordancia_regencia_e_crase",
+   "para": "redacao.escrita.redacao_do_enem_competencias",
+   "tipo": "base",
+   "porque": "A competência 1 do ENEM avalia o domínio da norma culta."
+  },
+  {
+   "de": "portugues.leitura_e_texto.generos_textuais",
+   "para": "redacao.escrita.estrutura_do_texto_dissertativo_argumentativo",
+   "tipo": "base",
+   "porque": "O texto dissertativo-argumentativo é um gênero com estrutura própria."
+  },
+  {
+   "de": "portugues.leitura_e_texto.interpretacao_de_texto",
+   "para": "linguas.ingles.ingles_leitura_e_escrita_academica",
+   "tipo": "base",
+   "porque": "Estratégias de leitura valem em qualquer língua."
+  },
+  {
+   "de": "portugues.literatura.modernismo_brasileiro",
+   "para": "artes.historia_da_arte.arte_brasileira",
+   "tipo": "contexto",
+   "porque": "Literatura e artes plásticas caminharam juntas na Semana de 22."
+  },
+  {
+   "de": "portugues.leitura_e_texto.figuras_de_linguagem",
+   "para": "portugues.literatura.trovadorismo_ao_barroco",
+   "tipo": "base",
+   "porque": "Ler poesia exige reconhecer metáforas, antíteses e outras figuras."
+  },
+  {
+   "de": "artes.historia_da_arte.vanguardas_europeias",
+   "para": "portugues.literatura.modernismo_brasileiro",
+   "tipo": "contexto",
+   "porque": "Os modernistas brasileiros dialogaram com cubismo, futurismo e expressionismo."
+  },
+  {
+   "de": "artes.historia_da_arte.renascimento_e_barroco",
+   "para": "portugues.literatura.trovadorismo_ao_barroco",
+   "tipo": "contexto",
+   "porque": "O Barroco aparece nas artes e na literatura com os mesmos contrastes."
+  },
+  {
+   "de": "artes.linguagens.elementos_da_linguagem_visual",
+   "para": "artes.historia_da_arte.arte_antiga_e_medieval",
+   "tipo": "base",
+   "porque": "Analisar uma obra começa por ponto, linha, cor e composição."
+  },
+  {
+   "de": "financas.financas_pessoais.juros_simples_e_compostos",
+   "para": "financas.investimentos.renda_fixa",
+   "tipo": "base",
+   "porque": "O rendimento da renda fixa é calculado com juros compostos."
+  },
+  {
+   "de": "financas.financas_pessoais.inflacao_e_poder_de_compra",
+   "para": "financas.investimentos.renda_fixa",
+   "tipo": "base",
+   "porque": "O ganho real de um investimento é o rendimento descontada a inflação."
+  },
+  {
+   "de": "programacao.logica.logica_proposicional",
+   "para": "programacao.programacao.estruturas_de_controle",
+   "tipo": "base",
+   "porque": "As condições de um if são proposições com E, OU e NÃO."
+  },
+  {
+   "de": "programacao.logica.pensamento_computacional",
+   "para": "programacao.programacao.variaveis_tipos_e_operadores",
+   "tipo": "base",
+   "porque": "Decompor um problema em passos precede escrever o código."
+  },
+  {
+   "de": "programacao.programacao.estruturas_de_dados",
+   "para": "programacao.computacao.bancos_de_dados_e_sql",
+   "tipo": "base",
+   "porque": "Tabelas e índices organizam dados como as estruturas de dados."
+  },
+  {
+   "de": "programacao.programacao.algoritmos_de_busca_e_ordenacao",
+   "para": "programacao.computacao.inteligencia_artificial_e_aprendizado_de_maquina",
+   "tipo": "base",
+   "porque": "Treinar modelos exige pensar em custo e complexidade de algoritmos."
+  },
+  {
+   "de": "programacao.computacao.inteligencia_artificial_e_aprendizado_de_maquina",
+   "para": "filosofia.contemporanea.filosofia_da_mente_e_da_tecnologia",
+   "tipo": "contexto",
+   "porque": "A IA reabre a pergunta: uma máquina pode pensar?"
+  }
+ ]
+}
