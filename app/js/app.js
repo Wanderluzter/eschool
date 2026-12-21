@@ -113,7 +113,7 @@
         <p>O <strong>Eschool</strong> é um ambiente pessoal de aprendizado e teste de conhecimento: uma enciclopédia de estudo com tutor de IA, lições por tema e testes que medem o que você sabe em várias camadas.</p>
         <h2>O que existe</h2>
         <ul>
-          <li><strong>Enciclopédia</strong>: 14 matérias organizadas em áreas e temas, do básico ao avançado. Temas com lição escrita e lições geradas por IA sob demanda, salvas no navegador.</li>
+          <li><strong>Enciclopédia</strong>: 15 matérias organizadas em áreas e temas, do básico ao avançado. Temas com lição escrita e lições geradas por IA sob demanda, salvas no navegador.</li>
           <li><strong>Testes</strong>: cinco tipos de pergunta (múltipla escolha, várias corretas, verdadeiro ou falso, resposta curta, dissertativa), geradas por IA a partir da lição ou tiradas do banco do tema. A dificuldade se ajusta a cada resposta.</li>
           <li><strong>Correção</strong>: objetivas na hora; abertas corrigidas por IA com critérios (rubrica) ou por autoavaliação guiada.</li>
           <li><strong>Análise em camadas</strong>: nota, domínio por conceito, nível de raciocínio (taxonomia de Bloom), confiança x acerto e evolução com revisão espaçada.</li>

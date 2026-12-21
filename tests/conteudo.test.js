@@ -88,6 +88,9 @@ teste('o roteamento local manda cada pergunta para a matéria certa', () => {
     ['Vale mais a pena Tesouro Selic ou CDB?', 'financas'],
     ['Como funciona a busca binária em Python?', 'programacao'],
     ['Como fazer uma boa proposta de intervenção na redação do ENEM?', 'redacao'],
+    ['Qual a diferença entre criptografia simétrica e assimétrica?', 'ti'],
+    ['Como o sistema operacional faz o escalonamento de processos?', 'ti'],
+    ['Para que serve um contêiner Docker na nuvem?', 'ti'],
   ];
   for (const [pergunta, esperado] of casos) {
     const r = O.escolherLocal(O.pontuarLocal(pergunta, D));

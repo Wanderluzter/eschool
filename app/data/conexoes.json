@@ -947,6 +947,186 @@
    "para": "filosofia.contemporanea.filosofia_da_mente_e_da_tecnologia",
    "tipo": "contexto",
    "porque": "A IA reabre a pergunta: uma máquina pode pensar?"
+  },
+  {
+   "de": "ti.fundamentos_da_computacao.arquitetura_de_computadores",
+   "para": "ti.sistemas.sistemas_operacionais",
+   "tipo": "base",
+   "porque": "O sistema operacional administra o processador, a memória e os dispositivos descritos pela arquitetura."
+  },
+  {
+   "de": "ti.fundamentos_da_computacao.representacao_da_informacao_bits_e_bytes",
+   "para": "ti.sistemas.armazenamento_e_sistemas_de_arquivos",
+   "tipo": "base",
+   "porque": "Tamanho de arquivo, capacidade de disco e codificação de texto se medem em bits e bytes."
+  },
+  {
+   "de": "ti.fundamentos_da_computacao.representacao_da_informacao_bits_e_bytes",
+   "para": "ti.redes_e_infraestrutura.enderecamento_ip_e_roteamento",
+   "tipo": "base",
+   "porque": "Um endereço IPv4 tem 32 bits, e a máscara de sub-rede é uma conta em binário."
+  },
+  {
+   "de": "ti.sistemas.sistemas_operacionais",
+   "para": "ti.sistemas.virtualizacao_e_conteineres",
+   "tipo": "base",
+   "porque": "Máquinas virtuais e contêineres dividem os recursos que o sistema operacional controla."
+  },
+  {
+   "de": "ti.sistemas.virtualizacao_e_conteineres",
+   "para": "ti.redes_e_infraestrutura.computacao_em_nuvem",
+   "tipo": "base",
+   "porque": "A nuvem aluga máquinas virtuais e contêineres que rodam nos data centers do provedor."
+  },
+  {
+   "de": "ti.sistemas.linha_de_comando_e_shell",
+   "para": "ti.engenharia_de_software_e_gestao_de_ti.devops_e_entrega_continua",
+   "tipo": "base",
+   "porque": "Pipelines de entrega são sequências de comandos de shell automatizadas."
+  },
+  {
+   "de": "ti.sistemas.virtualizacao_e_conteineres",
+   "para": "ti.engenharia_de_software_e_gestao_de_ti.devops_e_entrega_continua",
+   "tipo": "aplicacao",
+   "porque": "O contêiner é o pacote que o pipeline de DevOps constrói, testa e implanta."
+  },
+  {
+   "de": "ti.redes_e_infraestrutura.modelos_de_camadas_osi_e_tcp_ip",
+   "para": "ti.seguranca_da_informacao.ameacas_e_ataques_comuns",
+   "tipo": "base",
+   "porque": "Saber em que camada um ataque age (rede, transporte, aplicação) ajuda a escolher a defesa."
+  },
+  {
+   "de": "ti.seguranca_da_informacao.fundamentos_de_seguranca_da_informacao",
+   "para": "ti.seguranca_da_informacao.criptografia",
+   "tipo": "base",
+   "porque": "A criptografia é a principal ferramenta para garantir confidencialidade e integridade."
+  },
+  {
+   "de": "ti.seguranca_da_informacao.criptografia",
+   "para": "ti.redes_e_infraestrutura.computacao_em_nuvem",
+   "tipo": "aplicacao",
+   "porque": "Dados na nuvem são protegidos com criptografia em trânsito (TLS) e em repouso."
+  },
+  {
+   "de": "ti.engenharia_de_software_e_gestao_de_ti.controle_de_versao_com_git",
+   "para": "ti.engenharia_de_software_e_gestao_de_ti.devops_e_entrega_continua",
+   "tipo": "base",
+   "porque": "Cada commit enviado ao repositório é o gatilho da integração contínua."
+  },
+  {
+   "de": "ti.redes_e_infraestrutura.computacao_em_nuvem",
+   "para": "ti.engenharia_de_software_e_gestao_de_ti.mlops_modelos_de_ia_em_producao",
+   "tipo": "aplicacao",
+   "porque": "Modelos de IA costumam ser treinados e servidos em plataformas de nuvem."
+  },
+  {
+   "de": "matematica.numeros_naturais",
+   "para": "ti.fundamentos_da_computacao.representacao_da_informacao_bits_e_bytes",
+   "tipo": "base",
+   "porque": "O sistema binário é a mesma ideia do sistema decimal de numeração posicional, só que com base 2."
+  },
+  {
+   "de": "programacao.logica.logica_proposicional",
+   "para": "ti.fundamentos_da_computacao.logica_digital_e_portas_logicas",
+   "tipo": "base",
+   "porque": "As portas lógicas são a tabela-verdade de E, OU e NÃO feita em circuito."
+  },
+  {
+   "de": "fisica.eletromagnetismo.circuitos_eletricos",
+   "para": "ti.fundamentos_da_computacao.logica_digital_e_portas_logicas",
+   "tipo": "base",
+   "porque": "Um bit no circuito é uma tensão alta ou baixa, e as portas são feitas de transistores."
+  },
+  {
+   "de": "fisica.fisica_moderna.introducao_a_fisica_quantica",
+   "para": "ti.fundamentos_da_computacao.arquitetura_de_computadores",
+   "tipo": "contexto",
+   "porque": "O transistor e os chips de silício nasceram da física quântica dos semicondutores."
+  },
+  {
+   "de": "historia.idade_contemporanea.entreguerras_e_segunda_guerra_mundial",
+   "para": "ti.fundamentos_da_computacao.historia_da_computacao",
+   "tipo": "contexto",
+   "porque": "A quebra da Enigma e os cálculos de artilharia aceleraram computadores como o Colossus e o ENIAC."
+  },
+  {
+   "de": "historia.idade_contemporanea.guerra_fria",
+   "para": "ti.redes_e_infraestrutura.modelos_de_camadas_osi_e_tcp_ip",
+   "tipo": "contexto",
+   "porque": "O TCP/IP foi criado para a ARPANET, rede financiada pela defesa dos EUA durante a Guerra Fria."
+  },
+  {
+   "de": "historia.revolucao_industrial",
+   "para": "ti.fundamentos_da_computacao.historia_da_computacao",
+   "tipo": "contexto",
+   "porque": "O tear de Jacquard, com cartões perfurados, inspirou a máquina analítica de Babbage no século XIX."
+  },
+  {
+   "de": "programacao.computacao.redes_e_internet",
+   "para": "ti.redes_e_infraestrutura.modelos_de_camadas_osi_e_tcp_ip",
+   "tipo": "base",
+   "porque": "Depois de conhecer IP, HTTP e DNS, as camadas mostram como esses protocolos se encaixam."
+  },
+  {
+   "de": "programacao.programacao.variaveis_tipos_e_operadores",
+   "para": "ti.fundamentos_da_computacao.representacao_da_informacao_bits_e_bytes",
+   "tipo": "aplicacao",
+   "porque": "Cada tipo de dado de uma linguagem é um jeito de guardar bits na memória, e isso explica limites como o estouro de inteiros."
+  },
+  {
+   "de": "programacao.programacao.funcoes_e_modularizacao",
+   "para": "ti.engenharia_de_software_e_gestao_de_ti.testes_e_qualidade_de_software",
+   "tipo": "base",
+   "porque": "Funções pequenas, com entrada e saída claras, são as mais fáceis de testar."
+  },
+  {
+   "de": "programacao.computacao.bancos_de_dados_e_sql",
+   "para": "ti.seguranca_da_informacao.protecao_de_dados_e_lgpd",
+   "tipo": "aplicacao",
+   "porque": "A LGPD diz o que pode ser guardado nas tabelas de dados pessoais, por quanto tempo e com que proteção."
+  },
+  {
+   "de": "programacao.computacao.inteligencia_artificial_e_aprendizado_de_maquina",
+   "para": "ti.engenharia_de_software_e_gestao_de_ti.mlops_modelos_de_ia_em_producao",
+   "tipo": "base",
+   "porque": "O MLOps começa onde o treino termina: levar o modelo para produção e acompanhá-lo."
+  },
+  {
+   "de": "matematica.divisibilidade",
+   "para": "ti.seguranca_da_informacao.criptografia",
+   "tipo": "base",
+   "porque": "O RSA depende de multiplicar dois números primos grandes e da dificuldade de fatorar o resultado."
+  },
+  {
+   "de": "matematica.estatistica_e_probabilidade.estatistica_descritiva",
+   "para": "ti.engenharia_de_software_e_gestao_de_ti.mlops_modelos_de_ia_em_producao",
+   "tipo": "base",
+   "porque": "Detectar drift é comparar as estatísticas dos dados de hoje com as do treino."
+  },
+  {
+   "de": "ti.seguranca_da_informacao.protecao_de_dados_e_lgpd",
+   "para": "filosofia.etica_e_politica.etica",
+   "tipo": "contexto",
+   "porque": "Privacidade e uso de dados pessoais são questões éticas antes de serem técnicas."
+  },
+  {
+   "de": "ti.seguranca_da_informacao.ameacas_e_ataques_comuns",
+   "para": "sociologia.temas.midia_e_sociedade_em_rede",
+   "tipo": "contexto",
+   "porque": "Golpes de phishing e engenharia social exploram a confiança nas redes sociais e nas mensagens."
+  },
+  {
+   "de": "ti.redes_e_infraestrutura.computacao_em_nuvem",
+   "para": "geografia.geopolitica.globalizacao",
+   "tipo": "contexto",
+   "porque": "Os data centers e cabos submarinos são a infraestrutura física da globalização digital."
+  },
+  {
+   "de": "historia.idade_contemporanea.entreguerras_e_segunda_guerra_mundial",
+   "para": "ti.seguranca_da_informacao.criptografia",
+   "tipo": "contexto",
+   "porque": "A Enigma alemã e a sua quebra em Bletchley Park mostram o peso da criptografia na guerra."
   }
  ]
 }

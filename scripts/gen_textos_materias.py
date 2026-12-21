@@ -139,6 +139,18 @@ T = {
   'programacao.programacao': 'Variáveis, controle de fluxo, funções, estruturas de dados, algoritmos e orientação a objetos.',
   'programacao.computacao': 'Bancos de dados, redes, internet e inteligência artificial.'},
  referencias=['Entendendo Algoritmos, de Aditya Bhargava', 'Pense em Python, de Allen Downey', 'Código Limpo, de Robert C. Martin']),
+'ti': dict(
+ resumo='Tecnologia da informação: como o computador funciona por dentro, como os sistemas e as redes se organizam e como se constrói, opera e protege um serviço digital.',
+ apresentacao='A matéria olha o computador de baixo para cima. Começa pelos fundamentos (a história da computação, como tudo vira bits, as portas lógicas e a arquitetura do processador e da memória), passa pelos sistemas (sistema operacional, armazenamento, linha de comando, virtualização e contêineres) e pelas redes e pela infraestrutura (camadas de protocolos, endereçamento IP, nuvem e sistemas distribuídos). Depois vêm a segurança da informação (os pilares da segurança, as ameaças, a LGPD e a criptografia) e a engenharia de software e a gestão de TI (métodos ágeis, Git, testes, DevOps, MLOps e governança de serviços). Ela completa Lógica e Programação: lá se aprende a escrever o programa, aqui se aprende onde ele roda e como ele chega às pessoas.',
+ por_que='Quase todo trabalho hoje passa por sistemas, redes e dados. Entender como eles funcionam ajuda a resolver problemas sozinho, a conversar com equipes técnicas, a proteger as próprias contas e a escolher bem uma carreira em uma área com muita demanda, de suporte e infraestrutura a segurança, nuvem e dados.',
+ como_estudar='Estude com o computador ligado: abra o terminal, veja os processos rodando, descubra o seu endereço IP, crie um repositório Git de teste. Para cada assunto, pergunte em que camada ele está e o que acontece na camada de baixo. Comandos e ferramentas mudam, os conceitos ficam; anote no caderno o conceito antes do comando.',
+ areas={
+  'ti.fundamentos_da_computacao': 'Da história dos computadores ao que acontece dentro deles: bits e bytes, portas lógicas, processador, memória e o ciclo de instrução.',
+  'ti.sistemas': 'O software que administra a máquina: sistema operacional, processos, armazenamento, linha de comando, máquinas virtuais e contêineres.',
+  'ti.redes_e_infraestrutura': 'Como os computadores conversam e onde os serviços rodam: camadas de protocolos, endereçamento IP, nuvem e sistemas distribuídos.',
+  'ti.seguranca_da_informacao': 'Proteger informação e pessoas: os pilares da segurança, as ameaças mais comuns, a LGPD e a criptografia.',
+  'ti.engenharia_de_software_e_gestao_de_ti': 'Como equipes constroem, testam, entregam e operam software e modelos de IA: métodos ágeis, Git, testes, DevOps, MLOps e governança de TI.'},
+ referencias=['Organização Estruturada de Computadores, de Andrew S. Tanenbaum', 'Sistemas Operacionais Modernos, de Andrew S. Tanenbaum e Herbert Bos', 'Redes de Computadores e a Internet, de James Kurose e Keith Ross', 'Code: The Hidden Language of Computer Hardware and Software, de Charles Petzold', 'Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018)']),
 'redacao': dict(
  resumo='A escrita argumentativa: planejar, escrever e revisar textos claros e bem fundamentados.',
  apresentacao='A matéria se concentra no texto dissertativo-argumentativo, o mais cobrado em provas e o mais útil para defender ideias: estrutura, coesão e coerência, estratégias de argumentação, proposta de intervenção e as cinco competências da redação do ENEM.',

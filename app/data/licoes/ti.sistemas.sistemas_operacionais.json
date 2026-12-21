@@ -1,0 +1,285 @@
+{
+ "id": "ti.sistemas.sistemas_operacionais",
+ "titulo": "Sistemas operacionais",
+ "resumo": "O sistema operacional é o programa que administra o computador: divide o processador entre os programas, dá a cada um a sua memória, controla os arquivos e os dispositivos e decide quem pode fazer o quê. Windows, macOS, Linux, Android e iOS resolvem os mesmos problemas, com escolhas diferentes.",
+ "fonte": "curada",
+ "secoes": [
+  {
+   "titulo": "O que o sistema operacional faz",
+   "conteudo": "Sem um sistema operacional, cada programa teria de saber falar diretamente com o processador, a memória, o disco, o teclado e a placa de rede, e nada impediria um programa de apagar a memória de outro. O **sistema operacional (SO)** resolve isso com dois papéis:\n\n1. **Gerente de recursos**: reparte o processador, a memória, o disco e os dispositivos entre os programas que rodam ao mesmo tempo.\n2. **Camada de abstração**: oferece aos programas operações simples, como \"abrir arquivo\" ou \"enviar dados pela rede\", escondendo os detalhes de cada peça de hardware. Quem conversa com cada dispositivo são os **drivers**.\n\nExemplos: Windows, macOS e Linux nos computadores; Android (que usa o núcleo Linux) e iOS nos celulares."
+  },
+  {
+   "titulo": "Kernel, modo usuário e chamadas de sistema",
+   "conteudo": "O núcleo do sistema é o **kernel**. Ele roda em **modo privilegiado** (modo kernel), em que pode acessar todo o hardware. Os programas comuns rodam em **modo usuário**, com acesso limitado.\n\nQuando um programa precisa de algo que só o kernel pode fazer, como ler um arquivo, ele faz uma **chamada de sistema** (*system call*): pede ao kernel, que confere as permissões, executa a operação e devolve o resultado.\n\nEssa separação é o que impede um aplicativo com defeito de derrubar o sistema inteiro ou de ler a memória de outro programa. O resto do sistema (interface gráfica, terminal, utilitários) roda em modo usuário, em cima do kernel."
+  },
+  {
+   "titulo": "Processos e threads",
+   "conteudo": "Um **programa** é um arquivo parado no disco. Quando ele é executado, o SO cria um **processo**: o programa em execução, com a sua própria área de memória, os arquivos que abriu e o estado dos registradores do processador. Abrir duas janelas do mesmo editor pode criar dois processos.\n\nDentro de um processo pode haver várias **threads** (linhas de execução). As threads de um mesmo processo **compartilham a memória** dele, o que é rápido para trocar dados, mas exige cuidado: se duas threads mudam o mesmo dado ao mesmo tempo, o resultado pode ficar errado (é a **condição de corrida**).\n\nNo Gerenciador de Tarefas do Windows, no Monitor de Atividade do macOS ou com o comando `top` no Linux dá para ver os processos rodando e quanto cada um usa de processador e memória."
+  },
+  {
+   "titulo": "Escalonamento: dividir o processador",
+   "conteudo": "Um processador com 8 núcleos executa no máximo 8 coisas ao mesmo tempo, mas o computador tem centenas de processos abertos. O **escalonador** do SO resolve isso dando a cada processo uma pequena fatia de tempo (alguns milissegundos) e trocando de um para outro tão rápido que tudo parece simultâneo. Essa troca se chama **troca de contexto**.\n\nAlgumas políticas de escalonamento:\n- **Primeiro a chegar, primeiro a ser atendido (FIFO)**: simples, mas um processo longo trava os outros.\n- **Round-robin**: cada processo recebe uma fatia fixa de tempo, em rodízio.\n- **Por prioridade**: processos interativos (como o que responde ao mouse) passam na frente de tarefas de fundo.\n\nSistemas modernos misturam essas ideias para equilibrar resposta rápida e uso eficiente do processador."
+  },
+  {
+   "titulo": "Memória virtual",
+   "conteudo": "Cada processo enxerga um **espaço de endereços** só seu, como se tivesse toda a memória para si. É a **memória virtual**: o SO e o hardware traduzem os endereços virtuais do processo para endereços reais na RAM, em blocos chamados **páginas**.\n\nIsso traz três vantagens:\n- **Isolamento**: um processo não consegue ler nem escrever na memória de outro.\n- **Mais memória do que a RAM**: páginas pouco usadas podem ir para o disco (o arquivo de paginação ou *swap*) e voltar quando forem necessárias.\n- **Compartilhamento controlado**: bibliotecas usadas por vários programas podem ficar uma vez só na RAM.\n\nO custo: o disco é muito mais lento que a RAM. Quando falta memória e o sistema passa a trocar páginas o tempo todo, o computador fica lento; isso se chama *thrashing*. Mais RAM resolve melhor do que um processador mais rápido."
+  },
+  {
+   "titulo": "Arquivos, dispositivos e permissões",
+   "conteudo": "O SO também organiza o disco em **arquivos e pastas** por meio de um **sistema de arquivos** (NTFS no Windows, APFS no macOS, ext4 no Linux), e trata os dispositivos por drivers.\n\nPor fim, ele controla **quem pode fazer o quê**: cada usuário tem uma conta, e cada arquivo tem permissões de leitura, escrita e execução. Tarefas que mudam o sistema exigem privilégio de administrador (o **root** no Linux, a confirmação do Controle de Conta de Usuário no Windows). Usar uma conta comum no dia a dia e só elevar o privilégio quando necessário limita o estrago de um erro ou de um programa malicioso."
+  }
+ ],
+ "conceitos": [
+  {
+   "termo": "sistema operacional",
+   "definicao": "Programa que administra o hardware e oferece serviços aos outros programas."
+  },
+  {
+   "termo": "kernel",
+   "definicao": "Núcleo do sistema operacional; roda em modo privilegiado e controla processador, memória e dispositivos."
+  },
+  {
+   "termo": "chamada de sistema",
+   "definicao": "Pedido de um programa ao kernel para fazer algo que exige privilégio, como ler um arquivo."
+  },
+  {
+   "termo": "processo",
+   "definicao": "Programa em execução, com a sua própria memória, arquivos abertos e estado."
+  },
+  {
+   "termo": "thread",
+   "definicao": "Linha de execução dentro de um processo; as threads de um processo compartilham a memória dele."
+  },
+  {
+   "termo": "escalonamento",
+   "definicao": "Decisão do sistema operacional sobre qual processo usa o processador e por quanto tempo."
+  },
+  {
+   "termo": "memória virtual",
+   "definicao": "Técnica que dá a cada processo um espaço de endereços próprio, traduzido para a RAM em páginas, com parte podendo ir para o disco."
+  },
+  {
+   "termo": "driver",
+   "definicao": "Programa que permite ao sistema operacional conversar com um dispositivo específico."
+  }
+ ],
+ "erros_comuns": [
+  "Confundir programa (o arquivo no disco) com processo (o programa em execução).",
+  "Achar que um processador executa centenas de programas ao mesmo tempo; ele alterna entre eles muito rápido.",
+  "Achar que threads de um mesmo processo têm memórias separadas; elas compartilham a memória do processo.",
+  "Pensar que memória virtual é só \"usar o disco como RAM\"; o papel principal é isolar e dar a cada processo o seu espaço de endereços."
+ ],
+ "conexoes": [
+  "Arquitetura de computadores",
+  "Armazenamento e sistemas de arquivos",
+  "Linha de comando e shell",
+  "Virtualização e contêineres",
+  "Fundamentos de segurança da informação"
+ ],
+ "para_aprofundar": [
+  "Tanenbaum, A. S.; Bos, H. Sistemas Operacionais Modernos",
+  "Silberschatz, A.; Galvin, P.; Gagne, G. Fundamentos de Sistemas Operacionais",
+  "Arpaci-Dusseau, R. e A. Operating Systems: Three Easy Pieces (livre na internet)"
+ ],
+ "questoes": [
+  {
+   "tipo": "multipla_escolha",
+   "enunciado": "Qual é a principal diferença entre um programa e um processo?",
+   "opcoes": [
+    "Não há diferença, são sinônimos",
+    "O programa é o arquivo no disco; o processo é o programa em execução",
+    "O processo é o arquivo no disco; o programa é o que roda na memória",
+    "Programas rodam no kernel e processos no modo usuário"
+   ],
+   "correta": 1,
+   "explicacao": "Ao executar um programa, o sistema cria um processo, com memória e estado próprios.",
+   "conceitos": [
+    "processo"
+   ],
+   "bloom": "compreender",
+   "dificuldade": 1
+  },
+  {
+   "tipo": "verdadeiro_falso",
+   "enunciado": "As threads de um mesmo processo compartilham a memória desse processo.",
+   "resposta": true,
+   "explicacao": "Por isso trocam dados rápido, mas podem ter condições de corrida.",
+   "conceitos": [
+    "thread",
+    "processo"
+   ],
+   "bloom": "lembrar",
+   "dificuldade": 2
+  },
+  {
+   "tipo": "multipla_escolha",
+   "enunciado": "Um programa comum precisa ler um arquivo do disco. Como ele faz isso?",
+   "opcoes": [
+    "Acessa o disco diretamente pelo hardware",
+    "Faz uma chamada de sistema e o kernel lê o arquivo",
+    "Pede ao driver da placa de vídeo",
+    "Copia o arquivo para a memória cache sozinho"
+   ],
+   "correta": 1,
+   "explicacao": "Programas em modo usuário não acessam o hardware: pedem ao kernel por uma chamada de sistema.",
+   "conceitos": [
+    "chamada de sistema",
+    "kernel"
+   ],
+   "bloom": "compreender",
+   "dificuldade": 2
+  },
+  {
+   "tipo": "multipla_resposta",
+   "enunciado": "Marque as vantagens da memória virtual.",
+   "opcoes": [
+    "Isola a memória de um processo da dos outros",
+    "Permite usar mais memória do que a RAM instalada, com ajuda do disco",
+    "Deixa o acesso ao disco tão rápido quanto à RAM",
+    "Permite compartilhar bibliotecas entre processos de forma controlada"
+   ],
+   "corretas": [
+    0,
+    1,
+    3
+   ],
+   "explicacao": "O disco continua muito mais lento que a RAM; usar muito o swap deixa o sistema lento.",
+   "conceitos": [
+    "memória virtual"
+   ],
+   "bloom": "compreender",
+   "dificuldade": 3
+  },
+  {
+   "tipo": "multipla_escolha",
+   "enunciado": "Na política de escalonamento round-robin, como o processador é dividido?",
+   "opcoes": [
+    "O primeiro processo roda até terminar",
+    "Cada processo recebe uma fatia fixa de tempo, em rodízio",
+    "Só o processo com maior prioridade roda",
+    "Cada processo fica com um núcleo para sempre"
+   ],
+   "correta": 1,
+   "explicacao": "Round-robin é um rodízio com fatias de tempo iguais.",
+   "conceitos": [
+    "escalonamento"
+   ],
+   "bloom": "lembrar",
+   "dificuldade": 2
+  },
+  {
+   "tipo": "verdadeiro_falso",
+   "enunciado": "Um processador de 4 núcleos executa centenas de processos exatamente ao mesmo tempo.",
+   "resposta": false,
+   "explicacao": "Executa no máximo 4 ao mesmo tempo; o escalonador alterna os demais tão rápido que parece simultâneo.",
+   "conceitos": [
+    "escalonamento",
+    "processo"
+   ],
+   "bloom": "compreender",
+   "dificuldade": 2
+  },
+  {
+   "tipo": "multipla_escolha",
+   "enunciado": "Um computador com pouca RAM fica muito lento quando muitos programas estão abertos, com o disco trabalhando sem parar. Qual é a explicação mais provável?",
+   "opcoes": [
+    "O processador está fraco",
+    "O sistema está trocando páginas entre a RAM e o disco o tempo todo",
+    "O disco está cheio de vírus",
+    "A placa de rede está congestionada"
+   ],
+   "correta": 1,
+   "explicacao": "É o thrashing: a memória virtual passa a depender demais do disco, que é muito mais lento.",
+   "conceitos": [
+    "memória virtual"
+   ],
+   "bloom": "analisar",
+   "dificuldade": 4
+  },
+  {
+   "tipo": "multipla_escolha",
+   "enunciado": "Por que o kernel roda em modo privilegiado e os aplicativos em modo usuário?",
+   "opcoes": [
+    "Para os aplicativos rodarem mais rápido",
+    "Para impedir que um aplicativo acesse o hardware ou a memória de outros sem controle",
+    "Porque os aplicativos são escritos em outra linguagem",
+    "Para economizar energia"
+   ],
+   "correta": 1,
+   "explicacao": "A separação protege o sistema: um aplicativo com defeito ou malicioso não derruba nem espiona os outros.",
+   "conceitos": [
+    "kernel"
+   ],
+   "bloom": "compreender",
+   "dificuldade": 3
+  },
+  {
+   "tipo": "resposta_curta",
+   "enunciado": "Como se chama o núcleo do sistema operacional, que roda em modo privilegiado?",
+   "resposta_esperada": "kernel",
+   "aceitas": [
+    "núcleo",
+    "o kernel",
+    "nucleo"
+   ],
+   "explicacao": "O kernel controla processador, memória e dispositivos.",
+   "conceitos": [
+    "kernel"
+   ],
+   "bloom": "lembrar",
+   "dificuldade": 1
+  },
+  {
+   "tipo": "dissertativa",
+   "enunciado": "Use uma analogia do dia a dia para explicar o que o sistema operacional faz e por que os aplicativos não falam diretamente com o hardware.",
+   "resposta_esperada": "O sistema operacional é como o gerente de um prédio de escritórios: distribui as salas (memória), o tempo de uso da sala de reuniões (processador) e as chaves (permissões), e é quem chama o técnico de cada equipamento (drivers). As empresas (aplicativos) não mexem na fiação; pedem ao gerente (chamadas de sistema). Assim uma empresa não invade a sala da outra, e um defeito numa delas não derruba o prédio inteiro. Além disso, os aplicativos não precisam conhecer os detalhes de cada equipamento.",
+   "rubrica": [
+    {
+     "criterio": "Apresenta o SO como gerente de recursos (processador, memória, dispositivos)",
+     "peso": 2
+    },
+    {
+     "criterio": "Explica o pedido ao kernel por chamadas de sistema",
+     "peso": 1
+    },
+    {
+     "criterio": "Justifica a separação com isolamento e proteção",
+     "peso": 2
+    }
+   ],
+   "explicacao": "Os dois papéis do SO são gerente de recursos e camada de abstração.",
+   "conceitos": [
+    "sistema operacional",
+    "kernel",
+    "chamada de sistema"
+   ],
+   "bloom": "compreender",
+   "dificuldade": 3
+  },
+  {
+   "tipo": "dissertativa",
+   "enunciado": "Um programa com duas threads soma 1 a um mesmo contador um milhão de vezes em cada thread, e no fim o contador não chega a dois milhões. Explique o que aconteceu e uma forma de evitar.",
+   "resposta_esperada": "As duas threads compartilham a memória e o contador. Somar 1 envolve ler o valor, somar e gravar; se as duas threads leem o mesmo valor antes de gravar, uma das somas se perde. É uma condição de corrida. Para evitar, protege-se a operação com um mecanismo de exclusão mútua, como um lock (mutex), ou se usa uma operação atômica, para que só uma thread por vez altere o contador.",
+   "rubrica": [
+    {
+     "criterio": "Identifica a memória compartilhada entre as threads",
+     "peso": 1
+    },
+    {
+     "criterio": "Explica a perda de atualização (ler, somar, gravar) como condição de corrida",
+     "peso": 2
+    },
+    {
+     "criterio": "Propõe exclusão mútua ou operação atômica",
+     "peso": 2
+    }
+   ],
+   "explicacao": "Condição de corrida é o problema clássico da programação com threads.",
+   "conceitos": [
+    "thread"
+   ],
+   "bloom": "analisar",
+   "dificuldade": 5
+  }
+ ]
+}

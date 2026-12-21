@@ -1,44 +1,45 @@
 # Conferência do conteúdo do Eschool
 
-Gerado por `node scripts/conferir_conteudo.js`. 14 matérias, 171 temas.
+Gerado por `node scripts/conferir_conteudo.js`. 15 matérias, 193 temas.
 
 ## Resumo
 
 | Item | Situação |
 |---|---|
-| Texto de apresentação das matérias | 14 de 14 |
-| Texto de cada área | 48 de 48 |
-| Agente especialista por matéria | 14 de 14 |
-| Lições escritas e revisadas | 6 de 171 temas (os outros usam lição gerada por IA sob demanda) |
-| Perguntas no banco das lições escritas | 60 |
-| Temas com atividade pronta | 17 de 171 |
+| Texto de apresentação das matérias | 15 de 15 |
+| Texto de cada área | 53 de 53 |
+| Agente especialista por matéria | 15 de 15 |
+| Lições escritas e revisadas | 10 de 193 temas (os outros usam lição gerada por IA sob demanda) |
+| Perguntas no banco das lições escritas | 104 |
+| Temas com atividade pronta | 35 de 193 |
 | Verbetes no glossário | 16, em 3 matérias |
-| Ligações entre temas (linhas do tempo) | 157, das quais 128 entre matérias |
+| Ligações entre temas (linhas do tempo) | 187, das quais 146 entre matérias |
 
 ## Por matéria
 
 | Matéria | Temas | Texto | Áreas com texto | Agente | Lições escritas | Atividades | Glossário | Ligações com outras matérias |
 |---|---|---|---|---|---|---|---|---|
-| 📐 Matemática | 21 | sim | 5/5 | sim | 1/21 | 8 | 6 | 30 (chegam 3, saem 27) |
-| ⚛️ Física | 15 | sim | 5/5 | sim | 1/15 | 0 | 0 | 27 (chegam 11, saem 16) |
+| 📐 Matemática | 21 | sim | 5/5 | sim | 1/21 | 8 | 6 | 33 (chegam 3, saem 30) |
+| ⚛️ Física | 15 | sim | 5/5 | sim | 1/15 | 0 | 0 | 29 (chegam 11, saem 18) |
 | 🧪 Química | 15 | sim | 4/4 | sim | 0/15 | 0 | 0 | 18 (chegam 10, saem 8) |
 | 🧬 Biologia | 18 | sim | 5/5 | sim | 1/18 | 0 | 0 | 22 (chegam 14, saem 8) |
-| 🏛️ História | 20 | sim | 5/5 | sim | 1/20 | 5 | 5 | 47 (chegam 7, saem 40) |
-| 🌍 Geografia | 12 | sim | 4/4 | sim | 0/12 | 0 | 0 | 19 (chegam 12, saem 7) |
-| 🦉 Filosofia | 14 | sim | 5/5 | sim | 1/14 | 4 | 5 | 22 (chegam 14, saem 8) |
-| 👥 Sociologia | 7 | sim | 2/2 | sim | 0/7 | 0 | 0 | 16 (chegam 12, saem 4) |
+| 🏛️ História | 20 | sim | 5/5 | sim | 1/20 | 5 | 5 | 51 (chegam 7, saem 44) |
+| 🌍 Geografia | 12 | sim | 4/4 | sim | 0/12 | 0 | 0 | 20 (chegam 13, saem 7) |
+| 🦉 Filosofia | 14 | sim | 5/5 | sim | 1/14 | 4 | 5 | 23 (chegam 15, saem 8) |
+| 👥 Sociologia | 7 | sim | 2/2 | sim | 0/7 | 0 | 0 | 17 (chegam 13, saem 4) |
 | 📚 Língua Portuguesa e Literatura | 12 | sim | 3/3 | sim | 0/12 | 0 | 0 | 15 (chegam 8, saem 7) |
 | 🗣️ Línguas Estrangeiras | 7 | sim | 2/2 | sim | 0/7 | 0 | 0 | 5 (chegam 5, saem 0) |
 | 🎨 Artes | 7 | sim | 2/2 | sim | 0/7 | 0 | 0 | 13 (chegam 11, saem 2) |
 | 💰 Educação Financeira | 7 | sim | 2/2 | sim | 1/7 | 0 | 0 | 5 (chegam 5, saem 0) |
-| 💻 Lógica e Programação | 11 | sim | 3/3 | sim | 0/11 | 0 | 0 | 11 (chegam 10, saem 1) |
+| 💻 Lógica e Programação | 11 | sim | 3/3 | sim | 0/11 | 0 | 0 | 17 (chegam 10, saem 7) |
+| 🖥️ TI e Computação | 22 | sim | 5/5 | sim | 4/22 | 18 | 0 | 18 (chegam 15, saem 3) |
 | ✍️ Redação | 5 | sim | 1/1 | sim | 0/5 | 0 | 0 | 6 (chegam 6, saem 0) |
 
 ## O que falta
 
-1. **Lições escritas para 165 temas.** Só 6 temas têm lição escrita e revisada, com banco de perguntas. Nos demais, a lição é gerada pela IA quando você abre o tema (precisa da chave da OpenRouter) e fica salva só no navegador.
-2. **Glossário em 11 matérias.** Hoje só há verbetes de Matemática, História, Filosofia.
-3. **Atividades prontas em 11 matérias.** Só Matemática, História, Filosofia têm atividades fixas; nas outras, as perguntas vêm da IA.
+1. **Lições escritas para 183 temas.** Só 10 temas têm lição escrita e revisada, com banco de perguntas. Nos demais, a lição é gerada pela IA quando você abre o tema (precisa da chave da OpenRouter) e fica salva só no navegador.
+2. **Glossário em 12 matérias.** Hoje só há verbetes de Matemática, História, Filosofia.
+3. **Atividades prontas em 11 matérias.** Só Matemática, História, Filosofia, TI e Computação têm atividades fixas; nas outras, as perguntas vêm da IA.
 4. **Ligações antigas sem tema.** O arquivo antigo `trilhas.json` cita 7 tema(s) que não existem no catálogo (fisica.mecanica.leis_newton, artes.perspectiva, economia.oferta_demanda, geografia.paisagem, sociologia.direito_cidadania, fisica.termodinamica, sociologia.desigualdade). As linhas do tempo novas usam `conexoes.json` e ignoram essas referências.
 
 ### Temas sem lição escrita, por matéria
@@ -56,4 +57,5 @@ Gerado por `node scripts/conferir_conteudo.js`. 14 matérias, 171 temas.
 - **Artes** (7): Elementos da linguagem visual; Música: elementos e história; Teatro e dança; Arte antiga e medieval; Renascimento e Barroco; Vanguardas europeias; Arte brasileira
 - **Educação Financeira** (6): Orçamento pessoal; Crédito e endividamento; Inflação e poder de compra; Renda fixa; Renda variável; Planejamento de longo prazo
 - **Lógica e Programação** (11): Lógica proposicional; Pensamento computacional; Variáveis, tipos e operadores; Estruturas de controle; Funções e modularização; Estruturas de dados; Algoritmos de busca e ordenação; Programação orientada a objetos; Bancos de dados e SQL; Redes e internet; Inteligência artificial e aprendizado de máquina
+- **TI e Computação** (18): História da computação; Lógica digital e portas lógicas; Arquitetura de computadores; Armazenamento e sistemas de arquivos; Linha de comando e shell; Virtualização e contêineres; Modelos de camadas: OSI e TCP/IP; Endereçamento IP e roteamento; Computação em nuvem; Sistemas distribuídos; Ameaças e ataques comuns; Proteção de dados e LGPD; Criptografia; Ciclo de vida do software e métodos ágeis; Testes e qualidade de software; DevOps e entrega contínua; MLOps: modelos de IA em produção; Governança e gestão de serviços de TI
 - **Redação** (5): Estrutura do texto dissertativo-argumentativo; Coesão e coerência; Estratégias de argumentação; Proposta de intervenção; Redação do ENEM: competências

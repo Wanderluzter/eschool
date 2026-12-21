@@ -1,6 +1,6 @@
 # Eschool — enciclopédia de estudo e teste de conhecimento
 
-O Eschool é um ambiente pessoal de aprendizado: uma enciclopédia com 14 matérias e 171 temas, lição por tema, testes com perguntas geradas por IA (múltipla escolha, várias corretas, verdadeiro ou falso, resposta curta e dissertativa) e uma análise do que você sabe em cinco camadas. Tem um agente de IA especialista para cada matéria, coordenados por um Orquestrador, trilhas em forma de linha do tempo (por matéria e uma geral, com as ligações entre matérias), glossário e as ferramentas de apoio (calculadora, mapa mundi, tabela periódica).
+O Eschool é um ambiente pessoal de aprendizado: uma enciclopédia com 15 matérias e 193 temas, lição por tema, testes com perguntas geradas por IA (múltipla escolha, várias corretas, verdadeiro ou falso, resposta curta e dissertativa) e uma análise do que você sabe em cinco camadas. Tem um agente de IA especialista para cada matéria, coordenados por um Orquestrador, trilhas em forma de linha do tempo (por matéria e uma geral, com as ligações entre matérias), glossário e as ferramentas de apoio (calculadora, mapa mundi, tabela periódica).
 
 Este app é **estático** (HTML/CSS/JS puro, sem build step) e roda inteiramente no seu navegador.
 
@@ -107,7 +107,7 @@ app/
 
 ## Enciclopédia, testes e análise
 
-**Enciclopédia.** Cada matéria se divide em áreas, e cada área em temas ordenados com pré-requisitos e nível (Fundamentos a Especialista). Seis temas já têm lição escrita e revisada: equações do 1º grau, leis de Newton, metabolismo energético, Revolução Francesa, Sócrates e Platão, e juros simples e compostos. Nos demais, a IA escreve a lição completa a partir dos conceitos-chave do tema e ela fica salva no navegador, marcada como gerada por IA.
+**Enciclopédia.** Cada matéria se divide em áreas, e cada área em temas ordenados com pré-requisitos e nível (Fundamentos a Especialista). Dez temas já têm lição escrita e revisada: equações do 1º grau, leis de Newton, metabolismo energético, Revolução Francesa, Sócrates e Platão, juros simples e compostos e, em TI e Computação, bits e bytes, sistemas operacionais, fundamentos de segurança da informação e controle de versão com Git. Nos demais, a IA escreve a lição completa a partir dos conceitos-chave do tema e ela fica salva no navegador, marcada como gerada por IA.
 
 **Testes.** Três formatos: rápido (5 objetivas), completo (8 perguntas de todos os tipos, com pelo menos 2 dissertativas) e dissertativo (3 abertas). As perguntas vêm da IA, geradas a partir da lição, ou do banco do tema. A dificuldade se ajusta durante o teste: acertou, a próxima sobe um degrau; errou, desce. Antes de responder, você diz quanta certeza tem (chutei, acho que sei, tenho certeza).
 
@@ -132,12 +132,12 @@ app/
 
 - Enciclopédia, testes, análise em camadas, progresso e revisões (seção acima).
 - **Desafio** (`#/desafio`): desafio do dia com 10 perguntas dos temas já estudados e sequência de dias, e modo infinito sem sequência (seção acima).
-- Chat com 16 agentes: o Orquestrador, um especialista para cada uma das 14 matérias e o agente de Glossário, acessível em qualquer tela via botão flutuante 💬 (ver "Como funcionam os agentes").
+- Chat com 17 agentes: o Orquestrador, um especialista para cada uma das 15 matérias e o agente de Glossário, acessível em qualquer tela via botão flutuante 💬 (ver "Como funcionam os agentes").
 - Modo socrático (padrão) vs. modo direto, alternável no próprio painel de chat.
 - **Caderno** (`#/caderno`): páginas pautadas para anotar a qualquer hora. Abre de qualquer tela pelo botão do caderno no topo ou pelo atalho Alt+N, num painel lateral, e em tela cheia com a lista de páginas, busca (sem ligar para acentos), páginas fixadas no topo e modo Ver, que mostra o Markdown formatado. Na página de um tema, "Anotar sobre este tema" abre uma página ligada ao tema, com um atalho de volta para ele. Salva sozinho neste navegador (chave `eschool.caderno.v1` do localStorage), entra no backup de Progresso e cada página, ou o caderno inteiro, pode ser baixada em `.md`. Apagar mostra um aviso com Desfazer. O texto do antigo bloco de notas vira a primeira página na primeira abertura.
 - **Modo claro e escuro**: o botão do sol e da lua no topo troca na hora; em Configurações dá para escolher Claro, Escuro ou Automático (segue o aparelho). A escolha fica no navegador e é aplicada antes da página aparecer, sem piscar. As animações são curtas e somem quando o sistema pede menos movimento.
 - Glossário com página própria por termo (16 verbetes nas 3 áreas piloto), com imagens de referência histórica/visual quando disponíveis.
-- Trilhas em linha do tempo (`#/trilhas`): a linha do tempo geral tem uma linha por matéria, do nível Fundamentos ao Especialista, com 128 ligações entre matérias (por exemplo, Revolução Industrial dá contexto às leis da termodinâmica; função exponencial é base para juros compostos e pH). Clique num tema para destacar o que leva até ele e o que ele abre, com alcance ajustável. Cada matéria tem a sua linha do tempo (`#/trilhas/<matéria>`), com uma linha por área, os temas na ordem de estudo, as ligações entre áreas e as pontes que chegam de outras matérias e saem para elas. Temas já testados mostram o seu domínio.
+- Trilhas em linha do tempo (`#/trilhas`): a linha do tempo geral tem uma linha por matéria, do nível Fundamentos ao Especialista, com 146 ligações entre matérias (por exemplo, Revolução Industrial dá contexto às leis da termodinâmica; função exponencial é base para juros compostos e pH). Clique num tema para destacar o que leva até ele e o que ele abre, com alcance ajustável. Cada matéria tem a sua linha do tempo (`#/trilhas/<matéria>`), com uma linha por área, os temas na ordem de estudo, as ligações entre áreas e as pontes que chegam de outras matérias e saem para elas. Temas já testados mostram o seu domínio.
 - Texto de apresentação em cada matéria (o que é, por que estudar, como estudar, obras de referência, texto de cada área) e um quadro do que a matéria já tem e do que falta.
 - Calculadora científica básica.
 - Mapa mundi real e navegável em 2D (clique em qualquer país para ver capital, continente, idioma e moeda).
@@ -164,8 +164,8 @@ app/
 
 ## O que ainda não existe (próximos passos)
 
-- Lições escritas e revisadas para todos os 171 temas (hoje são 6; os demais usam lição gerada por IA).
-- Glossário e atividades prontas nas 11 matérias que ainda não têm (hoje só Matemática, História e Filosofia).
+- Lições escritas e revisadas para todos os 193 temas (hoje são 10; os demais usam lição gerada por IA).
+- Glossário nas matérias que ainda não têm (hoje só Matemática, História e Filosofia) e atividades prontas nas 11 que ainda não têm (hoje Matemática, História, Filosofia e TI e Computação).
 - Linha do tempo histórica do conhecimento (quando cada ideia surgiu), ligada ao Globo da história.
 - Diagnóstico inicial que posiciona você em cada matéria antes do primeiro tema.
 - Globo da história, próximas versões: posição real dos continentes no tempo profundo (reconstruções paleogeográficas, como GPlates/PALEOMAP), relevo e textura em WebGL, luas e planetas anões no Sistema Solar, população histórica antes de 1960 com fonte citável, muito mais eventos locais (por exemplo, importados do Wikidata) e fronteiras de povos sem Estado.

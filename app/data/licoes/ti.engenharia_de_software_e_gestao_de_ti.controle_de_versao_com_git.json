@@ -1,0 +1,256 @@
+{
+ "id": "ti.engenharia_de_software_e_gestao_de_ti.controle_de_versao_com_git",
+ "titulo": "Controle de versão com Git",
+ "resumo": "O controle de versão guarda o histórico de um projeto: quem mudou o quê, quando e por quê, e permite voltar atrás ou trabalhar em paralelo sem atropelar o colega. O Git é a ferramenta mais usada para isso, e GitHub e GitLab são serviços que hospedam repositórios Git e acrescentam revisão e automação.",
+ "fonte": "curada",
+ "secoes": [
+  {
+   "titulo": "Por que controlar versões",
+   "conteudo": "Quem já teve pastas como \"relatorio_final\", \"relatorio_final_v2\" e \"relatorio_final_agora_vai\" conhece o problema. Um **sistema de controle de versão** resolve isso de forma organizada:\n\n- guarda **cada versão** do projeto, com autor, data e uma mensagem explicando a mudança;\n- permite **comparar** versões e **voltar** a uma anterior;\n- deixa várias pessoas **trabalharem em paralelo** e depois juntar o trabalho.\n\nO **Git** foi criado em 2005 por Linus Torvalds para o desenvolvimento do kernel Linux. Ele é **distribuído**: cada pessoa tem no seu computador uma cópia completa do repositório, com todo o histórico, e consegue trabalhar sem internet."
+  },
+  {
+   "titulo": "Repositório, commit e as três áreas",
+   "conteudo": "Um **repositório** é a pasta do projeto mais o histórico, que o Git guarda numa pasta escondida chamada `.git`.\n\nUm **commit** é uma \"foto\" do projeto num momento, com uma mensagem e um identificador único (um hash em hexadecimal, como `a1b2c3d`). Cada commit aponta para o anterior, formando o histórico.\n\nAs mudanças passam por três áreas:\n1. **Diretório de trabalho**: os arquivos como estão na sua pasta.\n2. **Área de preparação** (*staging*): o que vai entrar no próximo commit. Você escolhe com `git add`.\n3. **Repositório**: o histórico gravado. `git commit` grava o que está preparado.\n\nO ciclo do dia a dia:\n```\ngit status            # o que mudou?\ngit add relatorio.md  # prepara o arquivo\ngit commit -m \"Corrige a tabela de vendas\"\ngit log --oneline     # vê o histórico\n```"
+  },
+  {
+   "titulo": "Branches e merge",
+   "conteudo": "Uma **branch** (ramo) é uma linha de desenvolvimento independente. A principal costuma se chamar `main`. Para criar uma funcionalidade nova sem mexer no que já funciona, você cria uma branch, trabalha nela e, quando estiver pronta, junta de volta.\n\n```\ngit switch -c nova-tela   # cria a branch e muda para ela\n# ... edita e faz commits ...\ngit switch main\ngit merge nova-tela       # junta o trabalho na main\n```\n\nNo Git, criar uma branch é barato: ela é só um ponteiro para um commit.\n\nO **merge** junta duas linhas de histórico. Se as duas mudaram a mesma linha do mesmo arquivo de formas diferentes, acontece um **conflito**: o Git marca o trecho com `<<<<<<<`, `=======` e `>>>>>>>`, e uma pessoa decide como deve ficar, apaga as marcas e faz o commit da resolução. Conflito não é erro; é o Git pedindo uma decisão que ele não pode tomar sozinho."
+  },
+  {
+   "titulo": "Repositórios remotos: clone, push e pull",
+   "conteudo": "Para colaborar, o repositório é publicado num **remoto**, normalmente num serviço como GitHub, GitLab ou Bitbucket. O remoto padrão se chama `origin`.\n\n- `git clone <endereço>`: baixa uma cópia completa do repositório.\n- `git push`: envia os seus commits para o remoto.\n- `git pull`: traz os commits novos do remoto e junta com os seus (é um `fetch` seguido de `merge`).\n\nO Git é a ferramenta; o GitHub é um **serviço** que hospeda repositórios Git e acrescenta páginas web, controle de acesso, revisão de código e automação."
+  },
+  {
+   "titulo": "Pull request e revisão de código",
+   "conteudo": "Em equipe, ninguém costuma fazer merge direto na `main`. O fluxo mais comum é:\n\n1. criar uma branch para a mudança;\n2. fazer commits e enviar a branch com `git push`;\n3. abrir um **pull request** (PR; no GitLab, *merge request*): um pedido para juntar a branch na `main`, com a descrição da mudança;\n4. colegas **revisam** o código e comentam, e testes automáticos rodam (integração contínua);\n5. com a aprovação e os testes passando, alguém faz o **merge**.\n\nO PR é o momento de discutir a mudança antes que ela chegue a todos, e o histórico dele documenta por que o código é como é."
+  },
+  {
+   "titulo": "Boas práticas",
+   "conteudo": "- **Commits pequenos e com um assunto só**: fica fácil revisar, entender e desfazer.\n- **Mensagens que dizem o que e por quê**: \"Corrige cálculo do frete para o Norte\" diz muito mais que \"ajustes\".\n- **Puxe as mudanças com frequência** para diminuir conflitos.\n- **Nunca coloque senhas, chaves de API ou dados pessoais no repositório**: mesmo que você apague depois, eles continuam no histórico. Use variáveis de ambiente e o arquivo `.gitignore` para deixar de fora o que não deve ser versionado.\n- **Desfazer com cuidado**: `git revert` cria um commit novo que desfaz um anterior, sem reescrever o histórico, e é o jeito seguro de desfazer algo já enviado; comandos que reescrevem o histórico, como `git reset --hard` e `git push --force`, podem apagar trabalho seu ou de outras pessoas."
+  }
+ ],
+ "conceitos": [
+  {
+   "termo": "repositório",
+   "definicao": "Pasta do projeto junto com todo o histórico de versões guardado pelo Git."
+  },
+  {
+   "termo": "commit",
+   "definicao": "Registro de uma versão do projeto, com autor, data, mensagem e um identificador único."
+  },
+  {
+   "termo": "área de preparação",
+   "definicao": "Lugar intermediário onde ficam as mudanças escolhidas para entrar no próximo commit."
+  },
+  {
+   "termo": "branch",
+   "definicao": "Linha de desenvolvimento independente; no Git, um ponteiro para um commit."
+  },
+  {
+   "termo": "merge",
+   "definicao": "Operação que junta o histórico de duas branches."
+  },
+  {
+   "termo": "conflito",
+   "definicao": "Situação em que duas branches mudaram o mesmo trecho e uma pessoa precisa decidir o resultado."
+  },
+  {
+   "termo": "pull request",
+   "definicao": "Pedido para juntar uma branch a outra, com espaço para revisão e testes antes do merge."
+  }
+ ],
+ "erros_comuns": [
+  "Confundir Git (a ferramenta) com GitHub (um serviço que hospeda repositórios Git).",
+  "Achar que apagar uma senha num commit novo a remove do repositório; ela continua no histórico.",
+  "Fazer um commit enorme com várias mudanças sem relação, difícil de revisar e de desfazer.",
+  "Usar git push --force numa branch compartilhada e apagar o trabalho dos colegas."
+ ],
+ "conexoes": [
+  "Linha de comando e shell",
+  "DevOps e entrega contínua",
+  "Testes e qualidade de software",
+  "Representação da informação: o hash do commit em hexadecimal",
+  "Lógica e Programação"
+ ],
+ "para_aprofundar": [
+  "Chacon, S.; Straub, B. Pro Git (livre em git-scm.com/book, com tradução para o português)",
+  "Documentação oficial do Git (git-scm.com/docs)",
+  "GitHub Docs: Sobre pull requests"
+ ],
+ "questoes": [
+  {
+   "tipo": "multipla_escolha",
+   "enunciado": "Qual é a diferença entre Git e GitHub?",
+   "opcoes": [
+    "São a mesma coisa",
+    "Git é a ferramenta de controle de versão; GitHub é um serviço que hospeda repositórios Git",
+    "GitHub é a ferramenta e Git é o site",
+    "Git só funciona dentro do GitHub"
+   ],
+   "correta": 1,
+   "explicacao": "O Git roda no seu computador, até sem internet. GitHub, GitLab e Bitbucket hospedam repositórios Git.",
+   "conceitos": [
+    "repositório"
+   ],
+   "bloom": "compreender",
+   "dificuldade": 1
+  },
+  {
+   "tipo": "multipla_escolha",
+   "enunciado": "Qual comando coloca um arquivo modificado na área de preparação para o próximo commit?",
+   "opcoes": [
+    "git commit",
+    "git add",
+    "git push",
+    "git clone"
+   ],
+   "correta": 1,
+   "explicacao": "git add prepara; git commit grava o que foi preparado.",
+   "conceitos": [
+    "área de preparação",
+    "commit"
+   ],
+   "bloom": "lembrar",
+   "dificuldade": 1
+  },
+  {
+   "tipo": "verdadeiro_falso",
+   "enunciado": "Se você enviou por engano uma senha num commit e depois a apagou num commit novo, ela não fica mais acessível no repositório.",
+   "resposta": false,
+   "explicacao": "Ela continua no histórico. É preciso trocar a senha e, se for o caso, limpar o histórico.",
+   "conceitos": [
+    "commit",
+    "repositório"
+   ],
+   "bloom": "compreender",
+   "dificuldade": 2
+  },
+  {
+   "tipo": "multipla_escolha",
+   "enunciado": "Duas pessoas mudaram a mesma linha do mesmo arquivo em branches diferentes. O que acontece no merge?",
+   "opcoes": [
+    "O Git escolhe a mudança mais recente",
+    "O Git apaga as duas mudanças",
+    "Acontece um conflito, e uma pessoa decide o resultado",
+    "O merge é impossível e a branch precisa ser refeita"
+   ],
+   "correta": 2,
+   "explicacao": "O Git marca o trecho em conflito e espera a decisão de alguém.",
+   "conceitos": [
+    "merge",
+    "conflito"
+   ],
+   "bloom": "compreender",
+   "dificuldade": 2
+  },
+  {
+   "tipo": "multipla_resposta",
+   "enunciado": "Marque as boas práticas de uso do Git.",
+   "opcoes": [
+    "Commits pequenos, com um assunto só",
+    "Mensagens de commit que dizem o que mudou e por quê",
+    "Guardar chaves de API no repositório para não perder",
+    "Usar o .gitignore para deixar de fora arquivos que não devem ser versionados"
+   ],
+   "corretas": [
+    0,
+    1,
+    3
+   ],
+   "explicacao": "Chaves e senhas nunca vão para o repositório: use variáveis de ambiente.",
+   "conceitos": [
+    "commit",
+    "repositório"
+   ],
+   "bloom": "aplicar",
+   "dificuldade": 2
+  },
+  {
+   "tipo": "verdadeiro_falso",
+   "enunciado": "No Git, cada pessoa que clona o repositório tem no computador uma cópia completa do histórico.",
+   "resposta": true,
+   "explicacao": "O Git é distribuído, por isso dá para ver o histórico e fazer commits sem internet.",
+   "conceitos": [
+    "repositório"
+   ],
+   "bloom": "lembrar",
+   "dificuldade": 2
+  },
+  {
+   "tipo": "multipla_escolha",
+   "enunciado": "Um commit com defeito já foi enviado para a main compartilhada. Qual é o jeito mais seguro de desfazê-lo?",
+   "opcoes": [
+    "git reset --hard seguido de git push --force",
+    "git revert do commit, criando um commit novo que desfaz a mudança",
+    "Apagar a pasta .git",
+    "Excluir o repositório do GitHub"
+   ],
+   "correta": 1,
+   "explicacao": "O revert desfaz sem reescrever o histórico que os colegas já baixaram.",
+   "conceitos": [
+    "commit"
+   ],
+   "bloom": "avaliar",
+   "dificuldade": 4
+  },
+  {
+   "tipo": "multipla_escolha",
+   "enunciado": "Para que serve um pull request?",
+   "opcoes": [
+    "Baixar um repositório pela primeira vez",
+    "Pedir que uma branch seja juntada a outra, com revisão e testes antes do merge",
+    "Apagar uma branch antiga",
+    "Trazer as mudanças do remoto para o computador"
+   ],
+   "correta": 1,
+   "explicacao": "Trazer mudanças do remoto é git pull; o pull request é o pedido de merge com revisão.",
+   "conceitos": [
+    "pull request"
+   ],
+   "bloom": "compreender",
+   "dificuldade": 2
+  },
+  {
+   "tipo": "resposta_curta",
+   "enunciado": "Qual comando baixa uma cópia completa de um repositório remoto pela primeira vez?",
+   "resposta_esperada": "git clone",
+   "aceitas": [
+    "clone",
+    "git clone <endereço>"
+   ],
+   "explicacao": "git clone copia o repositório com todo o histórico.",
+   "conceitos": [
+    "repositório"
+   ],
+   "bloom": "lembrar",
+   "dificuldade": 1
+  },
+  {
+   "tipo": "dissertativa",
+   "enunciado": "Você e um colega vão mexer no mesmo projeto esta semana: você numa tela nova, ele numa correção urgente. Descreva como usar branches e pull requests para trabalharem sem atrapalhar um ao outro.",
+   "resposta_esperada": "Cada um cria a sua branch a partir da main atualizada, por exemplo nova-tela e correcao-urgente, e faz commits pequenos nela. A correção urgente é enviada com git push, ganha um pull request, passa pela revisão e pelos testes e é juntada na main primeiro. Eu puxo a main atualizada para a minha branch com frequência e resolvo os conflitos, se aparecerem. Quando a tela nova estiver pronta, abro o meu pull request, que é revisado e juntado. A main fica sempre funcionando.",
+   "rubrica": [
+    {
+     "criterio": "Usa uma branch separada para cada trabalho, a partir da main",
+     "peso": 2
+    },
+    {
+     "criterio": "Usa pull request com revisão e testes antes do merge",
+     "peso": 2
+    },
+    {
+     "criterio": "Menciona manter a branch atualizada e resolver conflitos",
+     "peso": 1
+    }
+   ],
+   "explicacao": "Branches isolam o trabalho; o PR é o ponto de controle antes da main.",
+   "conceitos": [
+    "branch",
+    "pull request",
+    "merge"
+   ],
+   "bloom": "criar",
+   "dificuldade": 4
+  }
+ ]
+}
