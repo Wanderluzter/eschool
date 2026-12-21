@@ -24,21 +24,35 @@
     return c ? `<a class="chip lab-chip-tema" href="#/tema/${encodeURIComponent(id)}">${esc(c.tema.titulo)} <small>${esc(c.materia.nome)}</small></a>` : '';
   }
 
+  /** Abas do museu: um tipo de peça por vez, mais o acervo com tudo. */
+  function abas(D, ativo) {
+    return `<nav class="lab-abas museu-tipos" aria-label="Salas do museu">
+      ${D.TIPOS.map(t => { const primeiro = D.emOrdem(t.id)[0]; return `<a class="chip${t.id === ativo ? ' chip-active' : ''}" href="#/laboratorio/museu/${primeiro.id}"${t.id === ativo ? ' aria-current="page"' : ''}>${t.icone} ${esc(t.nome)} <small>${D.emOrdem(t.id).length}</small></a>`; }).join('')}
+      <a class="chip${ativo === 'acervo' ? ' chip-active' : ''}" href="#/laboratorio/acervo"${ativo === 'acervo' ? ' aria-current="page"' : ''}>🗂️ Acervo completo</a>
+    </nav>`;
+  }
+
+  function linkExterno(url, texto) { return `<a href="${esc(url)}" target="_blank" rel="noopener">${esc(texto)}</a>`; }
+
   function render(view, objetoId) {
     const D = window.Eschool.museuDados;
-    const ordem = D.emOrdem();
-    const obj = D.porId(objetoId) || ordem[0];
+    const obj = D.porId(objetoId) || D.emOrdem('objeto')[0];
+    const tipo = D.tipo(obj.tipo);
+    const ordem = D.emOrdem(obj.tipo);
     const i = ordem.indexOf(obj);
     const ant = ordem[i - 1], prox = ordem[i + 1];
+    const anima = !!obj.movimento;
+    const img = D.imagem(obj.imagem);
 
     view.innerHTML = `
       <div class="page-header">
         <a class="back-link" href="#/laboratorio">← Voltar ao laboratório</a>
         <h1>🏺 Museu 3D</h1>
-        <p class="page-subtitle">Ferramentas e objetos que mudaram a história, da pedra lascada à pilha elétrica. Arraste para girar, use a roda do mouse ou dois dedos para aproximar, e veja cada um funcionando.</p>
+        <p class="page-subtitle">Objetos, obras de arte, documentos e livros que marcaram a história, em 3D. Arraste para girar, use a roda do mouse ou dois dedos para aproximar.</p>
       </div>
-      <nav class="museu-eras" aria-label="Objetos por época">
-        ${D.porEra().map(e => `
+      ${abas(D, obj.tipo)}
+      <nav class="museu-eras" aria-label="${esc(tipo.nome)} por época">
+        ${D.porEra(obj.tipo).map(e => `
           <div class="museu-era">
             <span class="museu-era-nome">${esc(e.nome)}</span>
             <div class="museu-era-itens">
@@ -48,25 +62,31 @@
       </nav>
       <div class="museu">
         <div class="museu-palco">
-          <canvas class="museu-canvas" tabindex="0" aria-label="Modelo 3D: ${esc(obj.nome)}. Arraste para girar. Com o foco aqui, as setas giram, mais e menos aproximam e a barra de espaço liga ou pausa a animação."></canvas>
+          <canvas class="museu-canvas" tabindex="0" aria-label="Modelo 3D: ${esc(obj.nome)}. Arraste para girar. Com o foco aqui, as setas giram e mais e menos aproximam${anima ? '; a barra de espaço liga ou pausa a animação' : ''}."></canvas>
           <div class="museu-etiquetas" aria-hidden="true"></div>
           <p class="museu-aviso hidden" role="status"></p>
           <div class="museu-controles">
-            <button type="button" class="secondary-btn museu-tocar" aria-pressed="false">▶ Animar</button>
-            <label class="museu-fase"><span>${esc(obj.movimento)}</span><input type="range" min="0" max="1000" value="0" aria-label="Etapa do movimento" /></label>
-            <label class="tiny-toggle"><input type="checkbox" class="museu-nomes" checked /><span>Nomes das peças</span></label>
+            ${anima ? `<button type="button" class="secondary-btn museu-tocar" aria-pressed="false">▶ Animar</button>
+            <label class="museu-fase"><span>${esc(obj.movimento)}</span><input type="range" min="0" max="1000" value="0" aria-label="Etapa do movimento" /></label>` : '<span class="museu-fase"></span>'}
+            <label class="tiny-toggle"><input type="checkbox" class="museu-nomes" checked /><span>${obj.tipo === 'objeto' || obj.tipo === 'livro' ? 'Nomes das peças' : 'Pontos para observar'}</span></label>
             <button type="button" class="icon-btn museu-centrar" title="Voltar à vista inicial" aria-label="Voltar à vista inicial">⟲</button>
           </div>
         </div>
         <article class="museu-ficha">
-          <p class="museu-meta">${esc(D.nomeEra(obj.era))} · ${esc(obj.quando)} · ${esc(obj.lugar)}</p>
+          <p class="museu-meta">${esc(tipo.icone)} ${esc(D.nomeEra(obj.era))} · ${esc(obj.quando)} · ${esc(obj.lugar)}</p>
           <h2>${esc(obj.nome)}</h2>
+          ${obj.autor ? `<p class="museu-autor">${esc(obj.autor)}</p>` : ''}
+          ${obj.tecnica || obj.acervo ? `<dl class="museu-dados">
+            ${obj.tecnica ? `<div><dt>${obj.tipo === 'livro' ? 'Forma' : 'Técnica e tamanho'}</dt><dd>${esc(obj.tecnica)}</dd></div>` : ''}
+            ${obj.acervo ? `<div><dt>Onde está</dt><dd>${esc(obj.acervo)}</dd></div>` : ''}
+          </dl>` : ''}
           <p>${esc(obj.resumo)}</p>
-          <h3>Como funciona</h3>
+          <h3>${esc(tipo.passos)}</h3>
           <ol class="museu-passos">${obj.comoFunciona.map(p => `<li>${esc(p)}</li>`).join('')}</ol>
-          <h3>O princípio por trás</h3>
+          <h3>${esc(tipo.principio)}</h3>
           <p>${esc(obj.principio)}</p>
           <p class="museu-curiosidade"><strong>Curiosidade:</strong> ${esc(obj.curiosidade)}</p>
+          ${obj.ler && obj.ler.length ? `<h3>Para ler o texto</h3><ul class="museu-ler">${obj.ler.map(l => `<li>${linkExterno(l.url, l.rotulo)}</li>`).join('')}</ul>` : ''}
           <h3>Para estudar</h3>
           <div class="lab-temas">${obj.temas.map(chipTema).join('')}</div>
           <div class="museu-acoes">
@@ -78,16 +98,82 @@
           </div>
         </article>
       </div>
-      <p class="lab-creditos">Modelos feitos pelo Eschool em código, com a biblioteca <a href="https://threejs.org" target="_blank" rel="noopener">Three.js</a> (licença MIT). São representações simplificadas para mostrar o funcionamento, não réplicas de peças de museu.</p>
+      <p class="lab-creditos">${img
+        ? `Imagem: ${esc(obj.imagem.arquivo)}, do ${linkExterno(img.pagina, 'Wikimedia Commons')} (${esc(obj.imagem.licenca)}). A imagem é carregada de lá quando a página abre. `
+        : obj.tipo === 'documento' ? 'O documento é desenhado pelo Eschool, com o trecho do texto original (de domínio público). '
+        : obj.tipo === 'livro' ? 'O livro é desenhado pelo Eschool; o texto da obra é de domínio público. ' : ''}Modelos 3D feitos pelo Eschool em código, com a biblioteca ${linkExterno('https://threejs.org', 'Three.js')} (licença MIT). São representações simplificadas, não réplicas.</p>
     `;
 
     view.querySelector('.museu-tutor').addEventListener('click', () => window.Eschool.chat.openChat({
       agentId: 'orquestrador',
-      context: `O usuário está no Museu 3D do Eschool, vendo "${obj.nome}" (${D.nomeEra(obj.era)}, ${obj.quando}). Resumo: ${obj.resumo} Princípio: ${obj.principio}`,
+      context: `O usuário está no Museu 3D do Eschool, vendo "${obj.nome}"${obj.autor ? `, de ${obj.autor}` : ''} (${D.nomeEra(obj.era)}, ${obj.quando}). Resumo: ${obj.resumo} ${tipo.principio}: ${obj.principio}`,
     }));
 
     if (palcoAtual) { palcoAtual.destruir(); palcoAtual = null; }
     montarPalco(view, obj).then(p => { palcoAtual = p; }).catch(() => {});
+  }
+
+  /** Acervo (#/laboratorio/acervo): todas as peças do museu numa linha do tempo, com busca e filtros. */
+  function renderAcervo(view) {
+    const D = window.Eschool.museuDados;
+    const dados = window.Eschool.data;
+    const materiaDe = id => { const c = dados.contexto(id); return c ? c.materia : null; };
+    const materias = [];
+    D.OBJETOS.forEach(o => o.temas.forEach(t => { const m = materiaDe(t); if (m && !materias.some(x => x.id === m.id)) materias.push(m); }));
+    materias.sort((a, b) => a.nome.localeCompare(b.nome, 'pt'));
+    view.innerHTML = `
+      <div class="page-header">
+        <a class="back-link" href="#/laboratorio">← Voltar ao laboratório</a>
+        <h1>🗂️ Acervo histórico</h1>
+        <p class="page-subtitle">Todas as peças do Museu 3D numa linha do tempo: objetos e máquinas, obras de arte, documentos e livros. Busque por nome, autor ou assunto e filtre por tipo, época ou matéria.</p>
+      </div>
+      ${abas(D, 'acervo')}
+      <div class="acervo-filtros">
+        <input type="search" class="acervo-busca" placeholder="Buscar: Leonardo, leis, Brasil, gravidade…" aria-label="Buscar no acervo" />
+        <div class="acervo-chips" role="group" aria-label="Tipo">
+          <button type="button" class="chip chip-active" data-tipo="">Tudo</button>
+          ${D.TIPOS.map(t => `<button type="button" class="chip" data-tipo="${t.id}">${t.icone} ${esc(t.nome)}</button>`).join('')}
+        </div>
+        <label class="acervo-select"><span>Época</span><select class="acervo-era"><option value="">Todas</option>${D.ERAS.map(e => `<option value="${e.id}">${esc(e.nome)}</option>`).join('')}</select></label>
+        <label class="acervo-select"><span>Matéria</span><select class="acervo-materia"><option value="">Todas</option>${materias.map(m => `<option value="${m.id}">${esc(m.nome)}</option>`).join('')}</select></label>
+      </div>
+      <p class="acervo-contagem" role="status"></p>
+      <div class="acervo-linha"></div>
+    `;
+    const estado = { busca: '', tipo: '', era: '', materia: '' };
+    const sem = s => String(s || '').normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    const textoDe = o => sem([o.nome, o.autor, o.quando, o.lugar, o.acervo, o.resumo, o.tecnica, ...o.temas.map(t => { const c = dados.contexto(t); return c ? c.tema.titulo + ' ' + c.materia.nome : ''; })].join(' '));
+    const linha = view.querySelector('.acervo-linha');
+    const contagem = view.querySelector('.acervo-contagem');
+    function desenhar() {
+      const termos = sem(estado.busca).split(/\s+/).filter(Boolean);
+      const itens = D.emOrdem().filter(o =>
+        (!estado.tipo || o.tipo === estado.tipo) && (!estado.era || o.era === estado.era) &&
+        (!estado.materia || o.temas.some(t => { const m = materiaDe(t); return m && m.id === estado.materia; })) &&
+        termos.every(t => textoDe(o).includes(t)));
+      contagem.textContent = itens.length === D.OBJETOS.length ? `${itens.length} peças no acervo` : `${itens.length} de ${D.OBJETOS.length} peças`;
+      if (!itens.length) { linha.innerHTML = '<p class="empty-state">Nenhuma peça com esses filtros.</p>'; return; }
+      linha.innerHTML = D.ERAS.map(e => {
+        const daEra = itens.filter(o => o.era === e.id);
+        if (!daEra.length) return '';
+        return `<section class="acervo-era"><h2>${esc(e.nome)}</h2><div class="acervo-itens">${daEra.map(o => {
+          const t = D.tipo(o.tipo);
+          return `<a class="acervo-item" href="#/laboratorio/museu/${o.id}">
+            <span class="acervo-icone" aria-hidden="true">${t.icone}</span>
+            <span class="acervo-texto"><strong>${esc(o.nome)}</strong><small>${o.autor ? esc(o.autor) + ' · ' : ''}${esc(o.quando)}</small><span>${esc(o.resumo.split('. ')[0])}.</span></span>
+          </a>`;
+        }).join('')}</div></section>`;
+      }).join('');
+    }
+    view.querySelector('.acervo-busca').addEventListener('input', e => { estado.busca = e.target.value; desenhar(); });
+    view.querySelectorAll('.acervo-chips .chip').forEach(b => b.addEventListener('click', () => {
+      estado.tipo = b.dataset.tipo;
+      view.querySelectorAll('.acervo-chips .chip').forEach(x => x.classList.toggle('chip-active', x === b));
+      desenhar();
+    }));
+    view.querySelector('.acervo-era').addEventListener('change', e => { estado.era = e.target.value; desenhar(); });
+    view.querySelector('.acervo-materia').addEventListener('change', e => { estado.materia = e.target.value; desenhar(); });
+    desenhar();
   }
 
   async function montarPalco(view, obj) {
@@ -98,7 +184,20 @@
     const faixa = palco.querySelector('.museu-fase input');
     const chkNomes = palco.querySelector('.museu-nomes');
     const camadaEtiquetas = palco.querySelector('.museu-etiquetas');
-    const avisar = txt => { aviso.textContent = txt; aviso.classList.remove('hidden'); palco.classList.add('sem-3d'); };
+    const D = window.Eschool.museuDados;
+    const img = D.imagem(obj.imagem);
+    const avisar = txt => {
+      aviso.textContent = txt; aviso.classList.remove('hidden'); palco.classList.add('sem-3d');
+      // sem 3D, a obra ou o documento ainda aparece como imagem
+      if (img) {
+        const el = document.createElement('img');
+        el.className = 'museu-imagem'; el.alt = `${obj.nome}${obj.autor ? ', de ' + obj.autor : ''}`;
+        let i = 0;
+        el.addEventListener('error', () => { i++; if (i < img.urls.length) el.src = img.urls[i]; else el.remove(); });
+        el.src = img.urls[0];
+        canvas.replaceWith(el);
+      }
+    };
 
     if (!temWebGL()) { avisar('Este navegador não mostra gráficos 3D (WebGL). A explicação ao lado continua valendo.'); return null; }
     aviso.textContent = 'Carregando o modelo 3D…'; aviso.classList.remove('hidden');
@@ -117,7 +216,34 @@
     const contra = new T.DirectionalLight(0xffffff, 0.55); contra.position.set(-4, 2, -3);
     cena.add(hemi, sol, contra);
 
-    const modelo = window.Eschool.museuModelos.MODELOS[obj.modelo](T);
+    let vivo = true;
+    let pedirQuadro = () => {};
+    const ctxModelo = {
+      urls: img ? img.urls : null,
+      textura(w, h, desenhar) {
+        const c = document.createElement('canvas'); c.width = w; c.height = h;
+        desenhar(c.getContext('2d'), w, h);
+        const t = new T.CanvasTexture(c); t.colorSpace = T.SRGBColorSpace; t.anisotropy = 4;
+        return t;
+      },
+      imagem(urls, aoCarregar, aoFalhar) {
+        const carregador = new T.TextureLoader();
+        carregador.setCrossOrigin('anonymous');
+        let i = 0;
+        const tentar = () => {
+          if (i >= urls.length) { if (vivo && aoFalhar) aoFalhar(); return; }
+          carregador.load(urls[i++], tex => {
+            if (!vivo) { tex.dispose(); return; }
+            tex.colorSpace = T.SRGBColorSpace;
+            tex.anisotropy = Math.min(8, renderer.capabilities.getMaxAnisotropy());
+            aoCarregar(tex, tex.image.width, tex.image.height);
+          }, undefined, tentar);
+        };
+        tentar();
+      },
+      mudou() { pedirQuadro(); },
+    };
+    const modelo = window.Eschool.museuModelos.MODELOS[obj.modelo](T, obj, ctxModelo);
     cena.add(modelo.grupo);
     modelo.animar(0);
     const caixa = new T.Box3().setFromObject(modelo.grupo);
@@ -134,7 +260,7 @@
     }
 
     // câmera em órbita: ângulo em volta (teta), ângulo a partir do alto (fi) e distância (raio)
-    const inicial = { teta: 0.55, fi: modelo.camera.altura || 1.12, raio: modelo.camera.raio };
+    const inicial = { teta: modelo.camera.teta != null ? modelo.camera.teta : 0.55, fi: modelo.camera.altura || 1.12, raio: modelo.camera.raio };
     const orbita = { ...inicial };
     const alvo = new T.Vector3(...modelo.camera.alvo);
     function posicionarCamera() {
@@ -166,7 +292,7 @@
       });
     }
 
-    let fase = 0, tocando = false, quadro = null, ultimo = 0, vivo = true;
+    let fase = 0, tocando = false, quadro = null, ultimo = 0;
     function desenhar() {
       modelo.animar(fase);
       posicionarCamera();
@@ -180,17 +306,19 @@
       if (tocando) {
         const dt = ultimo ? Math.min(0.05, (agora - ultimo) / 1000) : 0;
         fase = (fase + dt / modelo.periodo) % 1;
-        faixa.value = String(Math.round(fase * 1000));
+        if (faixa) faixa.value = String(Math.round(fase * 1000));
         ultimo = agora;
       }
       desenhar();
       if (tocando) quadro = requestAnimationFrame(passo);
     }
-    function pedirQuadro() { if (vivo && quadro == null) quadro = requestAnimationFrame(passo); }
+    pedirQuadro = () => { if (vivo && quadro == null) quadro = requestAnimationFrame(passo); };
     function definirTocando(sim) {
-      tocando = sim; ultimo = 0;
-      btnTocar.textContent = sim ? '⏸ Pausar' : '▶ Animar';
-      btnTocar.setAttribute('aria-pressed', String(sim));
+      tocando = sim && !!btnTocar; ultimo = 0;
+      if (btnTocar) {
+        btnTocar.textContent = tocando ? '⏸ Pausar' : '▶ Animar';
+        btnTocar.setAttribute('aria-pressed', String(tocando));
+      }
       pedirQuadro();
     }
 
@@ -240,14 +368,14 @@
       else if (k === 'ArrowDown') orbita.fi += 0.08;
       else if (k === '+' || k === '=') orbita.raio *= 0.9;
       else if (k === '-' || k === '_') orbita.raio *= 1.1;
-      else if (k === ' ') definirTocando(!tocando);
+      else if (k === ' ' && btnTocar) definirTocando(!tocando);
       else return;
       e.preventDefault();
       pedirQuadro();
     });
 
-    btnTocar.addEventListener('click', () => definirTocando(!tocando));
-    faixa.addEventListener('input', () => { fase = Number(faixa.value) / 1000; if (tocando) definirTocando(false); pedirQuadro(); });
+    if (btnTocar) btnTocar.addEventListener('click', () => definirTocando(!tocando));
+    if (faixa) faixa.addEventListener('input', () => { fase = Number(faixa.value) / 1000; if (tocando) definirTocando(false); pedirQuadro(); });
     chkNomes.addEventListener('change', pedirQuadro);
     palco.querySelector('.museu-centrar').addEventListener('click', () => { Object.assign(orbita, inicial); pedirQuadro(); });
 
@@ -264,7 +392,7 @@
       window.removeEventListener('hashchange', aoTrocarRota);
       cena.traverse(o => {
         if (o.geometry) o.geometry.dispose();
-        if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => m.dispose());
+        if (o.material) (Array.isArray(o.material) ? o.material : [o.material]).forEach(m => { if (m.map) m.map.dispose(); m.dispose(); });
       });
       renderer.dispose();
       if (renderer.forceContextLoss) renderer.forceContextLoss();
@@ -279,5 +407,5 @@
   }
 
   window.Eschool = window.Eschool || {};
-  window.Eschool.museu = { render };
+  window.Eschool.museu = { render, renderAcervo };
 })();

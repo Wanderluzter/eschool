@@ -108,8 +108,14 @@
         <a class="lab-porta" href="#/laboratorio/museu">
           <span class="lab-porta-icone" aria-hidden="true">🏺</span>
           <h2>Museu 3D</h2>
-          <p>${D.OBJETOS.length} objetos, do machado de pedra à pilha elétrica, com as peças em movimento e a explicação de como funcionam.</p>
-          <span class="lab-porta-lista">${D.emOrdem().map(o => esc(o.nome)).join(' · ')}</span>
+          <p>${D.OBJETOS.length} peças em 3D: objetos e máquinas funcionando, obras de arte, documentos e livros que marcaram a história, cada um com a explicação.</p>
+          <span class="lab-porta-lista">${D.TIPOS.map(t => `${t.icone} ${esc(t.nome)} (${D.emOrdem(t.id).length})`).join(' · ')}</span>
+        </a>
+        <a class="lab-porta" href="#/laboratorio/acervo">
+          <span class="lab-porta-icone" aria-hidden="true">🗂️</span>
+          <h2>Acervo histórico</h2>
+          <p>Todas as peças do museu numa linha do tempo, com busca por nome, autor ou assunto e filtros por tipo, época e matéria.</p>
+          <span class="lab-porta-lista">Da Pré-história à Idade Contemporânea</span>
         </a>
         <a class="lab-porta" href="#/laboratorio/fisica">
           <span class="lab-porta-icone" aria-hidden="true">⚛️</span>
@@ -134,6 +140,7 @@
     const [secao, item] = partes;
     if (!secao) renderInicio(view);
     else if (secao === 'museu') window.Eschool.museu.render(view, item);
+    else if (secao === 'acervo') window.Eschool.museu.renderAcervo(view);
     else if (secao === 'fisica') window.Eschool.labFisica.render(view, item);
     else if (secao === 'quimica') window.Eschool.labQuimica.render(view);
     else view.innerHTML = `<div class="page-header"><h1>Página não encontrada</h1><a href="#/laboratorio">← Voltar ao laboratório</a></div>`;

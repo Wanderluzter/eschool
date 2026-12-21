@@ -19,6 +19,7 @@
 .view.entrando .lab-portas > * { animation: subir .4s var(--ease) both; }
 .view.entrando .lab-portas > *:nth-child(2) { animation-delay: .06s; }
 .view.entrando .lab-portas > *:nth-child(3) { animation-delay: .12s; }
+.view.entrando .lab-portas > *:nth-child(4) { animation-delay: .18s; }
 
 .lab-abas, .museu-eras { display: flex; flex-wrap: wrap; gap: 8px; margin: -8px 0 20px; }
 .museu-eras { gap: 14px 22px; align-items: flex-start; }
@@ -65,6 +66,37 @@
 .museu-curiosidade { padding: 10px 12px; border-radius: var(--radius-sm); background: var(--marker); color: var(--text) !important; font-size: 0.92rem; }
 .museu-acoes { margin-top: 16px; }
 .museu-navegar { display: flex; justify-content: space-between; gap: 10px; margin-top: 16px; padding-top: 12px; border-top: 1px dashed var(--border); font-size: 0.88rem; }
+
+/* Obras, documentos e livros */
+.museu-tipos { margin-bottom: 14px; }
+.museu-tipos .chip small { opacity: .65; margin-left: 2px; }
+.museu-autor { margin: -4px 0 10px; font-family: var(--font-serif); font-size: 1.05rem; color: var(--text) !important; }
+.museu-dados { margin: 0 0 12px; display: grid; gap: 4px; font-size: 0.86rem; }
+.museu-dados > div { display: grid; grid-template-columns: 9.5em 1fr; gap: 8px; }
+.museu-dados dt { color: var(--text-muted); }
+.museu-dados dd { margin: 0; color: var(--text-2); }
+.museu-ler { margin: 0; padding-left: 20px; font-size: 0.92rem; }
+.museu-imagem { display: block; width: 100%; max-height: 520px; object-fit: contain; background: var(--surface-2); }
+
+/* Acervo */
+.acervo-filtros { display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; margin-bottom: 10px; }
+.acervo-busca { flex: 1 1 260px; padding: 10px 12px; border-radius: 10px; border: 1px solid var(--border); background: var(--surface); color: var(--text); font-size: 0.95rem; }
+.acervo-chips { display: flex; flex-wrap: wrap; gap: 6px; }
+.acervo-select { display: flex; align-items: center; gap: 6px; font-size: 0.85rem; color: var(--text-muted); }
+.acervo-select select { padding: 7px 10px; border-radius: 9px; border: 1px solid var(--border); background: var(--surface-2); color: var(--text); }
+.acervo-contagem { color: var(--text-muted); font-size: 0.85rem; margin: 6px 0 16px; }
+.acervo-era { position: relative; padding-left: 22px; margin-bottom: 24px; }
+.acervo-era::before { content: ''; position: absolute; left: 6px; top: 6px; bottom: 0; width: 2px; background: var(--margin-line); border-radius: 2px; }
+.acervo-era h2 { position: relative; font-size: 1.05rem; margin: 0 0 10px; }
+.acervo-era h2::before { content: ''; position: absolute; left: -21px; top: 6px; width: 10px; height: 10px; border-radius: 50%; background: var(--surface); border: 2px solid var(--margin-line); }
+.acervo-itens { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 10px; }
+.acervo-item { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border-radius: var(--radius-sm); border: 1px solid var(--border); background: var(--surface); color: var(--text); box-shadow: var(--shadow); transition: transform .2s var(--ease), box-shadow .2s var(--ease), border-color .2s; }
+.acervo-item:hover { transform: translateY(-2px); box-shadow: var(--shadow-hover); border-color: var(--border-strong); text-decoration: none; }
+.acervo-icone { font-size: 1.4rem; line-height: 1.2; }
+.acervo-texto { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+.acervo-texto strong { font-size: 0.95rem; }
+.acervo-texto small { color: var(--amber-fg); font-size: 0.78rem; font-weight: 600; }
+.acervo-texto span { color: var(--text-muted); font-size: 0.82rem; }
 
 /* Bancadas */
 .lab-bancada { display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(280px, 1fr); gap: 22px; align-items: start; }

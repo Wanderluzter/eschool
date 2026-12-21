@@ -1,5 +1,5 @@
-// Museu 3D: os objetos históricos, na ordem do tempo, com o texto do Eschool (o que é, como funciona,
-// princípio por trás e temas ligados). Os modelos 3D de cada um ficam em museu-modelos.js (chave "modelo").
+// Museu 3D e acervo: objetos, obras de arte, documentos e livros, na ordem do tempo, com o texto do Eschool
+// (o que é, como funciona ou o que observar, contexto e temas ligados). Os modelos 3D ficam em museu-modelos.js (chave "modelo").
 (function (root) {
   const ERAS = [
     { id: 'pre_historia', nome: 'Pré-história' },
@@ -135,7 +135,7 @@
       nome: 'Máquina a vapor',
       era: 'idade_contemporanea',
       quando: '1769 a 1781 (melhorias de James Watt)',
-      ano: 1776,
+      ano: 1781,
       lugar: 'Grã-Bretanha',
       modelo: 'maquinaVapor',
       movimento: 'Ciclo',
@@ -172,14 +172,419 @@
     },
   ];
 
+  // ---------------------------------------------------------------- obras de arte, documentos e livros
+  // Imagens: arquivos do Wikimedia Commons de obras em domínio público, carregados direto de lá pelo navegador.
+  // "h" são os dois primeiros caracteres do MD5 do nome do arquivo (é assim que o Commons monta o endereço).
+  // Sem imagem (imagem: null), o modelo desenha o documento com o texto em "texto".
+  const COLECOES = [
+    {
+      id: 'mona_lisa', tipo: 'arte', nome: 'Mona Lisa', autor: 'Leonardo da Vinci', era: 'idade_moderna', quando: 'cerca de 1503 a 1519', ano: 1503,
+      lugar: 'Florença (atual Itália)', acervo: 'Museu do Louvre, Paris', tecnica: 'Óleo sobre madeira de choupo, 77 × 53 cm', modelo: 'quadro', proporcao: 53 / 77,
+      resumo: 'Retrato de Lisa Gherardini, mulher de um comerciante de Florença. Leonardo trabalhou nele por anos e nunca o entregou a quem encomendou. Virou o quadro mais famoso do mundo.',
+      comoFunciona: [
+        'O sfumato: os contornos do rosto e das mãos se desfazem em sombras suaves, sem linhas duras.',
+        'O sorriso parece mudar conforme você olha para a boca ou para os olhos.',
+        'A paisagem do fundo não bate dos dois lados: o horizonte da esquerda fica mais baixo que o da direita.',
+        'A pose em três quartos, com as mãos cruzadas, virou modelo de retrato por séculos.',
+      ],
+      principio: 'Renascimento: os artistas estudavam anatomia, perspectiva e luz para imitar a natureza. Leonardo era pintor, engenheiro e pesquisador ao mesmo tempo.',
+      curiosidade: 'Em 1911 o quadro foi roubado do Louvre e ficou dois anos sumido. A notícia correu o mundo e ajudou a torná-lo tão famoso.',
+      pontos: [{ nome: 'O sorriso', x: 0.5, y: 0.36 }, { nome: 'Mãos cruzadas', x: 0.56, y: 0.84 }, { nome: 'Paisagem desalinhada', x: 0.14, y: 0.38 }],
+      temas: ['artes.historia_da_arte.renascimento_e_barroco', 'historia.idade_moderna.renascimento_e_reforma'],
+      imagem: { arquivo: 'Mona Lisa, by Leonardo da Vinci, from C2RMF retouched.jpg', h: 'ec', licenca: 'Domínio público' },
+    },
+    {
+      id: 'nascimento_venus', tipo: 'arte', nome: 'O Nascimento de Vênus', autor: 'Sandro Botticelli', era: 'idade_moderna', quando: 'cerca de 1485', ano: 1485,
+      lugar: 'Florença (atual Itália)', acervo: 'Galeria Uffizi, Florença', tecnica: 'Têmpera sobre tela, 172,5 × 278,9 cm', modelo: 'quadro', proporcao: 278.9 / 172.5,
+      resumo: 'Vênus, deusa do amor, chega à praia sobre uma concha, soprada pelos ventos. Foi das primeiras pinturas grandes desde a Antiguidade a mostrar um tema da mitologia, e não da religião cristã.',
+      comoFunciona: [
+        'A pose de Vênus copia estátuas gregas e romanas antigas.',
+        'À esquerda, o vento Zéfiro sopra; à direita, uma deusa das estações espera com um manto.',
+        'As linhas são elegantes e um pouco irreais: o pescoço é longo e o corpo quase não apoia o peso.',
+        'Toques de ouro realçam os cabelos e as folhas.',
+      ],
+      principio: 'Na Florença dos Médici, os humanistas estudavam os autores gregos e romanos. A arte trouxe de volta os deuses antigos como símbolos de beleza e de amor.',
+      curiosidade: 'Pintar algo tão grande em tela, e não em madeira, ainda era raro na Itália da época.',
+      pontos: [{ nome: 'Vênus na concha', x: 0.5, y: 0.45 }, { nome: 'Zéfiro, o vento', x: 0.18, y: 0.3 }, { nome: 'O manto à espera', x: 0.84, y: 0.45 }],
+      temas: ['artes.historia_da_arte.renascimento_e_barroco', 'historia.idade_moderna.renascimento_e_reforma'],
+      imagem: { arquivo: 'Sandro Botticelli - La nascita di Venere - Google Art Project - edited.jpg', h: '0b', licenca: 'Domínio público' },
+    },
+    {
+      id: 'criacao_adao', tipo: 'arte', nome: 'A Criação de Adão', autor: 'Michelangelo', era: 'idade_moderna', quando: 'cerca de 1508 a 1512', ano: 1510,
+      lugar: 'Roma', acervo: 'Teto da Capela Sistina, Vaticano', tecnica: 'Afresco, cerca de 2,8 × 5,7 m', modelo: 'quadro', proporcao: 2.1,
+      resumo: 'Parte do teto da Capela Sistina, que Michelangelo pintou em cerca de quatro anos. Mostra Deus dando vida a Adão, o primeiro homem na narrativa da Bíblia.',
+      comoFunciona: [
+        'Os dedos quase se tocam: o vão entre eles é o centro da cena.',
+        'Adão está largado, à espera; Deus avança cheio de movimento.',
+        'Os corpos musculosos mostram o estudo de anatomia e de escultura do artista.',
+        'Há quem veja um cérebro humano na forma do manto em volta de Deus. É uma interpretação, não algo que Michelangelo tenha dito.',
+      ],
+      principio: 'Afresco: a tinta vai no reboco ainda úmido e vira parte da parede quando seca. No teto, isso exigiu andaimes e anos de trabalho com a cabeça para trás.',
+      curiosidade: 'Michelangelo se via como escultor e aceitou a encomenda do papa Júlio II quase a contragosto.',
+      pontos: [{ nome: 'Os dedos que quase se tocam', x: 0.5, y: 0.4 }, { nome: 'Adão', x: 0.2, y: 0.6 }, { nome: 'Deus e os anjos', x: 0.78, y: 0.4 }],
+      temas: ['artes.historia_da_arte.renascimento_e_barroco', 'historia.idade_moderna.renascimento_e_reforma'],
+      imagem: { arquivo: 'Michelangelo - Creation of Adam (cropped).jpg', h: '5b', licenca: 'Domínio público' },
+    },
+    {
+      id: 'meninas', tipo: 'arte', nome: 'As Meninas', autor: 'Diego Velázquez', era: 'idade_moderna', quando: '1656', ano: 1656,
+      lugar: 'Madri', acervo: 'Museu do Prado, Madri', tecnica: 'Óleo sobre tela, 318 × 276 cm', modelo: 'quadro', proporcao: 276 / 318,
+      resumo: 'A infanta Margarida, filha do rei Filipe IV da Espanha, cercada por damas de companhia (as "meninas"), um cão e o próprio Velázquez pintando um quadro enorme.',
+      comoFunciona: [
+        'O espelho no fundo mostra o rei e a rainha: eles estariam onde você está, olhando a cena.',
+        'O pintor se pôs no quadro, de pincel na mão, olhando para fora.',
+        'A luz entra por uma janela à direita e vai sumindo no fundo da sala.',
+        'De perto, o vestido é feito de pinceladas soltas; de longe, parece seda.',
+      ],
+      principio: 'Barroco espanhol, na corte de um rei absolutista. O quadro brinca com quem olha e quem é olhado, e até hoje é discutido por artistas e filósofos.',
+      curiosidade: 'A cruz vermelha no peito de Velázquez foi pintada depois, quando ele entrou para a Ordem de Santiago, em 1659.',
+      pontos: [{ nome: 'A infanta Margarida', x: 0.44, y: 0.55 }, { nome: 'O espelho com os reis', x: 0.49, y: 0.37 }, { nome: 'Velázquez pintando', x: 0.21, y: 0.42 }],
+      temas: ['artes.historia_da_arte.renascimento_e_barroco', 'historia.idade_moderna.absolutismo_e_iluminismo'],
+      imagem: { arquivo: 'Las Meninas, by Diego Velázquez, from Prado in Google Earth.jpg', h: '31', licenca: 'Domínio público' },
+    },
+    {
+      id: 'moca_perola', tipo: 'arte', nome: 'Moça com Brinco de Pérola', autor: 'Johannes Vermeer', era: 'idade_moderna', quando: 'cerca de 1665', ano: 1665,
+      lugar: 'Delft (Países Baixos)', acervo: 'Mauritshuis, Haia', tecnica: 'Óleo sobre tela, 44,5 × 39 cm', modelo: 'quadro', proporcao: 39 / 44.5,
+      resumo: 'Não é o retrato de uma pessoa conhecida: é um estudo de rosto com roupa exótica, como o turbante azul e amarelo. Ninguém sabe quem foi a modelo.',
+      comoFunciona: [
+        'O fundo escuro faz o rosto saltar para a frente.',
+        'A pérola é feita com poucos toques de tinta: um brilho branco em cima e o reflexo da gola embaixo.',
+        'O azul do turbante é ultramar, tinta feita de lápis-lazúli moído, que valia mais que ouro.',
+        'A boca entreaberta e o olhar por cima do ombro dão a sensação de um instante.',
+      ],
+      principio: 'Século de Ouro holandês: o país enriqueceu com o comércio, e famílias de comerciantes compravam quadros para casa. Vermeer é famoso pelo estudo da luz.',
+      curiosidade: 'Só cerca de 35 pinturas de Vermeer chegaram até nós.',
+      pontos: [{ nome: 'A pérola', x: 0.45, y: 0.62 }, { nome: 'Turbante azul ultramar', x: 0.44, y: 0.2 }],
+      temas: ['artes.historia_da_arte.renascimento_e_barroco', 'artes.linguagens.elementos_da_linguagem_visual'],
+      imagem: { arquivo: '1665 Girl with a Pearl Earring.jpg', h: '0f', licenca: 'Domínio público' },
+    },
+    {
+      id: 'liberdade_guiando', tipo: 'arte', nome: 'A Liberdade Guiando o Povo', autor: 'Eugène Delacroix', era: 'idade_contemporanea', quando: '1830', ano: 1830,
+      lugar: 'Paris', acervo: 'Museu do Louvre, Paris', tecnica: 'Óleo sobre tela, 260 × 325 cm', modelo: 'quadro', proporcao: 325 / 260,
+      resumo: 'Pintado logo depois da Revolução de Julho de 1830, que derrubou o rei Carlos X. A Liberdade, como uma mulher do povo, levanta a bandeira e conduz gente de várias classes sobre as barricadas.',
+      comoFunciona: [
+        'A composição é uma pirâmide, com a bandeira no topo.',
+        'O azul, o branco e o vermelho da bandeira se repetem nas roupas.',
+        'Um homem de cartola e um menino com pistolas lutam lado a lado: burguesia e povo juntos.',
+        'Os corpos em primeiro plano lembram o preço da luta.',
+      ],
+      principio: 'Romantismo: emoção, cor forte e temas do próprio tempo. A Liberdade aparece como alegoria, uma ideia em forma de pessoa.',
+      curiosidade: 'Muitos estudiosos acham que o menino inspirou Gavroche, personagem de Os Miseráveis, de Victor Hugo.',
+      pontos: [{ nome: 'A bandeira no topo', x: 0.42, y: 0.1 }, { nome: 'A Liberdade', x: 0.45, y: 0.4 }, { nome: 'Burguês de cartola', x: 0.27, y: 0.5 }],
+      temas: ['historia.revolucao_francesa', 'artes.linguagens.elementos_da_linguagem_visual'],
+      imagem: { arquivo: 'Eugène Delacroix - Le 28 Juillet. La Liberté guidant le peuple.jpg', h: '5d', licenca: 'Domínio público' },
+    },
+    {
+      id: 'grande_onda', tipo: 'arte', nome: 'A Grande Onda de Kanagawa', autor: 'Katsushika Hokusai', era: 'idade_contemporanea', quando: 'cerca de 1831', ano: 1831,
+      lugar: 'Edo (atual Tóquio)', acervo: 'Cópias em vários museus, como o Met (Nova York) e o Museu Britânico', tecnica: 'Xilogravura colorida (ukiyo-e), 25,7 × 37,9 cm', modelo: 'quadro', proporcao: 37.9 / 25.7,
+      resumo: 'Parte da série Trinta e Seis Vistas do Monte Fuji. Uma onda enorme ameaça três barcos de pescadores, com o Fuji pequeno ao fundo.',
+      comoFunciona: [
+        'O Monte Fuji, pequenininho, parece mais uma onda no meio do mar.',
+        'A crista da onda se abre em garras de espuma.',
+        'O azul é o azul da Prússia, tinta sintética europeia que tinha acabado de chegar ao Japão.',
+        'Por ser gravura, foram feitas milhares de cópias, vendidas barato.',
+      ],
+      principio: 'Ukiyo-e eram estampas populares do Japão. Chegaram à Europa no século XIX e influenciaram os impressionistas e Van Gogh.',
+      curiosidade: 'Muita gente chama a onda de tsunami, mas ela é uma onda grande de alto-mar.',
+      pontos: [{ nome: 'Monte Fuji', x: 0.66, y: 0.68 }, { nome: 'Garras de espuma', x: 0.3, y: 0.22 }, { nome: 'Barcos de pescadores', x: 0.5, y: 0.78 }],
+      temas: ['artes.linguagens.elementos_da_linguagem_visual', 'artes.historia_da_arte.vanguardas_europeias'],
+      imagem: { arquivo: 'Tsunami by hokusai 19th century.jpg', h: 'a5', licenca: 'Domínio público' },
+    },
+    {
+      id: 'independencia_ou_morte', tipo: 'arte', nome: 'Independência ou Morte', autor: 'Pedro Américo', era: 'idade_contemporanea', quando: '1888', ano: 1888,
+      lugar: 'Florença (pintado lá, por encomenda do Império)', acervo: 'Museu Paulista (Museu do Ipiranga), São Paulo', tecnica: 'Óleo sobre tela, 415 × 760 cm', modelo: 'quadro', proporcao: 760 / 415,
+      resumo: 'Mostra D. Pedro proclamando a Independência às margens do Ipiranga, em 7 de setembro de 1822. Foi pintado 66 anos depois e é uma cena idealizada, não um registro do que aconteceu.',
+      comoFunciona: [
+        'D. Pedro ergue a espada num cavalo; segundo os relatos, a comitiva viajava em mulas, mais comuns na serra.',
+        'O caipira com o carro de boi, à esquerda, assiste de fora: o povo aparece como espectador.',
+        'A guarda forma um semicírculo em volta do príncipe, como num quadro de batalha europeu.',
+      ],
+      principio: 'Pintura histórica acadêmica: o Império e depois a República usaram imagens assim para construir símbolos nacionais.',
+      curiosidade: 'O quadro tem mais de 7 metros de largura e ocupa uma parede inteira do Museu do Ipiranga.',
+      pontos: [{ nome: 'D. Pedro de espada erguida', x: 0.6, y: 0.38 }, { nome: 'O caipira e o carro de boi', x: 0.1, y: 0.62 }],
+      temas: ['historia.historia_do_brasil.independencia_e_imperio', 'artes.historia_da_arte.arte_brasileira'],
+      imagem: { arquivo: 'Independência ou Morte (Pedro Américo).jpg', h: 'a6', licenca: 'Domínio público' },
+    },
+    {
+      id: 'noite_estrelada', tipo: 'arte', nome: 'A Noite Estrelada', autor: 'Vincent van Gogh', era: 'idade_contemporanea', quando: '1889', ano: 1889,
+      lugar: 'Saint-Rémy-de-Provence (França)', acervo: 'Museu de Arte Moderna (MoMA), Nova York', tecnica: 'Óleo sobre tela, 73,7 × 92,1 cm', modelo: 'quadro', proporcao: 92.1 / 73.7,
+      resumo: 'Pintado no hospital de Saint-Rémy, onde Van Gogh estava internado, a partir da vista da janela do quarto, com uma vila imaginada embaixo.',
+      comoFunciona: [
+        'O céu gira em espirais de pinceladas curtas e grossas.',
+        'O cipreste escuro à esquerda liga a terra ao céu como uma chama.',
+        'A tinta é posta em camadas grossas (empasto): dá para ver o relevo.',
+        'A igreja de torre fina lembra mais a Holanda natal do pintor que o sul da França.',
+      ],
+      principio: 'Pós-impressionismo: a cor e a pincelada servem para expressar emoção, e não só para copiar o que se vê. Abriu caminho para o expressionismo.',
+      curiosidade: 'Numa carta, Van Gogh chamou o quadro de fracasso.',
+      pontos: [{ nome: 'Céu em espirais', x: 0.45, y: 0.28 }, { nome: 'Cipreste', x: 0.15, y: 0.5 }, { nome: 'Lua', x: 0.88, y: 0.14 }],
+      temas: ['artes.historia_da_arte.vanguardas_europeias', 'artes.linguagens.elementos_da_linguagem_visual'],
+      imagem: { arquivo: 'Van Gogh - Starry Night - Google Art Project.jpg', h: 'ea', licenca: 'Domínio público' },
+    },
+    {
+      id: 'o_grito', tipo: 'arte', nome: 'O Grito', autor: 'Edvard Munch', era: 'idade_contemporanea', quando: '1893', ano: 1893,
+      lugar: 'Kristiania (atual Oslo)', acervo: 'Museu Nacional, Oslo', tecnica: 'Óleo, têmpera e pastel sobre cartão, 91 × 73,5 cm', modelo: 'quadro', proporcao: 73.5 / 91,
+      resumo: 'Uma figura numa ponte põe as mãos no rosto sob um céu vermelho. Munch contou que, num passeio ao pôr do sol, sentiu "um grito infinito atravessando a natureza".',
+      comoFunciona: [
+        'O céu, o fiorde e a figura são feitos das mesmas linhas onduladas, como se tudo vibrasse junto.',
+        'A ponte reta, em diagonal, contrasta com as curvas.',
+        'O rosto quase sem traços pode ser de qualquer pessoa.',
+        'As duas pessoas ao fundo seguem andando, calmas.',
+      ],
+      principio: 'Expressionismo: mostrar o sentimento de dentro em vez da aparência de fora.',
+      curiosidade: 'Munch fez várias versões de O Grito: pinturas, pastéis e gravuras.',
+      pontos: [{ nome: 'A figura', x: 0.45, y: 0.62 }, { nome: 'Céu vermelho', x: 0.6, y: 0.18 }, { nome: 'Ponte em diagonal', x: 0.25, y: 0.78 }],
+      temas: ['artes.historia_da_arte.vanguardas_europeias'],
+      imagem: { arquivo: 'Edvard Munch, 1893, The Scream, oil, tempera and pastel on cardboard, 91 x 73 cm, National Gallery of Norway.jpg', h: 'c5', licenca: 'Domínio público' },
+    },
+
+    {
+      id: 'codigo_hamurabi', tipo: 'documento', nome: 'Código de Hamurabi', autor: 'Rei Hamurabi da Babilônia', era: 'antiguidade', quando: 'cerca de 1754 a.C.', ano: -1754,
+      lugar: 'Babilônia (Mesopotâmia, atual Iraque)', acervo: 'Museu do Louvre, Paris', tecnica: 'Estela de basalto com escrita cuneiforme, 2,25 m de altura', modelo: 'documento', forma: 'pedra', proporcao: 0.75,
+      resumo: 'Uma pedra com 282 leis do rei Hamurabi, escritas em acádio. No alto, o rei recebe as leis do deus Shamash, deus da justiça.',
+      comoFunciona: [
+        'Leis sobre comércio, terras, família, salários e crimes, quase todas no formato "se alguém fizer isto, então aquilo".',
+        'A lei de talião: olho por olho, dente por dente, entre pessoas da mesma classe.',
+        'A pena mudava conforme a pessoa: homem livre, dependente ou escravizado.',
+        'O texto diz que as leis existem para que o forte não oprima o fraco.',
+      ],
+      principio: 'É um dos códigos de leis escritas mais antigos que conhecemos. Gravar a lei em pedra, à vista de todos, a tornava pública e igual para cada caso parecido.',
+      curiosidade: 'Invasores elamitas levaram a pedra como troféu de guerra no século XII a.C. Arqueólogos franceses a acharam em Susa (atual Irã) em 1901.',
+      pontos: [{ nome: 'Hamurabi diante do deus Shamash', x: 0.5, y: 0.25 }, { nome: 'As leis em cuneiforme', x: 0.5, y: 0.75 }],
+      temas: ['historia.antiguidade.mesopotamia_egito', 'filosofia.etica_e_politica.filosofia_politica'],
+      imagem: { arquivo: 'Milkau Oberer Teil der Stele mit dem Text von Hammurapis Gesetzescode 369-2.jpg', h: '55', licenca: 'Domínio público' },
+    },
+    {
+      id: 'pedra_roseta', tipo: 'documento', nome: 'Pedra de Roseta', autor: 'Sacerdotes do Egito ptolomaico', era: 'antiguidade', quando: '196 a.C.', ano: -196,
+      lugar: 'Egito', acervo: 'Museu Britânico, Londres', tecnica: 'Granodiorito, 112 × 76 cm', modelo: 'documento', forma: 'pedra', proporcao: 0.75,
+      resumo: 'Um decreto em honra do rei Ptolomeu V escrito três vezes: em hieróglifos, em demótico (a escrita egípcia do dia a dia) e em grego antigo.',
+      comoFunciona: [
+        'O texto é o mesmo nas três escritas; a parte de cima, dos hieróglifos, está quebrada.',
+        'Como o grego antigo era conhecido, ele serviu de chave para ler as outras duas.',
+        'O decreto elogia o rei e manda pôr cópias em todos os templos.',
+      ],
+      principio: 'Jean-François Champollion decifrou os hieróglifos em 1822 comparando as três versões. Com isso, milênios de textos egípcios voltaram a ser lidos.',
+      curiosidade: 'Soldados franceses da expedição de Napoleão acharam a pedra em 1799, e ela foi para Londres em 1801, depois da derrota francesa no Egito.',
+      pontos: [{ nome: 'Hieróglifos', x: 0.5, y: 0.2 }, { nome: 'Demótico', x: 0.5, y: 0.5 }, { nome: 'Grego antigo', x: 0.5, y: 0.82 }],
+      temas: ['historia.antiguidade.mesopotamia_egito'],
+      imagem: { arquivo: 'Rosetta Stone.JPG', h: '23', licenca: 'Licença livre, ver a página do arquivo' },
+    },
+    {
+      id: 'magna_carta', tipo: 'documento', nome: 'Magna Carta', autor: 'Barões ingleses e o rei João Sem-Terra', era: 'idade_media', quando: '1215', ano: 1215,
+      lugar: 'Runnymede (Inglaterra)', acervo: 'Biblioteca Britânica, Londres (uma das quatro cópias de 1215)', tecnica: 'Pergaminho manuscrito em latim', modelo: 'documento', forma: 'papel', proporcao: 1.1,
+      resumo: 'Acordo que barões ingleses rebelados impuseram ao rei João Sem-Terra. Limitava o poder do rei e garantia direitos aos homens livres.',
+      comoFunciona: [
+        'Nenhum homem livre pode ser preso ou perder seus bens sem julgamento legal (cláusula 39).',
+        'A justiça não pode ser vendida, negada nem adiada.',
+        'O rei não pode cobrar certos impostos sem o conselho do reino.',
+      ],
+      principio: 'A ideia de que até o rei está sob a lei. Séculos depois, inspirou a Constituição dos Estados Unidos e as declarações de direitos.',
+      curiosidade: 'O papa anulou a carta semanas depois, mas ela foi reeditada várias vezes no século XIII.',
+      pontos: [{ nome: 'O texto em latim', x: 0.5, y: 0.45 }],
+      temas: ['historia.idade_media', 'filosofia.etica_e_politica.filosofia_politica', 'sociologia.temas.poder_estado_e_cidadania'],
+      imagem: { arquivo: 'Magna Carta (British Library Cotton MS Augustus II.106).jpg', h: 'ee', licenca: 'Domínio público' },
+    },
+    {
+      id: 'carta_caminha', tipo: 'documento', nome: 'Carta de Pero Vaz de Caminha', autor: 'Pero Vaz de Caminha', era: 'idade_moderna', quando: '1500', ano: 1500,
+      lugar: 'Porto Seguro (atual Bahia)', acervo: 'Arquivo Nacional da Torre do Tombo, Lisboa', tecnica: 'Manuscrito em 27 folhas de papel', modelo: 'documento', forma: 'papel', proporcao: 0.72,
+      resumo: 'O escrivão da frota de Pedro Álvares Cabral escreveu ao rei D. Manuel I contando a chegada à terra que viria a ser o Brasil.',
+      comoFunciona: [
+        'Descreve o encontro com os indígenas: aparência, gestos e trocas de objetos.',
+        'Conta a primeira missa, celebrada em 26 de abril de 1500.',
+        'Elogia a terra: "querendo-a aproveitar, dar-se-á nela tudo". O famoso "em se plantando, tudo dá" é um resumo popular, não a frase da carta.',
+        'Diz que o maior proveito seria "salvar esta gente", isto é, convertê-la ao cristianismo.',
+      ],
+      principio: 'É o primeiro texto escrito sobre o Brasil, chamado às vezes de certidão de nascimento do país. Mas é o olhar do colonizador sobre povos que já viviam aqui.',
+      curiosidade: 'A carta ficou esquecida no arquivo por quase três séculos e só foi publicada em 1817.',
+      texto: ['Senhor,', 'posto que o Capitão-mor desta', 'Vossa frota, e assim os outros', 'capitães escrevam a Vossa Alteza', 'a notícia do achamento desta', 'Vossa terra nova, que se ora', 'nesta navegação achou...'],
+      pontos: [{ nome: 'O começo da carta', x: 0.4, y: 0.2 }],
+      temas: ['historia.historia_do_brasil.brasil_colonia', 'historia.idade_moderna.grandes_navegacoes', 'portugues.literatura.trovadorismo_ao_barroco'],
+      imagem: null,
+      ler: [{ rotulo: 'Ler a carta no Wikisource', url: 'https://pt.wikisource.org/w/index.php?search=Carta+de+Pero+Vaz+de+Caminha' }],
+    },
+    {
+      id: 'declaracao_independencia_eua', tipo: 'documento', nome: 'Declaração de Independência dos Estados Unidos', autor: 'Thomas Jefferson e o Congresso Continental', era: 'idade_moderna', quando: '4 de julho de 1776', ano: 1776,
+      lugar: 'Filadélfia', acervo: 'Arquivos Nacionais dos Estados Unidos, Washington', tecnica: 'Pergaminho manuscrito em inglês', modelo: 'documento', forma: 'papel', proporcao: 0.82,
+      resumo: 'Texto em que as 13 colônias britânicas da América do Norte declararam a independência. Foi redigido principalmente por Thomas Jefferson.',
+      comoFunciona: [
+        '"Todos os homens são criados iguais" e têm direitos que não podem ser tirados: vida, liberdade e busca da felicidade.',
+        'O governo existe para garantir esses direitos e depende do consentimento dos governados.',
+        'Se o governo violar esses direitos, o povo pode trocá-lo.',
+        'Lista as queixas contra o rei Jorge III.',
+      ],
+      principio: 'Ideias do Iluminismo, como as de John Locke, viraram base de um país. A independência americana inspirou outros movimentos, inclusive a Inconfidência Mineira.',
+      curiosidade: '"Todos os homens" deixou de fora mulheres, indígenas e escravizados. O próprio Jefferson mantinha pessoas escravizadas.',
+      pontos: [{ nome: 'O título e o preâmbulo', x: 0.5, y: 0.12 }, { nome: 'As assinaturas', x: 0.5, y: 0.82 }],
+      temas: ['historia.idade_moderna.absolutismo_e_iluminismo', 'filosofia.iluminismo', 'filosofia.etica_e_politica.filosofia_politica'],
+      imagem: { arquivo: 'United States Declaration of Independence.jpg', h: '8f', licenca: 'Domínio público' },
+    },
+    {
+      id: 'declaracao_direitos_homem', tipo: 'documento', nome: 'Declaração dos Direitos do Homem e do Cidadão', autor: 'Assembleia Nacional da França', era: 'idade_contemporanea', quando: '26 de agosto de 1789', ano: 1789,
+      lugar: 'Paris', acervo: 'Museu Carnavalet, Paris (a pintura de Le Barbier mostrada aqui)', tecnica: 'Texto em 17 artigos; aqui, a pintura que o ilustra', modelo: 'documento', forma: 'papel', proporcao: 0.78,
+      resumo: 'Aprovada no começo da Revolução Francesa, declara direitos que valeriam para todos os cidadãos, e não privilégios de nobres e do clero.',
+      comoFunciona: [
+        'Os homens nascem e permanecem livres e iguais em direitos (artigo 1º).',
+        'Os direitos naturais são a liberdade, a propriedade, a segurança e a resistência à opressão.',
+        'O poder vem da nação, não do rei.',
+        'Ninguém pode ser acusado nem preso sem uma lei que preveja o caso.',
+      ],
+      principio: 'Base dos direitos civis modernos e de muitas constituições, inclusive as do Brasil.',
+      curiosidade: 'Em 1791, Olympe de Gouges escreveu a Declaração dos Direitos da Mulher e da Cidadã. Ela foi guilhotinada em 1793.',
+      pontos: [{ nome: 'Os artigos', x: 0.5, y: 0.6 }],
+      temas: ['historia.revolucao_francesa', 'filosofia.iluminismo', 'sociologia.temas.poder_estado_e_cidadania'],
+      imagem: { arquivo: 'Declaration of the Rights of Man and of the Citizen in 1789.jpg', h: '6c', licenca: 'Domínio público' },
+    },
+    {
+      id: 'lei_aurea', tipo: 'documento', nome: 'Lei Áurea', autor: 'Assinada pela princesa Isabel', era: 'idade_contemporanea', quando: '13 de maio de 1888', ano: 1888,
+      lugar: 'Rio de Janeiro', acervo: 'Arquivo Nacional, Rio de Janeiro', tecnica: 'Lei de dois artigos, manuscrita', modelo: 'documento', forma: 'papel', proporcao: 0.72,
+      resumo: 'A lei que acabou com a escravidão no Brasil, o último país das Américas a fazer isso.',
+      comoFunciona: [
+        'Artigo 1º: "É declarada extinta desde a data desta lei a escravidão no Brasil."',
+        'Artigo 2º: "Revogam-se as disposições em contrário."',
+        'Não previu terra, escola, trabalho nem indenização para as pessoas libertadas.',
+      ],
+      principio: 'Veio depois de décadas de luta: fugas, quilombos e a campanha abolicionista de gente como Luiz Gama, André Rebouças e José do Patrocínio. A falta de políticas depois dela deixou marcas na desigualdade do país.',
+      curiosidade: 'Antes vieram a Lei Eusébio de Queirós (1850), que proibiu o tráfico, a do Ventre Livre (1871) e a dos Sexagenários (1885).',
+      texto: ['Lei n. 3.353, de 13 de maio de 1888', '', 'Art. 1º É declarada extinta', 'desde a data desta lei a', 'escravidão no Brasil.', '', 'Art. 2º Revogam-se as', 'disposições em contrário.'],
+      pontos: [{ nome: 'Artigo 1º', x: 0.5, y: 0.4 }],
+      temas: ['historia.historia_do_brasil.independencia_e_imperio', 'sociologia.temas.desigualdade_e_estratificacao'],
+      imagem: null,
+    },
+
+    {
+      id: 'gilgamesh', tipo: 'livro', nome: 'Epopeia de Gilgamesh', autor: 'Autor desconhecido', era: 'antiguidade', quando: 'cerca de 2100 a 1200 a.C.', ano: -1800,
+      lugar: 'Mesopotâmia', acervo: 'Tábuas de argila, a maior parte no Museu Britânico', tecnica: 'Poema em acádio, escrito em tábuas de argila', modelo: 'livro', movimento: 'Abrir', cor: '#8a6a45',
+      resumo: 'Um dos textos literários mais antigos. Gilgamesh, rei de Uruk, perde o amigo Enkidu e sai em busca da imortalidade.',
+      comoFunciona: ['A amizade entre Gilgamesh e Enkidu e as aventuras dos dois.', 'O medo da morte e a busca por viver para sempre.', 'Uma história de dilúvio parecida com a de Noé, contada séculos antes.'],
+      principio: 'Mostra que grandes temas da literatura, como amizade, morte e limites humanos, já eram escritos há mais de 3 mil anos.',
+      curiosidade: 'George Smith leu o trecho do dilúvio em 1872, no Museu Britânico, e a descoberta virou notícia no mundo todo.',
+      temas: ['historia.antiguidade.mesopotamia_egito', 'portugues.leitura_e_texto.generos_textuais'],
+      ler: [{ rotulo: 'Procurar no Projeto Gutenberg', url: 'https://www.gutenberg.org/ebooks/search/?query=Gilgamesh' }],
+    },
+    {
+      id: 'iliada', tipo: 'livro', nome: 'Ilíada', autor: 'Homero', era: 'antiguidade', quando: 'século VIII a.C.', ano: -750,
+      lugar: 'Grécia', acervo: 'Transmitida por cópias manuscritas', tecnica: 'Poema épico em grego antigo, 24 cantos', modelo: 'livro', movimento: 'Abrir', cor: '#7a2f2a',
+      resumo: 'Conta alguns dias do último ano da Guerra de Troia, a partir da raiva de Aquiles, o maior guerreiro grego.',
+      comoFunciona: ['A briga de Aquiles com o rei Agamenon e a recusa dele de lutar.', 'A morte de Pátroclo, amigo de Aquiles, e a vingança contra Heitor.', 'Deuses que tomam partido e interferem na guerra.'],
+      principio: 'É uma das bases da literatura ocidental. Os gregos aprendiam a ler e a pensar sobre honra e coragem com Homero.',
+      curiosidade: 'O cavalo de Troia não aparece na Ilíada: ele está na Odisseia e em outros poemas.',
+      temas: ['historia.antiguidade.grecia', 'portugues.leitura_e_texto.generos_textuais'],
+      ler: [{ rotulo: 'Procurar no Projeto Gutenberg', url: 'https://www.gutenberg.org/ebooks/search/?query=Iliad' }],
+    },
+    {
+      id: 'republica', tipo: 'livro', nome: 'A República', autor: 'Platão', era: 'antiguidade', quando: 'cerca de 375 a.C.', ano: -375,
+      lugar: 'Atenas', acervo: 'Transmitida por cópias manuscritas', tecnica: 'Diálogo filosófico em grego antigo, 10 livros', modelo: 'livro', movimento: 'Abrir', cor: '#2f4a6b',
+      resumo: 'Sócrates conversa com amigos sobre o que é a justiça e imagina uma cidade ideal governada por filósofos.',
+      comoFunciona: ['O que é justiça, e se vale mais a pena ser justo ou parecer justo.', 'A cidade ideal, dividida em governantes, guardiões e produtores.', 'A alegoria da caverna: pessoas que só veem sombras e tomam isso pela realidade.'],
+      principio: 'Fundou perguntas da filosofia política e da teoria do conhecimento que ainda são discutidas.',
+      curiosidade: 'O livro inteiro é narrado por Sócrates, mas quem escreveu foi Platão, aluno dele. Sócrates não deixou nada escrito.',
+      temas: ['filosofia.socrates_platao', 'filosofia.etica_e_politica.filosofia_politica'],
+      ler: [{ rotulo: 'Procurar no Projeto Gutenberg', url: 'https://www.gutenberg.org/ebooks/search/?query=Plato+Republic' }],
+    },
+    {
+      id: 'elementos', tipo: 'livro', nome: 'Os Elementos', autor: 'Euclides', era: 'antiguidade', quando: 'cerca de 300 a.C.', ano: -300,
+      lugar: 'Alexandria (Egito)', acervo: 'Transmitido por cópias manuscritas', tecnica: 'Tratado de matemática em grego antigo, 13 livros', modelo: 'livro', movimento: 'Abrir', cor: '#3d5a3a',
+      resumo: 'Organiza a geometria e a teoria dos números da época a partir de poucas definições e postulados, provando cada resultado a partir dos anteriores.',
+      comoFunciona: ['Definições, postulados e noções comuns no começo.', 'Teoremas provados passo a passo, como o de Pitágoras.', 'A prova de que existem infinitos números primos.'],
+      principio: 'Criou o modelo de raciocínio dedutivo usado na matemática até hoje: partir de verdades aceitas e chegar a novas por lógica.',
+      curiosidade: 'Foi usado como livro de escola por mais de 2 mil anos e é um dos livros com mais edições da história.',
+      temas: ['matematica.geometria.plana', 'filosofia.introducao.logica_e_argumentacao'],
+      ler: [{ rotulo: 'Procurar no Projeto Gutenberg', url: 'https://www.gutenberg.org/ebooks/search/?query=Euclid' }],
+    },
+    {
+      id: 'divina_comedia', tipo: 'livro', nome: 'A Divina Comédia', autor: 'Dante Alighieri', era: 'idade_media', quando: 'concluída por volta de 1320', ano: 1320,
+      lugar: 'Itália', acervo: 'Muitos manuscritos antigos; primeira edição impressa em 1472', tecnica: 'Poema em italiano, 100 cantos', modelo: 'livro', movimento: 'Abrir', cor: '#5b2c4a',
+      resumo: 'Dante viaja pelo Inferno, pelo Purgatório e pelo Paraíso, guiado pelo poeta romano Virgílio e depois por Beatriz.',
+      comoFunciona: ['O Inferno em nove círculos, com castigos que combinam com cada pecado.', 'A subida do Purgatório, montanha de purificação.', 'O Paraíso, até a visão de Deus.'],
+      principio: 'Resume a visão de mundo medieval e, por ser escrita na língua falada e não em latim, ajudou a formar o italiano.',
+      curiosidade: 'Dante pôs no Inferno inimigos políticos dele, que ainda estavam vivos.',
+      temas: ['historia.idade_media.igreja_e_cultura_medieval', 'portugues.literatura.trovadorismo_ao_barroco'],
+      ler: [{ rotulo: 'Procurar no Projeto Gutenberg', url: 'https://www.gutenberg.org/ebooks/search/?query=Divina+Commedia' }],
+    },
+    {
+      id: 'lusiadas', tipo: 'livro', nome: 'Os Lusíadas', autor: 'Luís de Camões', era: 'idade_moderna', quando: '1572', ano: 1572,
+      lugar: 'Lisboa', acervo: 'Primeira edição de 1572', tecnica: 'Poema épico em português, 10 cantos', modelo: 'livro', movimento: 'Abrir', cor: '#1f4f6b',
+      trecho: ['As armas e os barões assinalados', 'Que da ocidental praia Lusitana', 'Por mares nunca de antes navegados', 'Passaram ainda além da Taprobana...'],
+      resumo: 'Conta a viagem de Vasco da Gama até a Índia, em 1497 e 1498, e com ela a história de Portugal.',
+      comoFunciona: ['A viagem marítima, com tempestades, perigos e chegadas.', 'O Gigante Adamastor, que encarna os perigos do Cabo das Tormentas.', 'Os deuses gregos e romanos discutindo o destino dos portugueses.'],
+      principio: 'É a grande epopeia da língua portuguesa e celebra as Grandes Navegações, com suas glórias e seus custos.',
+      curiosidade: 'Conta-se que Camões salvou o manuscrito a nado num naufrágio no rio Mekong. É uma história contada desde o século XVI, sem prova direta.',
+      temas: ['portugues.literatura.trovadorismo_ao_barroco', 'historia.idade_moderna.grandes_navegacoes'],
+      ler: [{ rotulo: 'Procurar no Projeto Gutenberg', url: 'https://www.gutenberg.org/ebooks/search/?query=Lusiadas' }, { rotulo: 'Ler no Wikisource', url: 'https://pt.wikisource.org/w/index.php?search=Os+Lus%C3%ADadas' }],
+    },
+    {
+      id: 'dom_quixote', tipo: 'livro', nome: 'Dom Quixote', autor: 'Miguel de Cervantes', era: 'idade_moderna', quando: '1605 e 1615', ano: 1605,
+      lugar: 'Espanha', acervo: 'Primeira edição de 1605, em Madri', tecnica: 'Romance em espanhol, em duas partes', modelo: 'livro', movimento: 'Abrir', cor: '#8a4a1f',
+      resumo: 'Um fidalgo que leu romances de cavalaria demais decide virar cavaleiro andante e sai pelo mundo com o escudeiro Sancho Pança.',
+      comoFunciona: ['Dom Quixote confunde moinhos de vento com gigantes.', 'Sancho, prático, contrasta com o sonhador Quixote.', 'Na segunda parte, os personagens já leram a primeira e sabem quem ele é.'],
+      principio: 'É considerado o primeiro romance moderno: ri dos livros de cavalaria e mostra personagens que mudam ao longo da história.',
+      curiosidade: 'Cervantes perdeu o movimento da mão esquerda na Batalha de Lepanto, em 1571, e foi prisioneiro em Argel por cinco anos.',
+      temas: ['portugues.leitura_e_texto.generos_textuais', 'linguas.espanhol.espanhol_falsos_cognatos_e_leitura'],
+      ler: [{ rotulo: 'Procurar no Projeto Gutenberg', url: 'https://www.gutenberg.org/ebooks/search/?query=Quijote' }],
+    },
+    {
+      id: 'principia', tipo: 'livro', nome: 'Princípios Matemáticos da Filosofia Natural', autor: 'Isaac Newton', era: 'idade_moderna', quando: '1687', ano: 1687,
+      lugar: 'Londres', acervo: 'Primeira edição de 1687', tecnica: 'Tratado em latim, 3 livros', modelo: 'livro', movimento: 'Abrir', cor: '#4a3a2a',
+      resumo: 'Conhecido como Principia. Apresenta as três leis do movimento e a lei da gravitação universal, e com elas explica as órbitas dos planetas e as marés.',
+      comoFunciona: ['As três leis do movimento: inércia, força igual a massa vezes aceleração, ação e reação.', 'A mesma força que faz a maçã cair mantém a Lua em órbita.', 'Cálculos das órbitas dos planetas e dos cometas.'],
+      principio: 'Juntou a física da Terra e a do céu numa só teoria. É o ponto alto da Revolução Científica.',
+      curiosidade: 'O astrônomo Edmond Halley convenceu Newton a publicar e pagou a impressão do próprio bolso.',
+      temas: ['fisica.mecanica.leis_de_newton', 'fisica.mecanica.gravitacao_universal', 'historia.revolucao_cientifica'],
+      ler: [{ rotulo: 'Procurar no Projeto Gutenberg', url: 'https://www.gutenberg.org/ebooks/search/?query=Newton+Principia' }],
+    },
+    {
+      id: 'origem_especies', tipo: 'livro', nome: 'A Origem das Espécies', autor: 'Charles Darwin', era: 'idade_contemporanea', quando: '1859', ano: 1859,
+      lugar: 'Londres', acervo: 'Primeira edição de 1859', tecnica: 'Livro de ciência em inglês', modelo: 'livro', movimento: 'Abrir', cor: '#2f5a3a',
+      resumo: 'Explica como as espécies mudam ao longo das gerações por seleção natural, a partir de anos de observação, inclusive na viagem do navio Beagle.',
+      comoFunciona: ['Os indivíduos de uma espécie variam entre si, e parte dessa variação passa aos filhos.', 'Nascem mais indivíduos do que o ambiente sustenta.', 'Os que têm características mais vantajosas sobrevivem e se reproduzem mais.'],
+      principio: 'Fundou a biologia evolutiva: explica a diversidade da vida sem precisar de que cada espécie tenha sido criada separadamente.',
+      curiosidade: 'Alfred Russel Wallace chegou à mesma ideia na mesma época, e os dois apresentaram juntos o primeiro trabalho, em 1858.',
+      temas: ['biologia.genetica_e_evolucao.evolucao'],
+      ler: [{ rotulo: 'Procurar no Projeto Gutenberg', url: 'https://www.gutenberg.org/ebooks/search/?query=Origin+of+Species' }],
+    },
+    {
+      id: 'dom_casmurro', tipo: 'livro', nome: 'Dom Casmurro', autor: 'Machado de Assis', era: 'idade_contemporanea', quando: '1899', ano: 1899,
+      lugar: 'Rio de Janeiro', acervo: 'Primeira edição de 1899', tecnica: 'Romance em português', modelo: 'livro', movimento: 'Abrir', cor: '#3a2a4a',
+      trecho: ['Uma noite destas, vindo da cidade', 'para o Engenho Novo, encontrei no', 'trem da Central um rapaz aqui do', 'bairro, que eu conheço de vista', 'e de chapéu...'],
+      resumo: 'Bento Santiago, já velho, conta a própria vida e o amor por Capitu, e o ciúme que o faz acreditar que ela o traiu.',
+      comoFunciona: ['Quem narra é Bentinho, e só temos a versão dele.', 'Os "olhos de ressaca" de Capitu, que puxam como o mar.', 'A dúvida "Capitu traiu ou não?" nunca é resolvida no livro.'],
+      principio: 'Ponto alto do Realismo brasileiro: um narrador em que não dá para confiar por completo, com ironia e análise psicológica.',
+      curiosidade: 'Machado de Assis foi o primeiro presidente da Academia Brasileira de Letras, fundada em 1897.',
+      temas: ['portugues.literatura.romantismo_e_realismo', 'portugues.leitura_e_texto.interpretacao_de_texto'],
+      ler: [{ rotulo: 'Procurar no Projeto Gutenberg', url: 'https://www.gutenberg.org/ebooks/search/?query=Dom+Casmurro' }, { rotulo: 'Ler no Wikisource', url: 'https://pt.wikisource.org/w/index.php?search=Dom+Casmurro' }],
+    },
+  ];
+  OBJETOS.forEach(o => { if (!o.tipo) o.tipo = 'objeto'; });
+  OBJETOS.push(...COLECOES);
+
+  const TIPOS = [
+    { id: 'objeto', nome: 'Objetos e máquinas', icone: '⚙️', passos: 'Como funciona', principio: 'O princípio por trás' },
+    { id: 'arte', nome: 'Obras de arte', icone: '🖼️', passos: 'O que observar', principio: 'O contexto' },
+    { id: 'documento', nome: 'Documentos', icone: '📜', passos: 'O que diz', principio: 'Por que importa' },
+    { id: 'livro', nome: 'Livros', icone: '📚', passos: 'Do que trata', principio: 'Por que importa' },
+  ];
+  function tipo(id) { return TIPOS.find(t => t.id === id) || TIPOS[0]; }
+
+  /** Endereços da imagem no Wikimedia Commons: miniaturas de 960 e de 500 pixels, e a página do arquivo. */
+  function imagem(img) {
+    if (!img) return null;
+    const nome = img.arquivo.replace(/ /g, '_');
+    const cod = encodeURIComponent(nome);
+    const base = `https://upload.wikimedia.org/wikipedia/commons/thumb/${img.h[0]}/${img.h}/${cod}`;
+    return {
+      urls: [`${base}/960px-${cod}`, `${base}/500px-${cod}`],
+      pagina: `https://commons.wikimedia.org/wiki/File:${cod}`,
+    };
+  }
+
+
   function porId(id) { return OBJETOS.find(o => o.id === id) || null; }
-  function emOrdem() { return OBJETOS.slice().sort((a, b) => a.ano - b.ano); }
-  function porEra() {
-    return ERAS.map(e => ({ ...e, objetos: emOrdem().filter(o => o.era === e.id) })).filter(e => e.objetos.length);
+  function emOrdem(tipoId) { return OBJETOS.filter(o => !tipoId || o.tipo === tipoId).sort((a, b) => a.ano - b.ano); }
+  function porEra(tipoId) {
+    return ERAS.map(e => ({ ...e, objetos: emOrdem(tipoId).filter(o => o.era === e.id) })).filter(e => e.objetos.length);
   }
   function nomeEra(id) { const e = ERAS.find(x => x.id === id); return e ? e.nome : ''; }
 
-  const api = { ERAS, OBJETOS, porId, emOrdem, porEra, nomeEra };
+  const api = { ERAS, OBJETOS, TIPOS, porId, emOrdem, porEra, nomeEra, tipo, imagem };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else { root.Eschool = root.Eschool || {}; root.Eschool.museuDados = api; }
 })(typeof window !== 'undefined' ? window : globalThis);

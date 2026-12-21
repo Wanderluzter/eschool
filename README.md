@@ -77,9 +77,9 @@ app/
       view.js              aba Globo: globo 3D em tela cheia, linha do tempo, ponto escolhido com ficha no painel e linha do tempo própria, Sistema Solar e IA
     lab/
       lab.js               entrada do Laboratório (#/laboratorio) e o que as bancadas têm em comum (canvas, cores do tema, laço de animação)
-      museu-dados.js       objetos do Museu 3D: época, como funciona, princípio e temas ligados (texto do Eschool)
+      museu-dados.js       peças do Museu 3D e do acervo (objetos, obras de arte, documentos e livros): época, explicação, temas ligados e imagem do Commons
       museu-modelos.js     modelos 3D de cada objeto, feitos em código com Three.js, com a animação do mecanismo
-      museu.js             Museu 3D (#/laboratorio/museu): palco 3D com órbita, etiquetas das peças e ficha; baixa o Three.js só nessa tela
+      museu.js             Museu 3D (#/laboratorio/museu) e Acervo (#/laboratorio/acervo): palco 3D com órbita, etiquetas e ficha; linha do tempo com busca; baixa o Three.js só no palco
       fisica-core.js       contas da bancada de física: pêndulo (Runge-Kutta), lançamento, colisões e gás ideal
       fisica.js            bancada de física (#/laboratorio/fisica): pêndulo, lançamento oblíquo, colisões e gás ideal
       quimica-core.js      béquer e reações: ácidos e bases, pH aproximado, indicadores, gases, precipitados, metais e calor
@@ -189,10 +189,14 @@ A especificação completa do produto (visão, arquitetura de agentes, modelo de
 O Laboratório (`#/laboratorio`) junta três partes que mostram na prática o que as matérias ensinam:
 
 - **Museu 3D** (`#/laboratorio/museu/<objeto>`): oito objetos em ordem do tempo (machado de mão, roda com eixo, parafuso de Arquimedes, bússola, prensa de tipos móveis, luneta de Galileu, máquina a vapor e pilha de Volta). Cada um gira com o mouse ou o dedo, aproxima com a roda ou a pinça, mostra o mecanismo em movimento, os nomes das peças e uma ficha com como funciona, o princípio por trás e os temas da enciclopédia ligados a ele.
+- **Salas de arte, documentos e livros** no mesmo Museu: 10 obras de arte (da Mona Lisa a O Grito, com Independência ou Morte de Pedro Américo), 7 documentos (do Código de Hamurabi à Lei Áurea) e 10 livros (da Epopeia de Gilgamesh a Dom Casmurro). As obras ficam num quadro com moldura e os documentos numa vitrine ou numa pedra, com pontos para observar marcados sobre a imagem. Os livros são desenhados em 3D, abrem e viram as folhas, e têm links para ler o texto no Projeto Gutenberg ou no Wikisource.
+- **Acervo histórico** (`#/laboratorio/acervo`): as 35 peças numa linha do tempo por época, com busca (nome, autor, assunto) e filtros por tipo, época e matéria.
 - **Bancada de física** (`#/laboratorio/fisica/<experimento>`): pêndulo (arrastável, com período medido e pela fórmula e barras de energia), lançamento oblíquo (compara até cinco trajetórias, com as setas da velocidade), colisões em uma dimensão (quantidade de movimento e energia antes e depois, restituição de 0 a 1) e gás ideal (partículas batendo nas paredes; a pressão medida nas batidas acompanha PV = nRT).
 - **Bancada de química** (`#/laboratorio/quimica`): 12 reagentes para pôr num béquer (toque ou arraste) e 18 reações: neutralização com aquecimento, efervescência do bicarbonato, indicadores (fenolftaleína e repolho roxo), precipitados (cloreto de prata, hidróxidos), metal com ácido e deslocamento do cobre pelo ferro. Mostra pH aproximado, temperatura, gás liberado e um diário com a equação e a explicação de cada reação.
 
 **Como é feito.** Os modelos 3D são montados em código (`js/lab/museu-modelos.js`) com formas simples do [three.js](https://threejs.org) (MIT, cópia local em `vendor/three/`, baixada só quando o Museu abre). Não há arquivos de modelo de terceiros. Cada modelo tem uma função `animar(fase)` que dá a pose do mecanismo para uma fase de 0 a 1, o que permite a barra de etapas. As bancadas desenham num canvas 2D e não usam biblioteca. As contas ficam em `fisica-core.js` e `quimica-core.js`, sem tela, e são conferidas por `tests/laboratorio.test.js`. Com "reduzir movimento" ligado no aparelho, nada anima sozinho: a animação começa parada e anda pela barra ou pelos botões.
+
+**Imagens das obras e documentos.** Vêm do [Wikimedia Commons](https://commons.wikimedia.org), só de obras em domínio público (ou fotos com licença livre, indicada na ficha), e são carregadas de lá pelo navegador quando a peça abre: nada é copiado para o repositório. O endereço da miniatura é montado a partir do nome do arquivo e de `h`, os dois primeiros caracteres do MD5 do nome (o teste confere). O palco tenta a miniatura de 960 pixels, depois a de 500, e, se nenhuma carregar, mostra um cartão com o nome da obra. Sem WebGL, a imagem aparece no lugar do 3D. A Carta de Caminha e a Lei Áurea são desenhadas pelo Eschool com o trecho do texto original.
 
 **Para pôr um objeto novo no Museu:** escreva a ficha em `museu-dados.js` (com `modelo`, `temas` que existam no catálogo e o ano) e a função do modelo em `museu-modelos.js`, devolvendo `grupo`, `animar`, `pecas`, `camera` e `periodo`. O teste confere que ele monta, anima sem números inválidos e volta à mesma pose para a mesma fase.
 

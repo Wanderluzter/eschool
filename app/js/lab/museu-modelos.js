@@ -1,5 +1,6 @@
-// Museu 3D: os modelos de cada objeto, montados em código com formas simples do Three.js (sem arquivos
-// de modelo de terceiros). Cada função recebe o módulo THREE e devolve:
+// Museu 3D: os modelos de cada peça, montados em código com formas simples do Three.js (sem arquivos
+// de modelo de terceiros; as obras e documentos usam a imagem de domínio público como textura).
+// Cada função recebe o módulo THREE (e, nas obras, documentos e livros, a ficha e o ctx do palco) e devolve:
 //   grupo   o objeto 3D pronto para pôr na cena
 //   animar  função (fase de 0 a 1) que posiciona as peças naquele instante do movimento;
 //           o mesmo valor de fase dá sempre a mesma pose, por isso o controle deslizante funciona
@@ -51,6 +52,20 @@
       alvo -= comp[i];
     }
     return pts[pts.length - 1].clone();
+  }
+
+  /** Escreve um texto em várias linhas num canvas 2D, quebrando nas palavras. */
+  function quebrar(c, texto, x, y, largura, altura, alinhamento) {
+    if (alinhamento) c.textAlign = alinhamento;
+    const linhas = [];
+    let atual = '';
+    for (const p of String(texto).split(' ')) {
+      const teste = atual ? atual + ' ' + p : p;
+      if (c.measureText(teste).width > largura && atual) { linhas.push(atual); atual = p; } else atual = teste;
+    }
+    if (atual) linhas.push(atual);
+    const y0 = y - ((linhas.length - 1) * altura) / 2;
+    linhas.forEach((l, i) => c.fillText(l, x, y0 + i * altura));
   }
 
   const MODELOS = {
@@ -535,9 +550,217 @@
         },
       };
     },
+
+    // ---------------------------------------------------------------- obras de arte, documentos e livros
+    // Estes recebem também o objeto da ficha e "ctx", que o palco fornece:
+    //   ctx.textura(largura, altura, desenhar)  textura desenhada num canvas 2D (ou null fora do navegador)
+    //   ctx.imagem(urls, aoCarregar, aoFalhar)  baixa a imagem da obra, tentando cada endereço em ordem
+    //   ctx.mudou()                              pede um novo quadro depois de trocar uma textura
+    //   ctx.urls                                 endereços da imagem da obra, se houver
+    quadro(T, obj, ctx) {
+      const { mat, malha, ponto } = kit(T);
+      const g = new T.Group();
+      const dims = p => { let h = 1.7, w = h * p; if (w > 2.8) { w = 2.8; h = w / p; } return { w, h }; };
+      let { w, h } = dims(obj.proporcao || 1);
+      const painel = malha(new T.BoxGeometry(1, 1, 0.08), mat(0x3d4555, { rough: 0.95 }), 0, 0, -0.1);
+      g.add(painel);
+      const centro = new T.Group();
+      g.add(centro);
+      const marcador = (largura, altura, titulo, linha) => ctx.textura(512, Math.round(512 * altura / largura), (c, W, H) => {
+        c.fillStyle = '#d8cfbd'; c.fillRect(0, 0, W, H);
+        c.strokeStyle = '#a89c84'; c.lineWidth = 6; c.strokeRect(14, 14, W - 28, H - 28);
+        c.fillStyle = '#4a4236'; c.textAlign = 'center';
+        c.font = '600 34px Georgia, serif'; quebrar(c, titulo, W / 2, H / 2 - 20, W - 80, 40);
+        c.font = '400 22px Georgia, serif'; c.fillText(linha, W / 2, H / 2 + 50);
+      });
+      const tela = new T.Mesh(new T.PlaneGeometry(1, 1), new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.85, map: marcador(w, h, obj.nome, 'carregando a imagem…') }));
+      centro.add(tela);
+      const moldura = [0, 1, 2, 3].map(() => { const m = malha(new T.BoxGeometry(1, 1, 1), mat(COR.latao, { metal: 0.55, rough: 0.4 })); centro.add(m); return m; });
+      const placa = malha(new T.BoxGeometry(0.9, 0.22, 0.02), new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6, map: ctx.textura(512, 125, (c, W, H) => {
+        c.fillStyle = '#f4efe4'; c.fillRect(0, 0, W, H);
+        c.fillStyle = '#2b2a28'; c.font = '600 30px Georgia, serif'; c.fillText(obj.nome, 22, 46);
+        c.fillStyle = '#5a554c'; c.font = '400 22px Georgia, serif'; c.fillText(`${obj.autor} · ${obj.quando}`, 22, 86);
+      }) }));
+      g.add(placa);
+      const f = 0.09;
+      function ajustar() {
+        const base = 0.75;
+        centro.position.set(0, base + h / 2, 0);
+        tela.scale.set(w, h, 1);
+        moldura[0].scale.set(w + 2 * f, f, 0.08); moldura[0].position.set(0, h / 2 + f / 2, 0.01);
+        moldura[1].scale.set(w + 2 * f, f, 0.08); moldura[1].position.set(0, -h / 2 - f / 2, 0.01);
+        moldura[2].scale.set(f, h, 0.08); moldura[2].position.set(-w / 2 - f / 2, 0, 0.01);
+        moldura[3].scale.set(f, h, 0.08); moldura[3].position.set(w / 2 + f / 2, 0, 0.01);
+        painel.scale.set(Math.max(3.2, w + 1.0), base + h + 0.6, 1);
+        painel.position.y = painel.scale.y / 2;
+        placa.position.set(w / 2 - 0.45 + f, base - 0.26, 0.0);
+      }
+      ajustar();
+      const urls = ctx.urls || null;
+      if (urls) {
+        ctx.imagem(urls, (tex, iw, ih) => {
+          if (tela.material.map) tela.material.map.dispose();
+          tela.material.map = tex; tela.material.needsUpdate = true;
+          ({ w, h } = dims(iw / ih)); ajustar(); ctx.mudou();
+        }, () => {
+          if (tela.material.map) tela.material.map.dispose();
+          tela.material.map = marcador(w, h, obj.nome, 'não consegui carregar a imagem'); tela.material.needsUpdate = true; ctx.mudou();
+        });
+      }
+      return {
+        grupo: g, periodo: 1, estatico: true,
+        camera: { raio: Math.max(3.2, Math.max(w, h) * 1.85 + 0.7), alvo: [0, 0.75 + h / 2, 0], altura: 1.5, teta: 0.18 },
+        pecas: (obj.pontos || []).map(pt => ({ nome: pt.nome, objeto: ponto(tela, pt.x - 0.5, 0.5 - pt.y, 0.02) })),
+        animar() {},
+      };
+    },
+
+    documento(T, obj, ctx) {
+      const { mat, malha, ponto } = kit(T);
+      const g = new T.Group();
+      const pedra = obj.forma === 'pedra';
+      const p = obj.proporcao || 0.75;
+      g.add(malha(new T.BoxGeometry(1.5, 0.9, 1.0), mat(COR.madeiraEscura), 0, 0.45, 0));
+      const pergaminho = (c, W, H) => {
+        const gr = c.createRadialGradient(W / 2, H / 2, W * 0.1, W / 2, H / 2, W * 0.75);
+        gr.addColorStop(0, '#efe2c2'); gr.addColorStop(1, '#cdb88d');
+        c.fillStyle = gr; c.fillRect(0, 0, W, H);
+        c.fillStyle = '#3b2f22'; c.textAlign = 'left';
+        if (obj.texto) {
+          c.font = 'italic 400 30px Georgia, serif';
+          obj.texto.forEach((linha, i) => c.fillText(linha, 50, 90 + i * 46));
+        } else {
+          c.font = '600 32px Georgia, serif'; quebrar(c, obj.nome, W / 2, H / 2, W - 80, 40, 'center');
+        }
+      };
+      let folha;
+      if (pedra) {
+        const ph = 1.35, pw = ph * p;
+        const bloco = malha(new T.BoxGeometry(pw, ph, 0.28), mat(0x45484d, { rough: 0.95, flat: true }), 0, 0.9 + ph / 2, 0);
+        g.add(bloco);
+        folha = new T.Mesh(new T.PlaneGeometry(pw * 0.96, ph * 0.97), new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, map: ctx.textura(400, Math.round(400 / p), pergaminho) }));
+        folha.position.set(0, 0.9 + ph / 2, 0.141);
+        g.add(folha);
+      } else {
+        const fh = 0.8, fw = fh * p;
+        const apoio = new T.Group();
+        apoio.position.set(0, 0.92, 0.3);
+        apoio.rotation.x = -0.75;
+        g.add(apoio);
+        apoio.add(malha(new T.BoxGeometry(fw + 0.16, fh + 0.16, 0.05), mat(COR.madeira), 0, fh / 2 + 0.08, 0));
+        folha = new T.Mesh(new T.PlaneGeometry(fw, fh), new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, map: ctx.textura(Math.round(560 * p), 560, pergaminho) }));
+        folha.position.set(0, fh / 2 + 0.08, 0.027);
+        apoio.add(folha);
+        // vitrine de vidro
+        g.add(malha(new T.BoxGeometry(1.4, 0.8, 0.95), mat(COR.vidro, { opacity: 0.12, rough: 0.05, dupla: true }), 0, 1.3, 0));
+        for (const [x, z] of [[-0.7, -0.475], [0.7, -0.475], [-0.7, 0.475], [0.7, 0.475]]) g.add(malha(new T.BoxGeometry(0.03, 0.8, 0.03), mat(COR.latao, { metal: 0.6, rough: 0.35 }), x, 1.3, z));
+      }
+      const urls = ctx.urls || null;
+      if (urls) {
+        ctx.imagem(urls, (tex, iw, ih) => {
+          if (folha.material.map) folha.material.map.dispose();
+          folha.material.map = tex; folha.material.needsUpdate = true;
+          // mantém a altura e ajusta a largura à imagem
+          const prop = iw / ih, alt = folha.geometry.parameters.height;
+          folha.scale.x = (alt * prop) / folha.geometry.parameters.width;
+          ctx.mudou();
+        }, () => {});
+      }
+      return {
+        grupo: g, periodo: 1, estatico: true,
+        camera: { raio: 3.4, alvo: [0, pedra ? 1.5 : 1.05, 0], altura: pedra ? 1.4 : 1.1, teta: 0.3 },
+        pecas: (obj.pontos || []).map(pt => ({ nome: pt.nome, objeto: ponto(folha, (pt.x - 0.5) * folha.geometry.parameters.width, (0.5 - pt.y) * folha.geometry.parameters.height, 0.02) })),
+        animar() {},
+      };
+    },
+
+    livro(T, obj, ctx) {
+      const { mat, malha, ponto } = kit(T);
+      const g = new T.Group();
+      const W = 0.72, H = 1.0, E = 0.13, capa = 0.018;
+      // mesa
+      g.add(malha(new T.BoxGeometry(2.4, 0.08, 1.6), mat(COR.madeira), 0, 0.76, 0));
+      for (const [x, z] of [[-1.1, -0.7], [1.1, -0.7], [-1.1, 0.7], [1.1, 0.7]]) g.add(malha(new T.BoxGeometry(0.08, 0.76, 0.08), mat(COR.madeiraEscura), x, 0.38, z));
+      const livro = new T.Group();
+      livro.position.set(0, 0.8, 0);
+      g.add(livro);
+      const corCapa = new T.Color(obj.cor || '#5b4a3a');
+      const capaTex = ctx.textura(400, 560, (c, Wc, Hc) => {
+        c.fillStyle = obj.cor || '#5b4a3a'; c.fillRect(0, 0, Wc, Hc);
+        c.strokeStyle = 'rgba(240, 210, 140, 0.85)'; c.lineWidth = 5; c.strokeRect(22, 22, Wc - 44, Hc - 44);
+        c.lineWidth = 2; c.strokeRect(34, 34, Wc - 68, Hc - 68);
+        c.fillStyle = '#f3dfa8'; c.textAlign = 'center';
+        c.font = '600 40px Georgia, serif'; quebrar(c, obj.nome, Wc / 2, 190, Wc - 90, 48);
+        c.font = 'italic 400 26px Georgia, serif'; c.fillText(obj.autor, Wc / 2, Hc - 120);
+        c.font = '400 20px Georgia, serif'; c.fillText(obj.quando, Wc / 2, Hc - 80);
+      });
+      const rostoTex = ctx.textura(400, 560, (c, Wc, Hc) => {
+        c.fillStyle = '#f5efe0'; c.fillRect(0, 0, Wc, Hc);
+        c.fillStyle = '#2d2a26'; c.textAlign = 'center';
+        c.font = '600 34px Georgia, serif'; quebrar(c, obj.nome, Wc / 2, 110, Wc - 80, 42);
+        c.font = 'italic 400 22px Georgia, serif'; c.fillText(obj.autor, Wc / 2, 230);
+        if (obj.trecho) {
+          c.textAlign = 'left'; c.font = '400 17px Georgia, serif'; c.fillStyle = '#4a453d';
+          obj.trecho.forEach((l, i) => c.fillText(l, 36, 300 + i * 28));
+        }
+        c.textAlign = 'center'; c.font = '400 18px Georgia, serif'; c.fillStyle = '#6a6458'; c.fillText(obj.quando, Wc / 2, Hc - 40);
+      });
+      const linhasTex = ctx.textura(256, 356, (c, Wc, Hc) => {
+        c.fillStyle = '#f7f1e3'; c.fillRect(0, 0, Wc, Hc);
+        c.fillStyle = 'rgba(60, 55, 48, 0.55)';
+        for (let y = 30; y < Hc - 24; y += 14) c.fillRect(22, y, (Wc - 44) * (0.7 + 0.3 * Math.abs(Math.sin(y))), 4);
+      });
+      const papel = mat(0xf5efe0, { rough: 0.95 });
+      // miolo (páginas) com a folha de rosto em cima
+      const faceRosto = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, map: rostoTex });
+      const miolo = new T.Mesh(new T.BoxGeometry(W - 0.03, E, H - 0.03), [papel, papel, faceRosto, papel, papel, papel]);
+      miolo.position.set(W / 2, capa + E / 2, 0);
+      livro.add(miolo);
+      const matCapa = mat(corCapa, { rough: 0.6 });
+      livro.add(malha(new T.BoxGeometry(W, capa, H), matCapa, W / 2, capa / 2, 0)); // contracapa
+      livro.add(malha(new T.BoxGeometry(capa * 2, E + 2 * capa, H), matCapa, 0, (E + 2 * capa) / 2, 0)); // lombada
+      // capa: gira em torno da lombada
+      const dobra = new T.Group();
+      dobra.position.set(0, E + capa * 1.5, 0);
+      livro.add(dobra);
+      const faceCapa = new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.6, map: capaTex });
+      const tampa = new T.Mesh(new T.BoxGeometry(W, capa, H), [matCapa, matCapa, faceCapa, mat(0xefe6d2), matCapa, matCapa]);
+      tampa.position.x = W / 2;
+      dobra.add(tampa);
+      // folhas que viram
+      const folhas = [];
+      for (let i = 0; i < 5; i++) {
+        const piv = new T.Group();
+        piv.position.set(0, E + capa * 0.5 + i * 0.002, 0);
+        const fo = new T.Mesh(new T.PlaneGeometry(W - 0.04, H - 0.04).rotateX(-Math.PI / 2), new T.MeshStandardMaterial({ color: 0xffffff, roughness: 0.95, map: linhasTex, side: T.DoubleSide }));
+        fo.position.x = (W - 0.04) / 2;
+        piv.add(fo);
+        livro.add(piv);
+        folhas.push(piv);
+      }
+      return {
+        grupo: g, periodo: 7,
+        camera: { raio: 2.6, alvo: [0, 0.85, 0], altura: 0.75, teta: 0.25 },
+        pecas: [
+          { nome: 'Capa', objeto: ponto(tampa, 0.15, capa, 0.3) },
+          { nome: 'Lombada', objeto: ponto(livro, 0, E + 0.03, H / 2 - 0.05) },
+          { nome: 'Folha de rosto', objeto: ponto(miolo, 0.1, E / 2 + 0.001, -0.25) },
+        ],
+        animar(f) {
+          // abre a capa, vira as folhas e fecha tudo no fim do ciclo
+          const abre = f < 0.2 ? suave(f / 0.2) : f < 0.88 ? 1 : 1 - suave((f - 0.88) / 0.12);
+          dobra.rotation.z = abre * Math.PI * 0.995;
+          folhas.forEach((fo, i) => {
+            const ini = 0.28 + i * 0.1;
+            const vira = f < ini ? 0 : f < ini + 0.12 ? suave((f - ini) / 0.12) : f < 0.88 ? 1 : 1 - suave((f - 0.88) / 0.12);
+            fo.rotation.z = vira * Math.PI * (0.985 - i * 0.003);
+          });
+        },
+      };
+    },
   };
 
-  const api = { MODELOS, COR, aoLongo };
+  const api = { MODELOS, COR, aoLongo, quebrar };
   if (typeof module !== 'undefined' && module.exports) module.exports = api;
   else { root.Eschool = root.Eschool || {}; root.Eschool.museuModelos = api; }
 })(typeof window !== 'undefined' ? window : globalThis);
