@@ -725,6 +725,12 @@ body.modo-globo .view { max-width: none; padding: 0; margin: 0; min-height: 0; }
 .globo-filtros .globo-chip-oceanos.chip-active { background: #0ea5e9; color: #fff; border-color: #0ea5e9; }
 .globo-filtros .globo-chip-camada { background: rgba(15,23,42,0.78); color: #e2e8f0; border-color: rgba(148,163,184,0.45); }
 .globo-filtros .globo-chip-camada.chip-active { background: #f8fafc; color: #0f172a; border-color: #f8fafc; }
+.globo-filtros-quebra { flex-basis: 100%; height: 0; }
+.globo-filtros-ligacoes { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; }
+.globo-filtros .globo-chip-grupo, .globo-filtros .globo-chip-grupo-todas { background: rgba(15,23,42,0.62); color: #94a3b8; border-color: rgba(148,163,184,0.35); }
+.globo-filtros .globo-chip-grupo.chip-active { background: rgba(248,250,252,0.9); color: #0f172a; border-color: rgba(248,250,252,0.9); }
+.globo-filtros .globo-chip-grupo-todas { color: #e2e8f0; text-decoration: underline; }
+.globo-filtros-ligacoes.desligado .globo-chip-grupo, .globo-filtros-ligacoes.desligado .globo-chip-grupo-todas { opacity: 0.45; cursor: default; }
 
 .globo-controles { position: absolute; right: 392px; top: 14px; display: flex; flex-direction: column; gap: 6px; }
 .globo-controles .icon-btn { background: var(--glass); }

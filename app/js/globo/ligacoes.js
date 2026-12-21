@@ -10,6 +10,7 @@
    */
   function criar(dados, { geoDistance, geoInterpolate }) {
     const tipos = dados.tipos || {};
+    const grupos = dados.grupos || {}; // categorias do filtro: geopolítico, econômico, migrações...
     const passo = PASSO_GRAUS * Math.PI / 180;
 
     // cada trecho vira uma lista densa de pontos [lon, lat] com a distância acumulada (em radianos)
@@ -40,6 +41,7 @@
         paradas: l.trechos.flat().filter(p => p[2]).map(p => ({ pos: [p[0], p[1]], nome: p[2] })),
         sentido: l.sentido || 'ida',
         ev: l.ev || [],
+        g: l.g || [],
       };
     });
 
@@ -58,13 +60,15 @@
     /**
      * Ligações para mostrar num ano: as que acontecem no ano (ativa) e as que tocam a janela de tempo em
      * volta dele (perto, desenhadas mais apagadas). As correntes e os ventos (padrao) só entram quando
-     * pedidos.
+     * pedidos. grupos: as categorias ligadas no filtro (null = todas); a ligação entra se estiver em
+     * pelo menos uma delas.
      */
-    function noAno(ano, janela, { padroes = false, historicas = true, continente = null } = {}) {
+    function noAno(ano, janela, { padroes = false, historicas = true, continente = null, grupos: ligados = null } = {}) {
       const out = [];
       for (const l of lista) {
         if (l.padrao ? !padroes : !historicas) continue;
         if (continente && !l.c.includes(continente)) continue;
+        if (ligados && !l.g.some(g => ligados.includes(g))) continue;
         if (l.ate < janela.de || l.de > janela.ate) continue;
         out.push({ lig: l, ativa: ano >= l.de && ano <= l.ate });
       }
@@ -76,7 +80,7 @@
     const porEvento = titulo => lista.filter(l => l.ev.includes(titulo));
     const porId = id => lista.find(l => l.id === id) || null;
 
-    return { lista, tipos, noAno, pontoEm, porEvento, porId };
+    return { lista, tipos, grupos, noAno, pontoEm, porEvento, porId };
   }
 
   const api = { criar, PASSO_GRAUS };

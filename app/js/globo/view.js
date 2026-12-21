@@ -10,6 +10,8 @@
   const LS_OCEANOS = 'eschool.globo.oceanos';
   const LS_LIGACOES = 'eschool.globo.ligacoes';
   const LS_CORRENTES = 'eschool.globo.correntes';
+  const LS_GRUPOS = 'eschool.globo.ligacoes.desligadas'; // categorias de ligação desligadas no filtro
+  function lerGruposDesligados() { try { const v = JSON.parse(localStorage.getItem(LS_GRUPOS) || '[]'); return Array.isArray(v) ? v : []; } catch (e) { return []; } }
   const RAIO_TERRA_KM = 6371;
 
   let nomes = { nome: n => String(n || '').replace(/^\((.*)\)$/, '$1'), paisPt: p => (p && p.name) || '' };
@@ -100,6 +102,7 @@
       girando: false, oceanos: localStorage.getItem(LS_OCEANOS) !== '0',
       // ligações e trajetos (rotas, viagens, migrações, clima) e, à parte, as correntes e os ventos
       ligacoes: localStorage.getItem(LS_LIGACOES) !== '0', correntes: localStorage.getItem(LS_CORRENTES) === '1',
+      gruposDesligados: lerGruposDesligados(), // categorias do filtro de ligações que a pessoa desligou
       ligacoesJanela: [], hoverLigacao: null,
       // sistema solar
       data: new Date(), velocidade: 7, solarAz: -30, solarElev: 55, solarZoom: 1, tocandoSolar: true, hoverCorpo: null,
@@ -199,8 +202,16 @@
         <button class="chip ${!estado.continente ? 'chip-active' : ''}" data-filtro="">Todos</button>
         ${CONTINENTES.map(c => `<button class="chip ${estado.continente === c ? 'chip-active' : ''}" data-filtro="${esc(c)}">${esc(c)}</button>`).join('')}
         <button class="chip globo-chip-oceanos ${estado.oceanos ? 'chip-active' : ''}" data-oceanos title="Mostrar os nomes dos oceanos">🌊 Oceanos</button>
-        ${dados.ligacoes ? `<button class="chip globo-chip-camada ${estado.ligacoes ? 'chip-active' : ''}" data-camada="ligacoes" aria-pressed="${estado.ligacoes}" title="Mostrar rotas, viagens, migrações, guerras, difusões e fenômenos do clima perto desta data">↗ Ligações</button>
-        <button class="chip globo-chip-camada ${estado.correntes ? 'chip-active' : ''}" data-camada="correntes" aria-pressed="${estado.correntes}" title="Mostrar as grandes correntes oceânicas e os ventos constantes (nos últimos 2 milhões de anos)">🌀 Correntes e ventos</button>` : ''}`;
+        ${dados.ligacoes ? `<span class="globo-filtros-quebra" aria-hidden="true"></span>
+        <div class="globo-filtros-ligacoes${estado.ligacoes ? '' : ' desligado'}" role="group" aria-label="Filtro das ligações por categoria">
+          <button class="chip globo-chip-camada ${estado.ligacoes ? 'chip-active' : ''}" data-camada="ligacoes" aria-pressed="${estado.ligacoes}" title="Mostrar ou esconder todas as ligações e trajetos">↗ Ligações</button>
+          ${Object.entries(dados.ligacoes.grupos).map(([id, g]) => {
+            const ligado = !estado.gruposDesligados.includes(id);
+            return `<button class="chip globo-chip-grupo ${ligado ? 'chip-active' : ''}" data-grupo="${esc(id)}" aria-pressed="${ligado}" title="${esc(g.nome)}: ${esc(g.texto)}"${estado.ligacoes ? '' : ' disabled'}>${esc(g.icone)} ${esc(g.nome)}</button>`;
+          }).join('')}
+          ${estado.gruposDesligados.length ? `<button class="chip globo-chip-grupo-todas" data-grupos-todas${estado.ligacoes ? '' : ' disabled'}>Todas</button>` : ''}
+          <button class="chip globo-chip-camada ${estado.correntes ? 'chip-active' : ''}" data-camada="correntes" aria-pressed="${estado.correntes}" title="Mostrar as grandes correntes oceânicas e os ventos constantes (nos últimos 2 milhões de anos). Fazem parte da categoria Ambiental e climático.">🌀 Correntes e ventos</button>
+        </div>` : ''}`;
     }
 
     function medir() {
@@ -412,8 +423,13 @@
     let telaLigacoes = []; // onde cada ligação ficou na tela, para o hover e o clique
     function atualizarLigacoes() {
       estado.ligacoesJanela = dados.ligacoes
-        ? dados.ligacoes.noAno(estado.ano, T.janela(estado.ano), { padroes: estado.correntes, historicas: estado.ligacoes, continente: estado.continente })
+        ? dados.ligacoes.noAno(estado.ano, T.janela(estado.ano), { padroes: estado.correntes, historicas: estado.ligacoes, continente: estado.continente, grupos: gruposLigados() })
         : [];
+    }
+    /** Categorias ligadas no filtro, ou null quando estão todas (mostra tudo). */
+    function gruposLigados() {
+      if (!dados.ligacoes || !estado.gruposDesligados.length) return null;
+      return Object.keys(dados.ligacoes.grupos).filter(id => !estado.gruposDesligados.includes(id));
     }
     /** Ligações em destaque: a escolhida, ou as ligadas ao evento escolhido. */
     function ligacoesFoco() {
@@ -965,14 +981,16 @@
       else if (!estado.ligacoes && !estado.correntes) corpo = '<p class="hint">Ligue ↗ Ligações, em cima do globo, para ver rotas, viagens, migrações, guerras e fenômenos do clima desenhados no mapa.</p>';
       else {
         corpo = '';
-        if (estado.ligacoes) corpo += historicas.length
+        const nenhuma = dados.ligacoes && estado.gruposDesligados.length >= Object.keys(dados.ligacoes.grupos).length;
+        if (estado.ligacoes && nenhuma) corpo += '<p class="hint">Todas as categorias do filtro estão desligadas. Ligue uma delas, em cima do globo, ou toque em Todas.</p>';
+        else if (estado.ligacoes) corpo += historicas.length
           ? `<p class="hint">Com seta no sentido do trajeto. As que acontecem neste ano aparecem mais fortes e com movimento. Clique numa delas, aqui ou no globo, para ver o caminho com os nomes.</p>
             <div class="globo-eventos">${historicas.slice(0, 14).map(botaoLigacao).join('')}</div>`
-          : '<p class="hint">Nenhuma ligação do acervo nesta faixa de tempo.</p>';
+          : `<p class="hint">Nenhuma ligação ${gruposLigados() ? 'das categorias escolhidas ' : 'do acervo '}nesta faixa de tempo.</p>`;
         if (estado.correntes && padroes.length) corpo += `<div class="globo-rotulo globo-rotulo-sub">Correntes e ventos no mapa</div><div class="globo-eventos">${padroes.map(botaoLigacao).join('')}</div>`;
       }
       return `<section class="globo-bloco">
-          <div class="globo-rotulo">Ligações e trajetos${c ? ` · ${esc(c)}` : ''}</div>
+          <div class="globo-rotulo">Ligações e trajetos${c ? ` · ${esc(c)}` : ''}${gruposLigados() ? ` · ${gruposLigados().map(id => esc(dados.ligacoes.grupos[id].nome)).join(', ')}` : ''}</div>
           ${corpo}
           <div class="globo-legenda">${Object.entries(dados.ligacoes.tipos).filter(([, ti]) => ti.padrao ? estado.correntes : estado.ligacoes)
             .map(([, ti]) => `<span><i class="globo-cor" style="background:${ti.cor}"></i>${esc(ti.nome)}</span>`).join('')}</div>
@@ -1431,6 +1449,7 @@
       const quando = lig.padrao ? 'Nos últimos 2 milhões de anos, e hoje' : lig.de === lig.ate ? T.formatar(lig.de) : `${T.formatar(lig.de)} a ${T.formatar(lig.ate)}`;
       const nomesParadas = [...new Set(lig.paradas.map(p => p.nome))];
       const dadosFicha = { 'Quando': quando, 'Tipo': lig.tipo.nome };
+      if (lig.g.length) dadosFicha['Categorias'] = lig.g.map(id => { const g = dados.ligacoes.grupos[id]; return g ? `${g.icone} ${g.nome}` : id; }).join(', ');
       if (nomesParadas.length && !lig.padrao) dadosFicha['Passa por'] = nomesParadas.slice(0, 14).join(', ') + (nomesParadas.length > 14 ? '…' : '');
       const fora = !lig.padrao && (y < lig.de || y > lig.ate);
       const eventos = lig.ev.map(t => dados.eventos.find(e => e.t === t)).filter(Boolean);
@@ -1641,6 +1660,13 @@
       if (b.hasAttribute('data-oceanos')) {
         estado.oceanos = !estado.oceanos;
         try { localStorage.setItem(LS_OCEANOS, estado.oceanos ? '1' : '0'); } catch (e) { /* ignora */ }
+      } else if (b.dataset.grupo || b.hasAttribute('data-grupos-todas')) {
+        const id = b.dataset.grupo;
+        estado.gruposDesligados = !id ? [] : estado.gruposDesligados.includes(id)
+          ? estado.gruposDesligados.filter(x => x !== id) : [...estado.gruposDesligados, id];
+        try { localStorage.setItem(LS_GRUPOS, JSON.stringify(estado.gruposDesligados)); } catch (e) { /* ignora */ }
+        atualizarLigacoes();
+        if (!estado.selecao) renderPainel();
       } else if (b.dataset.camada) {
         const chave = b.dataset.camada; // 'ligacoes' ou 'correntes'
         estado[chave] = !estado[chave];
