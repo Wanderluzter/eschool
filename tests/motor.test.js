@@ -95,4 +95,22 @@ teste('extrai JSON da resposta da IA', () => {
   assert.deepStrictEqual(I.extrairJSON('antes {"b":[1,2]} depois'), { b: [1, 2] });
 });
 
+teste('atividades antigas: resposta em número é o texto da alternativa', () => {
+  const q = E.fromLegacy({ tipo: 'multipla_escolha', nivel: 'Básico', enunciado: 'Qual é natural?', opcoes: ['-3', '2.5', '7', '1/2'], resposta: '7', explicacao: 'e' }, 't');
+  assert.ok(q, 'a pergunta não pode ser descartada');
+  assert.strictEqual(E.gabaritoTexto(q), '7');
+  const r = E.fromLegacy({ tipo: 'multipla_escolha', enunciado: 'x', opcoes: ['a', 'b', 'c'], resposta: 'b' }, 't');
+  assert.strictEqual(E.gabaritoTexto(r), 'b');
+});
+
+teste('todas as atividades antigas de múltipla escolha são aproveitadas', () => {
+  const ativ = JSON.parse(fs.readFileSync(path.join(__dirname, '../app/data/atividades.json'), 'utf8'));
+  for (const [temaId, lista] of Object.entries(ativ)) for (const a of lista) {
+    if (a.tipo !== 'multipla_escolha') continue;
+    const q = E.fromLegacy(a, temaId);
+    assert.ok(q && q.tipo === 'multipla_escolha', `descartada em ${temaId}: ${a.enunciado}`);
+    assert.strictEqual(E.gabaritoTexto(q), a.resposta, `gabarito errado em ${temaId}`);
+  }
+});
+
 console.log(`\n${ok} testes passaram`);
