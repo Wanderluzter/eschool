@@ -242,6 +242,7 @@ teste('ligações: dados válidos, ligados a eventos que existem, com tipos, cor
   const continentes = new Set([...lerJSON('eras.json').continentes, 'Antártida']);
   const ids = new Set();
   assert.ok(bruto.ligacoes.length >= 30);
+  assert.ok(bruto.ligacoes.filter(l => (l.g || []).includes('cultural')).length >= 10, 'Cultural e científico tem pelo menos 10 trajetos');
   for (const [k, ti] of Object.entries(bruto.tipos)) assert.match(ti.cor, /^#[0-9a-f]{6}$/i, `cor de ${k}`);
   for (const l of bruto.ligacoes) {
     assert.ok(l.id && !ids.has(l.id), `id único: ${l.id}`); ids.add(l.id);
