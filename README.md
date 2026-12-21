@@ -40,6 +40,7 @@ A chave fica salva **apenas no localStorage do seu navegador** — nunca é envi
 app/
   index.html            shell principal do app (nav, painéis globais)
   css/style.css         estilos (visual de caderno, com variáveis para o modo claro e o escuro)
+  css/laboratorio.css   estilos do Laboratório (Museu 3D e bancadas), com as mesmas variáveis
   js/
     app.js              router (SPA baseada em hash), início e sobre
     enciclopedia.js      matérias, temas e página de lição (com geração por IA)
@@ -74,6 +75,15 @@ app/
       paleo.js             deriva dos continentes: leva o litoral de cada pedaço para onde estava na época
       ligacoes.js          ligações e trajetos: quais valem em cada ano, pontos ao longo dos arcos do globo (para setas e animações)
       view.js              aba Globo: globo 3D em tela cheia, linha do tempo, ponto escolhido com ficha no painel e linha do tempo própria, Sistema Solar e IA
+    lab/
+      lab.js               entrada do Laboratório (#/laboratorio) e o que as bancadas têm em comum (canvas, cores do tema, laço de animação)
+      museu-dados.js       objetos do Museu 3D: época, como funciona, princípio e temas ligados (texto do Eschool)
+      museu-modelos.js     modelos 3D de cada objeto, feitos em código com Three.js, com a animação do mecanismo
+      museu.js             Museu 3D (#/laboratorio/museu): palco 3D com órbita, etiquetas das peças e ficha; baixa o Three.js só nessa tela
+      fisica-core.js       contas da bancada de física: pêndulo (Runge-Kutta), lançamento, colisões e gás ideal
+      fisica.js            bancada de física (#/laboratorio/fisica): pêndulo, lançamento oblíquo, colisões e gás ideal
+      quimica-core.js      béquer e reações: ácidos e bases, pH aproximado, indicadores, gases, precipitados, metais e calor
+      quimica.js           bancada de química (#/laboratorio/quimica): prateleira de reagentes, béquer animado e diário das reações
     tools/
       calculator.js       calculadora
       worldmap.js          mapa mundi navegável (SVG real, gerado a partir do Natural Earth)
@@ -100,7 +110,7 @@ app/
       sistema-solar.json   dados dos planetas (NASA) e elementos das órbitas (JPL)
       paleo-merdith2021.json   deriva dos continentes de 1 bilhão de anos atrás até hoje (Merdith et al. 2021; scripts/gen_paleo.py)
       ligacoes.json        59 ligações e trajetos, com tipo e categorias do filtro: rotas de comércio, viagens, migrações, guerras, difusões, fenômenos do clima, correntes e ventos (texto do Eschool)
-  vendor/                  d3-array, d3-geo e topojson-client (ISC), ver LICENCAS.md
+  vendor/                  d3-array, d3-geo e topojson-client (ISC) e three.js (MIT, em vendor/three), ver LICENCAS.md
   assets/
     bandeiras/<iso2>.svg   bandeiras dos países (flag-icons, MIT)
     world-map.svg          mapa mundi em SVG (177 países, projeção Natural Earth)
@@ -126,7 +136,7 @@ app/
 - **Agentes e textos das matérias:** `scripts/gen_agentes.py` e `scripts/gen_textos_materias.py`, do mesmo jeito.
 - **Temas novos:** edite a lista em `scripts/gen_catalogo.py` e rode `python3 scripts/gen_catalogo.py app/data/catalogo.json`. Os ids dos temas existentes não mudam.
 - **Lição escrita à mão:** crie `app/data/licoes/<id-do-tema>.json` seguindo o formato das lições que já existem (`secoes` em Markdown, `conceitos`, `erros_comuns`, `conexoes`, `questoes`) e rode o gerador de novo para marcar o tema como "lição pronta".
-- **Testes automáticos:** `node tests/conteudo.test.js` confere as ligações das linhas do tempo, os agentes, os textos das matérias e o roteamento do Orquestrador. `node tests/globo.test.js` confere a linha do tempo, as fronteiras, os nomes e os dados do Globo. `node tests/motor.test.js` confere todas as perguntas das lições, a correção, a rubrica, a calibração e a revisão espaçada. `node tests/caderno.test.js` confere as regras do caderno (títulos, busca, ordem, migração do bloco antigo, backup e exportação). `node tests/desafio.test.js` confere as regras do Desafio (temas estudados, sorteio, sequência de dias, tentativas e backup). `node tests/migracao.test.js` confere a migração dos ids antigos (progresso, lições, banco, desafio, caderno, chat, backups e links).
+- **Testes automáticos:** `node tests/conteudo.test.js` confere as ligações das linhas do tempo, os agentes, os textos das matérias e o roteamento do Orquestrador. `node tests/globo.test.js` confere a linha do tempo, as fronteiras, os nomes e os dados do Globo. `node tests/motor.test.js` confere todas as perguntas das lições, a correção, a rubrica, a calibração e a revisão espaçada. `node tests/caderno.test.js` confere as regras do caderno (títulos, busca, ordem, migração do bloco antigo, backup e exportação). `node tests/desafio.test.js` confere as regras do Desafio (temas estudados, sorteio, sequência de dias, tentativas e backup). `node tests/migracao.test.js` confere a migração dos ids antigos (progresso, lições, banco, desafio, caderno, chat, backups e links). `node tests/laboratorio.test.js` confere o Laboratório: textos e modelos 3D do Museu (montam e animam sem erro), as contas de física (período do pêndulo, alcance, colisões, gás ideal) e as reações da bancada de química (pH, calor, gás, precipitados, metais).
 - **Formato das perguntas:** veja `FORMATO_QUESTOES` em `app/js/ia.js`. Todo item tem `tipo`, `enunciado`, `explicacao`, `conceitos`, `bloom` e `dificuldade` (1 a 5); dissertativas têm `resposta_esperada` e `rubrica`.
 
 ## O que já funciona
@@ -173,6 +183,20 @@ app/
 - Backend/persistência em nuvem (hoje tudo fica local no navegador via `localStorage`).
 
 A especificação completa do produto (visão, arquitetura de agentes, modelo de dados) está no documento `spec-projeto-aprendizado-agentes.md`, mantido no Claude Project "Eschool".
+
+## Laboratório: Museu 3D e bancadas
+
+O Laboratório (`#/laboratorio`) junta três partes que mostram na prática o que as matérias ensinam:
+
+- **Museu 3D** (`#/laboratorio/museu/<objeto>`): oito objetos em ordem do tempo (machado de mão, roda com eixo, parafuso de Arquimedes, bússola, prensa de tipos móveis, luneta de Galileu, máquina a vapor e pilha de Volta). Cada um gira com o mouse ou o dedo, aproxima com a roda ou a pinça, mostra o mecanismo em movimento, os nomes das peças e uma ficha com como funciona, o princípio por trás e os temas da enciclopédia ligados a ele.
+- **Bancada de física** (`#/laboratorio/fisica/<experimento>`): pêndulo (arrastável, com período medido e pela fórmula e barras de energia), lançamento oblíquo (compara até cinco trajetórias, com as setas da velocidade), colisões em uma dimensão (quantidade de movimento e energia antes e depois, restituição de 0 a 1) e gás ideal (partículas batendo nas paredes; a pressão medida nas batidas acompanha PV = nRT).
+- **Bancada de química** (`#/laboratorio/quimica`): 12 reagentes para pôr num béquer (toque ou arraste) e 18 reações: neutralização com aquecimento, efervescência do bicarbonato, indicadores (fenolftaleína e repolho roxo), precipitados (cloreto de prata, hidróxidos), metal com ácido e deslocamento do cobre pelo ferro. Mostra pH aproximado, temperatura, gás liberado e um diário com a equação e a explicação de cada reação.
+
+**Como é feito.** Os modelos 3D são montados em código (`js/lab/museu-modelos.js`) com formas simples do [three.js](https://threejs.org) (MIT, cópia local em `vendor/three/`, baixada só quando o Museu abre). Não há arquivos de modelo de terceiros. Cada modelo tem uma função `animar(fase)` que dá a pose do mecanismo para uma fase de 0 a 1, o que permite a barra de etapas. As bancadas desenham num canvas 2D e não usam biblioteca. As contas ficam em `fisica-core.js` e `quimica-core.js`, sem tela, e são conferidas por `tests/laboratorio.test.js`. Com "reduzir movimento" ligado no aparelho, nada anima sozinho: a animação começa parada e anda pela barra ou pelos botões.
+
+**Para pôr um objeto novo no Museu:** escreva a ficha em `museu-dados.js` (com `modelo`, `temas` que existam no catálogo e o ano) e a função do modelo em `museu-modelos.js`, devolvendo `grupo`, `animar`, `pecas`, `camera` e `periodo`. O teste confere que ele monta, anima sem números inválidos e volta à mesma pose para a mesma fase.
+
+**Próximos passos possíveis.** Modelos digitalizados de peças reais em domínio público (por exemplo, o acervo 3D do Smithsonian Open Access, sob CC0) carregados com o GLTFLoader do three.js, para os objetos em que a aparência importa mais que o mecanismo; mais objetos (relógio mecânico, astrolábio, telégrafo, motor elétrico); circuitos elétricos e óptica na bancada de física; titulação com curva de pH e cinética com temperatura na de química.
 
 ## Globo da história: fontes, licenças e como regenerar
 

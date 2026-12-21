@@ -78,6 +78,7 @@
           <a class="tool-card" href="#/ferramentas/tabela-periodica">🧪<span>Tabela Periódica</span></a>
           <a class="tool-card" href="#/glossario">📖<span>Glossário</span></a>
           <a class="tool-card" href="#/caderno">✍️<span>Caderno</span></a>
+          <a class="tool-card" href="#/laboratorio">🔬<span>Laboratório</span></a>
         </div>
       </section>
     `;
@@ -96,6 +97,9 @@
         <a class="tool-card" href="#/ferramentas/mapa">🗺️<span>Mapa Mundi</span></a>
         <a class="tool-card" href="#/ferramentas/tabela-periodica">🧪<span>Tabela Periódica</span></a>
         <a class="tool-card" href="#/caderno">✍️<span>Caderno</span></a>
+        <a class="tool-card" href="#/laboratorio/museu">🏺<span>Museu 3D</span></a>
+        <a class="tool-card" href="#/laboratorio/fisica">⚛️<span>Bancada de física</span></a>
+        <a class="tool-card" href="#/laboratorio/quimica">🧪<span>Bancada de química</span></a>
       </div>
       <div class="page-note">
         <p><strong>Novo:</strong> o <a href="#/globo">Globo da história</a> mostra o planeta em 3D com uma linha do tempo, da formação da Terra até hoje (Seção 10.6 da especificação).</p>
@@ -124,6 +128,7 @@
           <li><strong>Caderno</strong>: páginas pautadas para anotar a qualquer hora, pelo botão do topo, pelo atalho Alt+N ou em tela cheia. Ficam salvas neste navegador e podem ser baixadas em Markdown.</li>
           <li><strong>Modo claro e escuro</strong>, com a opção de seguir o aparelho.</li>
           <li>Glossário, calculadora, mapa mundi e tabela periódica.</li>
+          <li><strong>Laboratório</strong>: um Museu 3D com objetos que mudaram a história (do machado de pedra à pilha elétrica) funcionando e explicados, e bancadas interativas de física (pêndulo, lançamento, colisões, gás ideal) e de química (béquer com reagentes, indicadores, gases e precipitados).</li>
         </ul>
         <h2>Próximos passos</h2>
         <ul>
@@ -196,6 +201,9 @@
       setActiveNav('globo');
       renderLoading();
       window.Eschool.globo.render(view, parts[1] !== undefined ? Number(parts[1]) : undefined);
+    } else if (parts[0] === 'laboratorio') {
+      setActiveNav('laboratorio');
+      window.Eschool.lab.render(view, parts.slice(1));
     } else if (parts[0] === 'caderno') {
       setActiveNav('caderno');
       window.Eschool.caderno.render(view);
