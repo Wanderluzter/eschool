@@ -199,35 +199,25 @@
     "Material educativo do Banco Central do Brasil (Cidadania Financeira)"
    ]
   },
-  "programacao": {
-   "resumo": "Lógica, programação e fundamentos da computação, do pensamento computacional à inteligência artificial.",
-   "apresentacao": "A matéria parte da lógica e do pensamento computacional (decompor problemas, reconhecer padrões, abstrair e criar algoritmos), passa pela programação (variáveis, controle, funções, estruturas de dados, algoritmos e orientação a objetos) e chega à computação (bancos de dados, redes e inteligência artificial).",
-   "por_que": "Programar é uma forma de pensar e de automatizar tarefas. Computação está em todas as áreas, da ciência às finanças, e a inteligência artificial levanta questões éticas e filosóficas.",
-   "como_estudar": "Escreva código desde o primeiro dia, em exemplos pequenos. Antes de rodar, preveja a saída; depois, confira e entenda a diferença. Errar e depurar faz parte do aprendizado.",
+  "ti": {
+   "resumo": "Lógica, programação e tecnologia da informação: pensar como quem programa, escrever código, entender como o computador funciona por dentro e como se constrói, opera e protege um serviço digital.",
+   "apresentacao": "A matéria parte da lógica e do pensamento computacional (decompor problemas, reconhecer padrões, abstrair e criar algoritmos) e dos fundamentos da computação (a história dos computadores, como tudo vira bits, as portas lógicas, o processador e a memória). Depois vêm a programação (variáveis, controle, funções, estruturas de dados, algoritmos e orientação a objetos), os sistemas (sistema operacional, armazenamento, linha de comando, virtualização e contêineres), as redes e a infraestrutura (internet, camadas de protocolos, endereçamento IP, nuvem e sistemas distribuídos) e os dados e a inteligência artificial (bancos de dados, aprendizado de máquina e MLOps). Fecha com a segurança da informação (os pilares da segurança, as ameaças, a LGPD e a criptografia) e com a engenharia de software e a gestão de TI (métodos ágeis, Git, testes, DevOps e governança de serviços). Escrever o programa e entender onde ele roda e como chega às pessoas são partes do mesmo assunto.",
+   "por_que": "Programar é uma forma de pensar e de automatizar tarefas, e quase todo trabalho hoje passa por sistemas, redes e dados. Entender como eles funcionam ajuda a resolver problemas sozinho, a conversar com equipes técnicas, a proteger as próprias contas e a escolher bem uma carreira numa área com muita demanda, de desenvolvimento e suporte a segurança, nuvem e dados. A inteligência artificial também levanta questões éticas e filosóficas que valem para todos.",
+   "como_estudar": "Estude com o computador ligado: escreva código desde o primeiro dia, em exemplos pequenos, e preveja a saída antes de rodar. Abra o terminal, veja os processos rodando, descubra o seu endereço IP, crie um repositório Git de teste. Para cada assunto, pergunte em que camada ele está e o que acontece na camada de baixo. Comandos e ferramentas mudam, os conceitos ficam; anote no caderno o conceito antes do comando, e lembre que errar e depurar faz parte do aprendizado.",
    "areas": {
-    "programacao.logica": "Lógica proposicional e pensamento computacional: a base do raciocínio de quem programa.",
-    "programacao.programacao": "Variáveis, controle de fluxo, funções, estruturas de dados, algoritmos e orientação a objetos.",
-    "programacao.computacao": "Bancos de dados, redes, internet e inteligência artificial."
+    "ti.logica": "Pensamento computacional e lógica proposicional: a base do raciocínio de quem programa e dos circuitos do computador.",
+    "ti.fundamentos_da_computacao": "Da história dos computadores ao que acontece dentro deles: bits e bytes, portas lógicas, processador, memória e o ciclo de instrução.",
+    "ti.programacao": "Variáveis, controle de fluxo, funções, estruturas de dados, algoritmos de busca e ordenação e orientação a objetos.",
+    "ti.sistemas": "O software que administra a máquina: sistema operacional, processos, armazenamento, linha de comando, máquinas virtuais e contêineres.",
+    "ti.redes_e_infraestrutura": "Como os computadores conversam e onde os serviços rodam: internet, camadas de protocolos, endereçamento IP, nuvem e sistemas distribuídos.",
+    "ti.dados_e_inteligencia_artificial": "Guardar, consultar e aprender com dados: bancos de dados e SQL, aprendizado de máquina e o MLOps, que leva modelos de IA para produção.",
+    "ti.seguranca_da_informacao": "Proteger informação e pessoas: os pilares da segurança, as ameaças mais comuns, a LGPD e a criptografia.",
+    "ti.engenharia_de_software_e_gestao_de_ti": "Como equipes constroem, testam, entregam e operam software: métodos ágeis, Git, testes, DevOps e governança de serviços de TI."
    },
    "referencias": [
     "Entendendo Algoritmos, de Aditya Bhargava",
     "Pense em Python, de Allen Downey",
-    "Código Limpo, de Robert C. Martin"
-   ]
-  },
-  "ti": {
-   "resumo": "Tecnologia da informação: como o computador funciona por dentro, como os sistemas e as redes se organizam e como se constrói, opera e protege um serviço digital.",
-   "apresentacao": "A matéria olha o computador de baixo para cima. Começa pelos fundamentos (a história da computação, como tudo vira bits, as portas lógicas e a arquitetura do processador e da memória), passa pelos sistemas (sistema operacional, armazenamento, linha de comando, virtualização e contêineres) e pelas redes e pela infraestrutura (camadas de protocolos, endereçamento IP, nuvem e sistemas distribuídos). Depois vêm a segurança da informação (os pilares da segurança, as ameaças, a LGPD e a criptografia) e a engenharia de software e a gestão de TI (métodos ágeis, Git, testes, DevOps, MLOps e governança de serviços). Ela completa Lógica e Programação: lá se aprende a escrever o programa, aqui se aprende onde ele roda e como ele chega às pessoas.",
-   "por_que": "Quase todo trabalho hoje passa por sistemas, redes e dados. Entender como eles funcionam ajuda a resolver problemas sozinho, a conversar com equipes técnicas, a proteger as próprias contas e a escolher bem uma carreira em uma área com muita demanda, de suporte e infraestrutura a segurança, nuvem e dados.",
-   "como_estudar": "Estude com o computador ligado: abra o terminal, veja os processos rodando, descubra o seu endereço IP, crie um repositório Git de teste. Para cada assunto, pergunte em que camada ele está e o que acontece na camada de baixo. Comandos e ferramentas mudam, os conceitos ficam; anote no caderno o conceito antes do comando.",
-   "areas": {
-    "ti.fundamentos_da_computacao": "Da história dos computadores ao que acontece dentro deles: bits e bytes, portas lógicas, processador, memória e o ciclo de instrução.",
-    "ti.sistemas": "O software que administra a máquina: sistema operacional, processos, armazenamento, linha de comando, máquinas virtuais e contêineres.",
-    "ti.redes_e_infraestrutura": "Como os computadores conversam e onde os serviços rodam: camadas de protocolos, endereçamento IP, nuvem e sistemas distribuídos.",
-    "ti.seguranca_da_informacao": "Proteger informação e pessoas: os pilares da segurança, as ameaças mais comuns, a LGPD e a criptografia.",
-    "ti.engenharia_de_software_e_gestao_de_ti": "Como equipes constroem, testam, entregam e operam software e modelos de IA: métodos ágeis, Git, testes, DevOps, MLOps e governança de TI."
-   },
-   "referencias": [
+    "Código Limpo, de Robert C. Martin",
     "Organização Estruturada de Computadores, de Andrew S. Tanenbaum",
     "Sistemas Operacionais Modernos, de Andrew S. Tanenbaum e Herbert Bos",
     "Redes de Computadores e a Internet, de James Kurose e Keith Ross",

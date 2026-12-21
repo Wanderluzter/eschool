@@ -2384,181 +2384,42 @@
    ]
   },
   {
-   "id": "programacao",
-   "nome": "Lógica e Programação",
-   "icone": "💻",
-   "cor": "#334155",
+   "id": "ti",
+   "nome": "TI e Computação",
+   "icone": "🖥️",
+   "cor": "#e11d48",
    "areas": [
     {
-     "id": "programacao.logica",
+     "id": "ti.logica",
      "nome": "Lógica",
      "temas": [
       {
-       "id": "programacao.logica.logica_proposicional",
-       "titulo": "Lógica proposicional",
-       "nivel": "Básico",
-       "pre_requisitos": [],
-       "conceitos": [
-        "proposição",
-        "conectivo",
-        "tabela-verdade"
-       ]
-      },
-      {
-       "id": "programacao.logica.pensamento_computacional",
+       "id": "ti.logica.pensamento_computacional",
        "titulo": "Pensamento computacional",
        "nivel": "Fundamentos",
-       "pre_requisitos": [
-        "programacao.logica.logica_proposicional"
-       ],
+       "pre_requisitos": [],
        "conceitos": [
         "decomposição",
         "padrão",
         "abstração",
         "algoritmo"
        ]
-      }
-     ]
-    },
-    {
-     "id": "programacao.programacao",
-     "nome": "Programação",
-     "temas": [
-      {
-       "id": "programacao.programacao.variaveis_tipos_e_operadores",
-       "titulo": "Variáveis, tipos e operadores",
-       "nivel": "Básico",
-       "pre_requisitos": [],
-       "conceitos": [
-        "variável",
-        "tipo de dado",
-        "operador"
-       ]
       },
       {
-       "id": "programacao.programacao.estruturas_de_controle",
-       "titulo": "Estruturas de controle",
+       "id": "ti.logica.logica_proposicional",
+       "titulo": "Lógica proposicional",
        "nivel": "Básico",
        "pre_requisitos": [
-        "programacao.programacao.variaveis_tipos_e_operadores"
+        "ti.logica.pensamento_computacional"
        ],
        "conceitos": [
-        "condicional",
-        "laço de repetição",
-        "fluxo"
-       ]
-      },
-      {
-       "id": "programacao.programacao.funcoes_e_modularizacao",
-       "titulo": "Funções e modularização",
-       "nivel": "Intermediário",
-       "pre_requisitos": [
-        "programacao.programacao.estruturas_de_controle"
-       ],
-       "conceitos": [
-        "função",
-        "parâmetro",
-        "retorno",
-        "escopo"
-       ]
-      },
-      {
-       "id": "programacao.programacao.estruturas_de_dados",
-       "titulo": "Estruturas de dados",
-       "nivel": "Intermediário",
-       "pre_requisitos": [
-        "programacao.programacao.funcoes_e_modularizacao"
-       ],
-       "conceitos": [
-        "lista",
-        "dicionário",
-        "pilha",
-        "fila"
-       ]
-      },
-      {
-       "id": "programacao.programacao.algoritmos_de_busca_e_ordenacao",
-       "titulo": "Algoritmos de busca e ordenação",
-       "nivel": "Avançado",
-       "pre_requisitos": [
-        "programacao.programacao.estruturas_de_dados"
-       ],
-       "conceitos": [
-        "busca binária",
-        "ordenação",
-        "complexidade"
-       ]
-      },
-      {
-       "id": "programacao.programacao.programacao_orientada_a_objetos",
-       "titulo": "Programação orientada a objetos",
-       "nivel": "Avançado",
-       "pre_requisitos": [
-        "programacao.programacao.algoritmos_de_busca_e_ordenacao"
-       ],
-       "conceitos": [
-        "classe",
-        "objeto",
-        "herança",
-        "encapsulamento"
+        "proposição",
+        "conectivo",
+        "tabela-verdade"
        ]
       }
      ]
     },
-    {
-     "id": "programacao.computacao",
-     "nome": "Computação",
-     "temas": [
-      {
-       "id": "programacao.computacao.bancos_de_dados_e_sql",
-       "titulo": "Bancos de dados e SQL",
-       "nivel": "Avançado",
-       "pre_requisitos": [],
-       "conceitos": [
-        "tabela",
-        "consulta",
-        "chave primária",
-        "junção"
-       ]
-      },
-      {
-       "id": "programacao.computacao.redes_e_internet",
-       "titulo": "Redes e internet",
-       "nivel": "Intermediário",
-       "pre_requisitos": [
-        "programacao.computacao.bancos_de_dados_e_sql"
-       ],
-       "conceitos": [
-        "protocolo",
-        "IP",
-        "HTTP",
-        "DNS"
-       ]
-      },
-      {
-       "id": "programacao.computacao.inteligencia_artificial_e_aprendizado_de_maquina",
-       "titulo": "Inteligência artificial e aprendizado de máquina",
-       "nivel": "Especialista/Aplicado",
-       "pre_requisitos": [
-        "programacao.computacao.redes_e_internet"
-       ],
-       "conceitos": [
-        "modelo",
-        "treino",
-        "dados",
-        "generalização"
-       ]
-      }
-     ]
-    }
-   ]
-  },
-  {
-   "id": "ti",
-   "nome": "TI e Computação",
-   "icone": "🖥️",
-   "cor": "#e11d48",
-   "areas": [
     {
      "id": "ti.fundamentos_da_computacao",
      "nome": "Fundamentos da Computação",
@@ -2624,6 +2485,91 @@
         "barramento",
         "arquitetura de von Neumann",
         "ciclo de instrução"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ti.programacao",
+     "nome": "Programação",
+     "temas": [
+      {
+       "id": "ti.programacao.variaveis_tipos_e_operadores",
+       "titulo": "Variáveis, tipos e operadores",
+       "nivel": "Básico",
+       "pre_requisitos": [],
+       "conceitos": [
+        "variável",
+        "tipo de dado",
+        "operador"
+       ]
+      },
+      {
+       "id": "ti.programacao.estruturas_de_controle",
+       "titulo": "Estruturas de controle",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "ti.programacao.variaveis_tipos_e_operadores"
+       ],
+       "conceitos": [
+        "condicional",
+        "laço de repetição",
+        "fluxo"
+       ]
+      },
+      {
+       "id": "ti.programacao.funcoes_e_modularizacao",
+       "titulo": "Funções e modularização",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "ti.programacao.estruturas_de_controle"
+       ],
+       "conceitos": [
+        "função",
+        "parâmetro",
+        "retorno",
+        "escopo"
+       ]
+      },
+      {
+       "id": "ti.programacao.estruturas_de_dados",
+       "titulo": "Estruturas de dados",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "ti.programacao.funcoes_e_modularizacao"
+       ],
+       "conceitos": [
+        "lista",
+        "dicionário",
+        "pilha",
+        "fila"
+       ]
+      },
+      {
+       "id": "ti.programacao.algoritmos_de_busca_e_ordenacao",
+       "titulo": "Algoritmos de busca e ordenação",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "ti.programacao.estruturas_de_dados"
+       ],
+       "conceitos": [
+        "busca binária",
+        "ordenação",
+        "complexidade"
+       ]
+      },
+      {
+       "id": "ti.programacao.programacao_orientada_a_objetos",
+       "titulo": "Programação orientada a objetos",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "ti.programacao.algoritmos_de_busca_e_ordenacao"
+       ],
+       "conceitos": [
+        "classe",
+        "objeto",
+        "herança",
+        "encapsulamento"
        ]
       }
      ]
@@ -2699,10 +2645,24 @@
      "nome": "Redes e Infraestrutura",
      "temas": [
       {
+       "id": "ti.redes_e_infraestrutura.redes_e_internet",
+       "titulo": "Redes e internet",
+       "nivel": "Intermediário",
+       "pre_requisitos": [],
+       "conceitos": [
+        "protocolo",
+        "IP",
+        "HTTP",
+        "DNS"
+       ]
+      },
+      {
        "id": "ti.redes_e_infraestrutura.modelos_de_camadas_osi_e_tcp_ip",
        "titulo": "Modelos de camadas: OSI e TCP/IP",
        "nivel": "Intermediário",
-       "pre_requisitos": [],
+       "pre_requisitos": [
+        "ti.redes_e_infraestrutura.redes_e_internet"
+       ],
        "conceitos": [
         "camada de rede",
         "encapsulamento",
@@ -2756,6 +2716,53 @@
         "consistência",
         "teorema CAP",
         "balanceamento de carga"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ti.dados_e_inteligencia_artificial",
+     "nome": "Dados e Inteligência Artificial",
+     "temas": [
+      {
+       "id": "ti.dados_e_inteligencia_artificial.bancos_de_dados_e_sql",
+       "titulo": "Bancos de dados e SQL",
+       "nivel": "Avançado",
+       "pre_requisitos": [],
+       "conceitos": [
+        "tabela",
+        "consulta",
+        "chave primária",
+        "junção"
+       ]
+      },
+      {
+       "id": "ti.dados_e_inteligencia_artificial.inteligencia_artificial_e_aprendizado_de_maquina",
+       "titulo": "Inteligência artificial e aprendizado de máquina",
+       "nivel": "Especialista/Aplicado",
+       "pre_requisitos": [
+        "ti.dados_e_inteligencia_artificial.bancos_de_dados_e_sql"
+       ],
+       "conceitos": [
+        "modelo",
+        "treino",
+        "dados",
+        "generalização"
+       ]
+      },
+      {
+       "id": "ti.dados_e_inteligencia_artificial.mlops_modelos_de_ia_em_producao",
+       "titulo": "MLOps: modelos de IA em produção",
+       "nivel": "Especialista/Aplicado",
+       "pre_requisitos": [
+        "ti.dados_e_inteligencia_artificial.inteligencia_artificial_e_aprendizado_de_maquina"
+       ],
+       "conceitos": [
+        "ciclo de vida de modelo",
+        "registro de modelos",
+        "implantação de modelo",
+        "drift",
+        "monitoramento de modelo"
        ]
       }
      ]
@@ -2889,26 +2896,11 @@
        ]
       },
       {
-       "id": "ti.engenharia_de_software_e_gestao_de_ti.mlops_modelos_de_ia_em_producao",
-       "titulo": "MLOps: modelos de IA em produção",
-       "nivel": "Especialista/Aplicado",
-       "pre_requisitos": [
-        "ti.engenharia_de_software_e_gestao_de_ti.devops_e_entrega_continua"
-       ],
-       "conceitos": [
-        "ciclo de vida de modelo",
-        "registro de modelos",
-        "implantação de modelo",
-        "drift",
-        "monitoramento de modelo"
-       ]
-      },
-      {
        "id": "ti.engenharia_de_software_e_gestao_de_ti.governanca_e_gestao_de_servicos_de_ti",
        "titulo": "Governança e gestão de serviços de TI",
        "nivel": "Especialista/Aplicado",
        "pre_requisitos": [
-        "ti.engenharia_de_software_e_gestao_de_ti.mlops_modelos_de_ia_em_producao"
+        "ti.engenharia_de_software_e_gestao_de_ti.devops_e_entrega_continua"
        ],
        "conceitos": [
         "ITIL",

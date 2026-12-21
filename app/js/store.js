@@ -88,6 +88,8 @@
   /** Importa um backup. Mescla tentativas (sem duplicar), lições, banco e páginas do caderno. */
   function importar(dados) {
     if (!dados || dados.app !== 'eschool') throw new Error('Arquivo não parece um backup do Eschool.');
+    // backup feito antes de uma mudança de ids (por exemplo, Lógica e Programação dentro de TI e Computação)
+    if (window.Eschool.migracao) dados = window.Eschool.migracao.trocar(dados);
     const p = progresso();
     const ids = new Set(p.tentativas.map(t => t.id));
     (dados.progresso?.tentativas || []).forEach(t => { if (!ids.has(t.id)) p.tentativas.push(t); });

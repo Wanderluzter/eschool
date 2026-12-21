@@ -1,19 +1,19 @@
 # Conferência do conteúdo do Eschool
 
-Gerado por `node scripts/conferir_conteudo.js`. 15 matérias, 193 temas.
+Gerado por `node scripts/conferir_conteudo.js`. 14 matérias, 193 temas.
 
 ## Resumo
 
 | Item | Situação |
 |---|---|
-| Texto de apresentação das matérias | 15 de 15 |
+| Texto de apresentação das matérias | 14 de 14 |
 | Texto de cada área | 53 de 53 |
-| Agente especialista por matéria | 15 de 15 |
+| Agente especialista por matéria | 14 de 14 |
 | Lições escritas e revisadas | 10 de 193 temas (os outros usam lição gerada por IA sob demanda) |
 | Perguntas no banco das lições escritas | 104 |
-| Temas com atividade pronta | 35 de 193 |
+| Temas com atividade pronta | 46 de 193 |
 | Verbetes no glossário | 16, em 3 matérias |
-| Ligações entre temas (linhas do tempo) | 187, das quais 146 entre matérias |
+| Ligações entre temas (linhas do tempo) | 185, das quais 140 entre matérias |
 
 ## Por matéria
 
@@ -31,15 +31,14 @@ Gerado por `node scripts/conferir_conteudo.js`. 15 matérias, 193 temas.
 | 🗣️ Línguas Estrangeiras | 7 | sim | 2/2 | sim | 0/7 | 0 | 0 | 5 (chegam 5, saem 0) |
 | 🎨 Artes | 7 | sim | 2/2 | sim | 0/7 | 0 | 0 | 13 (chegam 11, saem 2) |
 | 💰 Educação Financeira | 7 | sim | 2/2 | sim | 1/7 | 0 | 0 | 5 (chegam 5, saem 0) |
-| 💻 Lógica e Programação | 11 | sim | 3/3 | sim | 0/11 | 0 | 0 | 17 (chegam 10, saem 7) |
-| 🖥️ TI e Computação | 22 | sim | 5/5 | sim | 4/22 | 18 | 0 | 18 (chegam 15, saem 3) |
+| 🖥️ TI e Computação | 33 | sim | 8/8 | sim | 4/33 | 29 | 0 | 23 (chegam 19, saem 4) |
 | ✍️ Redação | 5 | sim | 1/1 | sim | 0/5 | 0 | 0 | 6 (chegam 6, saem 0) |
 
 ## O que falta
 
 1. **Lições escritas para 183 temas.** Só 10 temas têm lição escrita e revisada, com banco de perguntas. Nos demais, a lição é gerada pela IA quando você abre o tema (precisa da chave da OpenRouter) e fica salva só no navegador.
-2. **Glossário em 12 matérias.** Hoje só há verbetes de Matemática, História, Filosofia.
-3. **Atividades prontas em 11 matérias.** Só Matemática, História, Filosofia, TI e Computação têm atividades fixas; nas outras, as perguntas vêm da IA.
+2. **Glossário em 11 matérias.** Hoje só há verbetes de Matemática, História, Filosofia.
+3. **Atividades prontas em 10 matérias.** Só Matemática, História, Filosofia, TI e Computação têm atividades fixas; nas outras, as perguntas vêm da IA.
 4. **Ligações antigas sem tema.** O arquivo antigo `trilhas.json` cita 7 tema(s) que não existem no catálogo (fisica.mecanica.leis_newton, artes.perspectiva, economia.oferta_demanda, geografia.paisagem, sociologia.direito_cidadania, fisica.termodinamica, sociologia.desigualdade). As linhas do tempo novas usam `conexoes.json` e ignoram essas referências.
 
 ### Temas sem lição escrita, por matéria
@@ -56,6 +55,5 @@ Gerado por `node scripts/conferir_conteudo.js`. 15 matérias, 193 temas.
 - **Línguas Estrangeiras** (7): Inglês: vocabulário essencial e verb to be; Inglês: tempos verbais presentes e passados; Inglês: futuro, modais e condicionais; Inglês: leitura e escrita acadêmica; Espanhol: primeiros passos; Espanhol: tempos verbais; Espanhol: falsos cognatos e leitura
 - **Artes** (7): Elementos da linguagem visual; Música: elementos e história; Teatro e dança; Arte antiga e medieval; Renascimento e Barroco; Vanguardas europeias; Arte brasileira
 - **Educação Financeira** (6): Orçamento pessoal; Crédito e endividamento; Inflação e poder de compra; Renda fixa; Renda variável; Planejamento de longo prazo
-- **Lógica e Programação** (11): Lógica proposicional; Pensamento computacional; Variáveis, tipos e operadores; Estruturas de controle; Funções e modularização; Estruturas de dados; Algoritmos de busca e ordenação; Programação orientada a objetos; Bancos de dados e SQL; Redes e internet; Inteligência artificial e aprendizado de máquina
-- **TI e Computação** (18): História da computação; Lógica digital e portas lógicas; Arquitetura de computadores; Armazenamento e sistemas de arquivos; Linha de comando e shell; Virtualização e contêineres; Modelos de camadas: OSI e TCP/IP; Endereçamento IP e roteamento; Computação em nuvem; Sistemas distribuídos; Ameaças e ataques comuns; Proteção de dados e LGPD; Criptografia; Ciclo de vida do software e métodos ágeis; Testes e qualidade de software; DevOps e entrega contínua; MLOps: modelos de IA em produção; Governança e gestão de serviços de TI
+- **TI e Computação** (29): Pensamento computacional; Lógica proposicional; História da computação; Lógica digital e portas lógicas; Arquitetura de computadores; Variáveis, tipos e operadores; Estruturas de controle; Funções e modularização; Estruturas de dados; Algoritmos de busca e ordenação; Programação orientada a objetos; Armazenamento e sistemas de arquivos; Linha de comando e shell; Virtualização e contêineres; Redes e internet; Modelos de camadas: OSI e TCP/IP; Endereçamento IP e roteamento; Computação em nuvem; Sistemas distribuídos; Bancos de dados e SQL; Inteligência artificial e aprendizado de máquina; MLOps: modelos de IA em produção; Ameaças e ataques comuns; Proteção de dados e LGPD; Criptografia; Ciclo de vida do software e métodos ágeis; Testes e qualidade de software; DevOps e entrega contínua; Governança e gestão de serviços de TI
 - **Redação** (5): Estrutura do texto dissertativo-argumentativo; Coesão e coerência; Estratégias de argumentação; Proposta de intervenção; Redação do ENEM: competências
