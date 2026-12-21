@@ -139,6 +139,9 @@
 
   async function router() {
     await window.Eschool.data.ready;
+    // link antigo, de um tema ou matéria que mudou de id: vai para o endereço novo
+    const rotaNova = window.Eschool.migracao && window.Eschool.migracao.rotaNova(window.location.hash);
+    if (rotaNova) { window.location.replace(rotaNova); return; }
     const hash = window.location.hash.replace(/^#\/?/, '');
     const parts = hash.split('/').filter(Boolean).map(decodeURIComponent);
     // o Globo ocupa a tela toda, abaixo da barra do topo

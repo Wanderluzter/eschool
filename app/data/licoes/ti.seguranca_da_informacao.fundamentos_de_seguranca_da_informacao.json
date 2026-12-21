@@ -1,0 +1,282 @@
+{
+ "id": "ti.seguranca_da_informacao.fundamentos_de_seguranca_da_informacao",
+ "titulo": "Fundamentos de segurança da informação",
+ "resumo": "Segurança da informação é proteger dados e sistemas para que só as pessoas certas os vejam, para que não sejam alterados sem permissão e para que estejam disponíveis quando precisarmos. Os pilares, a diferença entre autenticação e autorização e um punhado de boas práticas resolvem a maior parte dos problemas do dia a dia.",
+ "fonte": "curada",
+ "secoes": [
+  {
+   "titulo": "Os três pilares: a tríade CID",
+   "conteudo": "Quase todo problema de segurança é a quebra de um destes três pilares, conhecidos pela sigla **CID** (em inglês, *CIA triad*):\n\n- **Confidencialidade**: só quem tem autorização acessa a informação. É quebrada quando um banco de dados vaza ou alguém lê a sua mensagem.\n- **Integridade**: a informação não é alterada sem autorização, e dá para perceber se foi. É quebrada quando alguém muda o valor de um boleto ou o conteúdo de um arquivo.\n- **Disponibilidade**: a informação e o sistema funcionam quando são necessários. É quebrada quando um site cai por um ataque de negação de serviço ou quando o ransomware sequestra os arquivos.\n\nMuitos autores somam a **autenticidade** (saber de quem veio a informação) e o **não repúdio** (o autor não pode negar o que fez, como numa assinatura digital)."
+  },
+  {
+   "titulo": "Ameaça, vulnerabilidade e risco",
+   "conteudo": "Três palavras que parecem sinônimos, mas não são:\n\n- **Vulnerabilidade**: uma fraqueza. Um sistema sem atualização, uma senha fraca, um funcionário sem treinamento.\n- **Ameaça**: algo ou alguém que pode explorar a fraqueza. Um criminoso, um malware, uma enchente no data center.\n- **Risco**: a chance de a ameaça explorar a vulnerabilidade, combinada com o impacto que isso causaria.\n\nSegurança não é eliminar todo risco, o que é impossível, mas **reduzi-lo a um nível aceitável** com controles proporcionais: proteger mais o que vale mais."
+  },
+  {
+   "titulo": "Autenticação e autorização",
+   "conteudo": "Duas etapas diferentes de todo acesso:\n\n1. **Autenticação**: provar **quem você é**. \"Sou a Ana\" e uma prova disso.\n2. **Autorização**: decidir **o que você pode fazer**, depois de saber quem você é. A Ana pode ler o relatório, mas não pode apagar.\n\nA prova da autenticação usa um ou mais **fatores**:\n- algo que você **sabe**: senha, PIN;\n- algo que você **tem**: celular com aplicativo de código, chave de segurança física;\n- algo que você **é**: digital, rosto.\n\nA **autenticação em dois fatores (2FA)** ou **multifator (MFA)** combina fatores de tipos diferentes. Mesmo que a senha vaze, o invasor ainda precisa do segundo fator. Senha mais pergunta secreta são dois itens do mesmo tipo (algo que você sabe), por isso não contam como dois fatores."
+  },
+  {
+   "titulo": "Princípios de defesa",
+   "conteudo": "- **Menor privilégio**: cada pessoa e cada programa recebe só o acesso de que precisa para o seu trabalho, e nada mais. Uma conta comprometida faz menos estrago.\n- **Defesa em profundidade**: várias camadas de proteção (firewall, antivírus, atualização, backup, treinamento), para que a falha de uma não derrube tudo.\n- **Segurança por padrão**: o sistema já vem na configuração mais segura, e quem quiser abrir mais precisa escolher isso.\n- **Registro e monitoramento**: guardar quem fez o quê e quando (logs) para detectar ataques e investigar incidentes.\n\nSegurança por obscuridade, isto é, confiar que ninguém vai descobrir como o sistema funciona, não é proteção suficiente sozinha."
+  },
+  {
+   "titulo": "Boas práticas que resolvem a maior parte dos casos",
+   "conteudo": "- **Senhas longas e únicas** para cada serviço, guardadas num **gerenciador de senhas**. Uma frase longa costuma ser mais forte e mais fácil de lembrar que uma senha curta cheia de símbolos.\n- **Ativar a autenticação em dois fatores** nos serviços importantes, de preferência por aplicativo ou chave física em vez de SMS.\n- **Atualizar** sistema operacional e aplicativos: boa parte dos ataques explora falhas já corrigidas.\n- **Backup** na regra **3-2-1**: 3 cópias, em 2 meios diferentes, sendo 1 fora do local (ou desconectada). É a melhor defesa contra ransomware e perda de disco.\n- **Desconfiar de urgência**: mensagens que pedem para clicar, pagar ou passar um código \"agora\" são o padrão do phishing e da engenharia social."
+  },
+  {
+   "titulo": "A pessoa como parte do sistema",
+   "conteudo": "Muitos incidentes começam por uma pessoa enganada, não por uma falha técnica: a **engenharia social** explora confiança, medo e pressa. Por isso empresas investem em **conscientização**, em processos (como confirmar por outro canal um pedido de transferência) e em políticas claras.\n\nNo Brasil, a **LGPD** (Lei nº 13.709/2018) obriga quem trata dados pessoais a adotar medidas de segurança e a comunicar incidentes relevantes à Autoridade Nacional de Proteção de Dados (ANPD) e aos titulares. Segurança da informação deixou de ser só um assunto técnico: é também uma obrigação legal."
+  }
+ ],
+ "conceitos": [
+  {
+   "termo": "confidencialidade",
+   "definicao": "Garantia de que só pessoas autorizadas acessam a informação."
+  },
+  {
+   "termo": "integridade",
+   "definicao": "Garantia de que a informação não é alterada sem autorização, ou de que a alteração é percebida."
+  },
+  {
+   "termo": "disponibilidade",
+   "definicao": "Garantia de que a informação e o sistema funcionam quando são necessários."
+  },
+  {
+   "termo": "autenticação",
+   "definicao": "Processo de provar a identidade de quem acessa, com um ou mais fatores."
+  },
+  {
+   "termo": "autorização",
+   "definicao": "Decisão sobre o que uma identidade já autenticada pode fazer."
+  },
+  {
+   "termo": "autenticação multifator",
+   "definicao": "Uso de fatores de tipos diferentes (algo que sabe, tem ou é) para provar a identidade."
+  },
+  {
+   "termo": "menor privilégio",
+   "definicao": "Princípio de dar a cada pessoa ou programa só o acesso de que precisa."
+  },
+  {
+   "termo": "vulnerabilidade",
+   "definicao": "Fraqueza que pode ser explorada por uma ameaça."
+  }
+ ],
+ "erros_comuns": [
+  "Confundir autenticação (quem é você) com autorização (o que você pode fazer).",
+  "Achar que senha mais pergunta secreta é autenticação em dois fatores; os dois são \"algo que você sabe\".",
+  "Pensar que segurança é só um problema técnico e esquecer as pessoas e os processos.",
+  "Achar que backup guardado no mesmo computador protege contra ransomware ou contra a perda do disco."
+ ],
+ "conexoes": [
+  "Ameaças e ataques comuns",
+  "Criptografia",
+  "Proteção de dados e LGPD",
+  "Sistemas operacionais: permissões",
+  "Filosofia: ética"
+ ],
+ "para_aprofundar": [
+  "Cartilha de Segurança para Internet, do CERT.br (cartilha.cert.br)",
+  "Norma ABNT NBR ISO/IEC 27001 (sistemas de gestão de segurança da informação)",
+  "Lei Geral de Proteção de Dados Pessoais (Lei nº 13.709/2018)"
+ ],
+ "questoes": [
+  {
+   "tipo": "multipla_escolha",
+   "enunciado": "Um criminoso altera o código de barras de um boleto enviado por e-mail. Qual pilar da segurança foi quebrado?",
+   "opcoes": [
+    "Confidencialidade",
+    "Integridade",
+    "Disponibilidade",
+    "Nenhum"
+   ],
+   "correta": 1,
+   "explicacao": "A informação foi alterada sem autorização: é quebra de integridade.",
+   "conceitos": [
+    "integridade"
+   ],
+   "bloom": "aplicar",
+   "dificuldade": 2
+  },
+  {
+   "tipo": "multipla_escolha",
+   "enunciado": "Um ataque deixa o site de uma loja fora do ar durante a Black Friday. Qual pilar foi atingido?",
+   "opcoes": [
+    "Confidencialidade",
+    "Integridade",
+    "Disponibilidade",
+    "Autenticidade"
+   ],
+   "correta": 2,
+   "explicacao": "O sistema deixou de funcionar quando era necessário: disponibilidade.",
+   "conceitos": [
+    "disponibilidade"
+   ],
+   "bloom": "aplicar",
+   "dificuldade": 1
+  },
+  {
+   "tipo": "verdadeiro_falso",
+   "enunciado": "Autenticação é decidir o que um usuário pode fazer no sistema.",
+   "resposta": false,
+   "explicacao": "Isso é autorização. Autenticação é provar quem o usuário é.",
+   "conceitos": [
+    "autenticação",
+    "autorização"
+   ],
+   "bloom": "compreender",
+   "dificuldade": 1
+  },
+  {
+   "tipo": "multipla_escolha",
+   "enunciado": "Qual combinação é, de fato, autenticação em dois fatores?",
+   "opcoes": [
+    "Senha e pergunta secreta",
+    "Senha e código gerado num aplicativo do celular",
+    "Duas senhas diferentes",
+    "Nome de usuário e senha"
+   ],
+   "correta": 1,
+   "explicacao": "Senha é algo que você sabe; o celular com o aplicativo é algo que você tem. Os demais pares são do mesmo tipo.",
+   "conceitos": [
+    "autenticação multifator"
+   ],
+   "bloom": "aplicar",
+   "dificuldade": 2
+  },
+  {
+   "tipo": "multipla_resposta",
+   "enunciado": "Marque as práticas que aplicam o princípio do menor privilégio.",
+   "opcoes": [
+    "Usar no dia a dia uma conta sem privilégio de administrador",
+    "Dar a todo estagiário acesso total ao banco de dados para agilizar",
+    "Liberar a um aplicativo só as permissões de que ele precisa",
+    "Retirar os acessos de quem mudou de função"
+   ],
+   "corretas": [
+    0,
+    2,
+    3
+   ],
+   "explicacao": "Acesso total para todos é o contrário do menor privilégio.",
+   "conceitos": [
+    "menor privilégio"
+   ],
+   "bloom": "aplicar",
+   "dificuldade": 2
+  },
+  {
+   "tipo": "verdadeiro_falso",
+   "enunciado": "Um backup guardado só numa pasta do mesmo computador protege bem contra ransomware.",
+   "resposta": false,
+   "explicacao": "O ransomware cifra também essa pasta. A regra 3-2-1 pede uma cópia fora do local ou desconectada.",
+   "conceitos": [
+    "disponibilidade"
+   ],
+   "bloom": "compreender",
+   "dificuldade": 2
+  },
+  {
+   "tipo": "multipla_escolha",
+   "enunciado": "Um sistema de RH roda sem atualizações há dois anos. Nesse cenário, o sistema desatualizado é:",
+   "opcoes": [
+    "Uma ameaça",
+    "Uma vulnerabilidade",
+    "Um risco aceitável por definição",
+    "Um controle de segurança"
+   ],
+   "correta": 1,
+   "explicacao": "É uma fraqueza que pode ser explorada. A ameaça seria quem a explora; o risco combina chance e impacto.",
+   "conceitos": [
+    "vulnerabilidade"
+   ],
+   "bloom": "analisar",
+   "dificuldade": 3
+  },
+  {
+   "tipo": "multipla_escolha",
+   "enunciado": "Uma empresa usa firewall, antivírus, atualizações, backup desconectado e treinamento da equipe. Qual princípio essa combinação aplica?",
+   "opcoes": [
+    "Segurança por obscuridade",
+    "Defesa em profundidade",
+    "Não repúdio",
+    "Menor privilégio"
+   ],
+   "correta": 1,
+   "explicacao": "Várias camadas, para que a falha de uma não derrube tudo.",
+   "conceitos": [
+    "vulnerabilidade"
+   ],
+   "bloom": "compreender",
+   "dificuldade": 3
+  },
+  {
+   "tipo": "resposta_curta",
+   "enunciado": "Qual pilar da segurança garante que só pessoas autorizadas acessem uma informação?",
+   "resposta_esperada": "confidencialidade",
+   "aceitas": [
+    "a confidencialidade",
+    "sigilo"
+   ],
+   "explicacao": "Confidencialidade é o C da tríade CID.",
+   "conceitos": [
+    "confidencialidade"
+   ],
+   "bloom": "lembrar",
+   "dificuldade": 1
+  },
+  {
+   "tipo": "dissertativa",
+   "enunciado": "Uma colega recebe uma mensagem que parece ser do diretor pedindo uma transferência urgente para um fornecedor novo. Explique por que isso pode ser engenharia social e que procedimentos protegem a empresa.",
+   "resposta_esperada": "O pedido junta autoridade (o diretor), urgência e algo fora do comum (fornecedor novo), que são sinais típicos de engenharia social. A colega não deve agir só pela mensagem: deve confirmar o pedido por outro canal já conhecido, como ligar para o número do diretor que já tem, e seguir o processo de aprovação da empresa, que deve exigir mais de uma pessoa para pagamentos a fornecedores novos ou mudanças de conta. Treinamento da equipe e autenticação em dois fatores no e-mail reduzem esse risco.",
+   "rubrica": [
+    {
+     "criterio": "Reconhece os sinais de engenharia social (autoridade, urgência, pedido incomum)",
+     "peso": 2
+    },
+    {
+     "criterio": "Propõe confirmar por outro canal já conhecido",
+     "peso": 2
+    },
+    {
+     "criterio": "Cita um controle de processo ou técnico (dupla aprovação, treinamento, 2FA)",
+     "peso": 1
+    }
+   ],
+   "explicacao": "A defesa contra engenharia social é processo e desconfiança da urgência.",
+   "conceitos": [
+    "autenticação",
+    "vulnerabilidade"
+   ],
+   "bloom": "avaliar",
+   "dificuldade": 4
+  },
+  {
+   "tipo": "dissertativa",
+   "enunciado": "Explique a diferença entre autenticação e autorização com um exemplo de um sistema que você usa.",
+   "resposta_esperada": "Autenticação é provar quem você é; autorização é o que você pode fazer depois de identificado. No aplicativo do banco, a autenticação é entrar com senha e o código do celular; a autorização decide que você vê só as suas contas e que uma transferência acima de certo valor precisa de confirmação extra.",
+   "rubrica": [
+    {
+     "criterio": "Define autenticação como prova de identidade",
+     "peso": 2
+    },
+    {
+     "criterio": "Define autorização como permissões depois da identificação",
+     "peso": 2
+    },
+    {
+     "criterio": "Dá um exemplo concreto que separa as duas etapas",
+     "peso": 1
+    }
+   ],
+   "explicacao": "Primeiro quem é, depois o que pode.",
+   "conceitos": [
+    "autenticação",
+    "autorização"
+   ],
+   "bloom": "compreender",
+   "dificuldade": 2
+  }
+ ]
+}

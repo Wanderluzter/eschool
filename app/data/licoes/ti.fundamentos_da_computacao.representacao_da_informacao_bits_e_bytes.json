@@ -1,0 +1,299 @@
+{
+ "id": "ti.fundamentos_da_computacao.representacao_da_informacao_bits_e_bytes",
+ "titulo": "Representação da informação: bits e bytes",
+ "resumo": "Tudo o que um computador guarda ou processa, de um número a uma foto, vira uma sequência de zeros e uns. Entender bits, bytes, o sistema binário, o hexadecimal e a codificação de caracteres explica por que um arquivo tem o tamanho que tem, por que o texto às vezes aparece com símbolos estranhos e por que um número pode estourar.",
+ "fonte": "curada",
+ "secoes": [
+  {
+   "titulo": "Por que zero e um",
+   "conteudo": "Um computador é feito de bilhões de **transistores**, chaves eletrônicas que ficam em um de dois estados: conduzindo ou não conduzindo corrente. Fica muito mais fácil e confiável distinguir dois níveis de tensão (alto e baixo) do que dez. Por isso a unidade básica de informação é o **bit** (*binary digit*), que vale **0** ou **1**.\n\nUm bit sozinho diz pouco: sim ou não, ligado ou desligado. Juntando bits, as possibilidades dobram a cada bit novo: com **n bits** dá para representar **2^n** valores diferentes.\n\n- 1 bit: 2 valores\n- 2 bits: 4 valores (00, 01, 10, 11)\n- 8 bits: 256 valores\n- 32 bits: cerca de 4,3 bilhões de valores"
+  },
+  {
+   "titulo": "O sistema binário",
+   "conteudo": "O sistema decimal é **posicional**: em 352, o 3 vale 3 centenas porque está na casa das centenas (10^2). O binário segue a mesma ideia, mas com **base 2**: cada casa vale uma potência de 2.\n\n**Do binário para o decimal**: some as potências de 2 das casas que têm 1.\n\n1011 (binário) = 1·8 + 0·4 + 1·2 + 1·1 = **11**\n\n**Do decimal para o binário**: divida por 2 sucessivamente e leia os restos de baixo para cima.\n\n13 ÷ 2 = 6, resto 1\n6 ÷ 2 = 3, resto 0\n3 ÷ 2 = 1, resto 1\n1 ÷ 2 = 0, resto 1\n\nLendo de baixo para cima: 13 = **1101**.\n\nUm atalho útil: o maior número que cabe em n bits (sem sinal) é **2^n - 1**. Em 8 bits, o maior é 255 (11111111)."
+  },
+  {
+   "titulo": "Bytes e as unidades de medida",
+   "conteudo": "Um **byte** é um grupo de **8 bits**, e é a menor quantidade que a memória costuma endereçar. Com 8 bits um byte guarda um valor de 0 a 255.\n\nPara quantidades maiores existem dois sistemas de prefixos, e a confusão entre eles é comum:\n\n- **Decimal (SI)**: 1 kB = 1.000 bytes, 1 MB = 1.000.000 bytes, 1 GB = 10^9 bytes. É o que os fabricantes de disco usam.\n- **Binário (IEC)**: 1 KiB = 1.024 bytes, 1 MiB = 1.024 KiB, 1 GiB = 1.024 MiB. É o que muitos sistemas operacionais mostram, às vezes ainda com o nome \"GB\".\n\nPor isso um disco vendido como \"1 TB\" (10^12 bytes) aparece no Windows como cerca de 931 \"GB\": o sistema está contando em GiB.\n\nOutra confusão: velocidade de internet se mede em **bits por segundo** (Mbps), e tamanho de arquivo em **bytes** (MB). Uma conexão de 100 Mbps baixa no máximo cerca de 12,5 MB por segundo (100 ÷ 8)."
+  },
+  {
+   "titulo": "Hexadecimal: o binário em forma curta",
+   "conteudo": "Escrever binário é longo e fácil de errar. O **hexadecimal** (base 16) usa os dígitos 0 a 9 e as letras **A a F** (A = 10, B = 11, ..., F = 15). Como 16 = 2^4, **cada dígito hexadecimal corresponde a exatamente 4 bits**, e um byte cabe em dois dígitos.\n\n- 1111 1111 (binário) = **FF** (hex) = 255\n- 0010 1010 (binário) = **2A** (hex) = 2·16 + 10 = 42\n\nVocê encontra hexadecimal em muitos lugares: cores na web (#FF0000 é vermelho puro: FF de vermelho, 00 de verde, 00 de azul), endereços de memória, endereços MAC de placas de rede e resumos de hash, como os identificadores de commit do Git."
+  },
+  {
+   "titulo": "Texto: codificação de caracteres",
+   "conteudo": "Para guardar texto, cada caractere recebe um número, e esse número é guardado em bits. A tabela que liga caracteres a números é a **codificação**.\n\n- **ASCII** (anos 1960): 128 caracteres em 7 bits. Tem letras sem acento, dígitos e sinais. A letra \"A\" é 65.\n- **Unicode**: um catálogo único com mais de 150 mil caracteres de quase todas as escritas do mundo, além de emojis. Cada caractere tem um número, o *code point* (por exemplo, U+00E9 para \"é\").\n- **UTF-8**: o jeito mais usado de gravar Unicode em bytes. Usa 1 byte para os caracteres do ASCII (por isso é compatível com ele) e 2 a 4 bytes para os demais. \"é\" ocupa 2 bytes; um emoji, 4.\n\nQuando um texto gravado numa codificação é lido em outra, aparecem símbolos trocados, como \"aÃ§Ã£o\" no lugar de \"ação\". É o UTF-8 sendo lido como se fosse Latin-1."
+  },
+  {
+   "titulo": "Números, imagens e sons também viram bits",
+   "conteudo": "- **Inteiros com sinal** costumam usar o **complemento de dois**: em 8 bits, vão de -128 a 127. Somar 1 a 127 num inteiro de 8 bits \"dá a volta\" e vira -128: é o **estouro** (*overflow*).\n- **Números com vírgula** usam o padrão **ponto flutuante** (IEEE 754), parecido com a notação científica. Muitos decimais não têm representação exata em binário, por isso em várias linguagens 0,1 + 0,2 dá 0,30000000000000004.\n- **Imagens** são grades de **pixels**; cada pixel costuma ter 3 bytes (vermelho, verde e azul, de 0 a 255). Uma foto de 1920 × 1080 sem compressão tem cerca de 6,2 MB.\n- **Sons** são amostras da onda medidas muitas vezes por segundo (44.100 vezes por segundo no CD), cada uma guardada como um número.\n\nA compressão (ZIP, JPEG, MP3) encontra padrões ou descarta detalhes pouco perceptíveis para guardar a mesma informação em menos bits."
+  }
+ ],
+ "conceitos": [
+  {
+   "termo": "bit",
+   "definicao": "A menor unidade de informação: vale 0 ou 1."
+  },
+  {
+   "termo": "byte",
+   "definicao": "Grupo de 8 bits; guarda um valor de 0 a 255 e é a unidade básica de memória e de tamanho de arquivo."
+  },
+  {
+   "termo": "sistema binário",
+   "definicao": "Sistema de numeração posicional de base 2, em que cada casa vale uma potência de 2."
+  },
+  {
+   "termo": "hexadecimal",
+   "definicao": "Sistema de base 16 (0 a 9 e A a F); cada dígito equivale a 4 bits, e um byte cabe em dois dígitos."
+  },
+  {
+   "termo": "codificação de caracteres",
+   "definicao": "Tabela que associa cada caractere a um número e diz como esse número é gravado em bytes."
+  },
+  {
+   "termo": "Unicode",
+   "definicao": "Padrão que dá um número único a cada caractere das escritas do mundo; o UTF-8 é a forma mais usada de gravá-lo."
+  },
+  {
+   "termo": "estouro",
+   "definicao": "Quando o resultado de uma conta não cabe no número de bits disponível e o valor dá a volta."
+  }
+ ],
+ "erros_comuns": [
+  "Achar que 1 kB é sempre 1.024 bytes: no SI são 1.000; 1.024 é o KiB.",
+  "Confundir Mbps (megabits por segundo) com MB/s (megabytes por segundo) e esperar que 100 Mbps baixe 100 MB por segundo.",
+  "Ler o binário da esquerda para a direita como se fosse decimal, esquecendo que cada casa vale uma potência de 2.",
+  "Achar que cada caractere ocupa sempre 1 byte: em UTF-8, letras acentuadas ocupam 2 bytes e emojis, 4."
+ ],
+ "conexoes": [
+  "Matemática: números naturais e potências",
+  "Lógica digital e portas lógicas",
+  "Armazenamento e sistemas de arquivos",
+  "Endereçamento IP e roteamento",
+  "Programação: variáveis, tipos e operadores"
+ ],
+ "para_aprofundar": [
+  "Petzold, C. Code: The Hidden Language of Computer Hardware and Software",
+  "Tanenbaum, A. S. Organização Estruturada de Computadores",
+  "Padrão Unicode (unicode.org)"
+ ],
+ "questoes": [
+  {
+   "tipo": "multipla_escolha",
+   "enunciado": "Qual é o valor decimal do número binário 1011?",
+   "opcoes": [
+    "3",
+    "11",
+    "13",
+    "1011"
+   ],
+   "correta": 1,
+   "explicacao": "1·8 + 0·4 + 1·2 + 1·1 = 11.",
+   "conceitos": [
+    "sistema binário"
+   ],
+   "bloom": "aplicar",
+   "dificuldade": 1
+  },
+  {
+   "tipo": "multipla_escolha",
+   "enunciado": "Quantos valores diferentes podem ser representados com 8 bits?",
+   "opcoes": [
+    "8",
+    "16",
+    "255",
+    "256"
+   ],
+   "correta": 3,
+   "explicacao": "2^8 = 256 valores, de 0 a 255. 255 é o maior valor, não a quantidade de valores.",
+   "conceitos": [
+    "bit",
+    "byte"
+   ],
+   "bloom": "compreender",
+   "dificuldade": 2
+  },
+  {
+   "tipo": "verdadeiro_falso",
+   "enunciado": "Uma conexão de internet de 100 Mbps baixa, no máximo, cerca de 100 megabytes por segundo.",
+   "resposta": false,
+   "explicacao": "Mbps são megabits por segundo. Dividindo por 8, são cerca de 12,5 megabytes por segundo.",
+   "conceitos": [
+    "bit",
+    "byte"
+   ],
+   "bloom": "compreender",
+   "dificuldade": 2
+  },
+  {
+   "tipo": "multipla_escolha",
+   "enunciado": "O número hexadecimal FF corresponde a qual valor decimal?",
+   "opcoes": [
+    "15",
+    "16",
+    "255",
+    "256"
+   ],
+   "correta": 2,
+   "explicacao": "F = 15, então FF = 15·16 + 15 = 255, que é 11111111 em binário.",
+   "conceitos": [
+    "hexadecimal"
+   ],
+   "bloom": "aplicar",
+   "dificuldade": 2
+  },
+  {
+   "tipo": "multipla_resposta",
+   "enunciado": "Marque as afirmações corretas sobre codificação de texto.",
+   "opcoes": [
+    "O UTF-8 usa 1 byte para os caracteres do ASCII",
+    "No UTF-8, todo caractere ocupa exatamente 2 bytes",
+    "O Unicode dá um número único a cada caractere",
+    "Texto gravado em UTF-8 e lido como Latin-1 pode aparecer com símbolos trocados"
+   ],
+   "corretas": [
+    0,
+    2,
+    3
+   ],
+   "explicacao": "O UTF-8 tem tamanho variável: 1 byte no ASCII, 2 a 4 bytes nos demais caracteres.",
+   "conceitos": [
+    "codificação de caracteres",
+    "Unicode"
+   ],
+   "bloom": "compreender",
+   "dificuldade": 3
+  },
+  {
+   "tipo": "verdadeiro_falso",
+   "enunciado": "Cada dígito hexadecimal corresponde a exatamente 4 bits.",
+   "resposta": true,
+   "explicacao": "16 = 2^4, por isso um dígito hexadecimal cobre as 16 combinações de 4 bits.",
+   "conceitos": [
+    "hexadecimal",
+    "bit"
+   ],
+   "bloom": "lembrar",
+   "dificuldade": 1
+  },
+  {
+   "tipo": "multipla_escolha",
+   "enunciado": "Um disco vendido como 1 TB aparece no sistema operacional como cerca de 931 GB. Por quê?",
+   "opcoes": [
+    "O sistema reserva 7% do disco para si",
+    "O fabricante conta em potências de 1.000 e o sistema em potências de 1.024",
+    "Parte do disco veio com defeito",
+    "O sistema de arquivos comprime o disco"
+   ],
+   "correta": 1,
+   "explicacao": "10^12 bytes divididos por 1.024^3 dão cerca de 931 GiB, que o sistema mostra como GB.",
+   "conceitos": [
+    "byte"
+   ],
+   "bloom": "analisar",
+   "dificuldade": 3
+  },
+  {
+   "tipo": "multipla_escolha",
+   "enunciado": "Um inteiro com sinal de 8 bits vale 127, o maior valor possível, e o programa soma 1. Em complemento de dois, o que acontece?",
+   "opcoes": [
+    "O valor vira 128",
+    "O valor vira -128",
+    "O valor continua 127",
+    "O computador desliga"
+   ],
+   "correta": 1,
+   "explicacao": "O resultado não cabe em 8 bits com sinal e dá a volta para o menor valor, -128: é o estouro.",
+   "conceitos": [
+    "estouro"
+   ],
+   "bloom": "aplicar",
+   "dificuldade": 4
+  },
+  {
+   "tipo": "resposta_curta",
+   "enunciado": "Escreva o número decimal 13 em binário.",
+   "resposta_esperada": "1101",
+   "aceitas": [
+    "1101 binário",
+    "0b1101",
+    "00001101"
+   ],
+   "explicacao": "13 = 8 + 4 + 1, ou seja, 1101.",
+   "conceitos": [
+    "sistema binário"
+   ],
+   "bloom": "aplicar",
+   "dificuldade": 2
+  },
+  {
+   "tipo": "resposta_curta",
+   "enunciado": "Quantos bits tem um byte?",
+   "resposta_esperada": "8",
+   "aceitas": [
+    "oito",
+    "8 bits",
+    "oito bits"
+   ],
+   "explicacao": "Um byte é um grupo de 8 bits.",
+   "conceitos": [
+    "byte"
+   ],
+   "bloom": "lembrar",
+   "dificuldade": 1
+  },
+  {
+   "tipo": "dissertativa",
+   "enunciado": "Explique para alguém que não é da área por que os computadores usam o sistema binário e como uma letra do teclado vira bits guardados na memória.",
+   "resposta_esperada": "Os circuitos do computador são feitos de transistores, que funcionam como chaves com dois estados (tensão alta ou baixa). É mais simples e confiável distinguir dois estados do que dez, por isso a informação é guardada em bits, 0 ou 1. Para guardar texto, uma codificação como o Unicode dá um número a cada caractere (o A é 65), e uma forma de gravação como o UTF-8 transforma esse número em um ou mais bytes, isto é, grupos de 8 bits que ficam na memória.",
+   "rubrica": [
+    {
+     "criterio": "Relaciona o binário aos dois estados dos circuitos eletrônicos",
+     "peso": 2
+    },
+    {
+     "criterio": "Explica que cada caractere recebe um número numa codificação",
+     "peso": 2
+    },
+    {
+     "criterio": "Diz que o número é gravado em bytes (grupos de 8 bits)",
+     "peso": 1
+    }
+   ],
+   "explicacao": "O ponto central é a cadeia caractere → número → bits.",
+   "conceitos": [
+    "bit",
+    "byte",
+    "codificação de caracteres"
+   ],
+   "bloom": "compreender",
+   "dificuldade": 3
+  },
+  {
+   "tipo": "dissertativa",
+   "enunciado": "Em várias linguagens de programação, 0,1 + 0,2 resulta em 0,30000000000000004. Explique por que isso acontece e como um programa de finanças pode evitar o problema.",
+   "resposta_esperada": "Números com vírgula são guardados em ponto flutuante binário. Assim como 1/3 não tem representação exata em decimal, 0,1 e 0,2 não têm representação exata em binário: são guardados como aproximações, e o erro aparece na soma. Um programa de finanças pode guardar os valores em centavos como inteiros, ou usar um tipo decimal de precisão exata, e arredondar só na hora de mostrar.",
+   "rubrica": [
+    {
+     "criterio": "Explica que 0,1 e 0,2 não têm representação exata em binário",
+     "peso": 2
+    },
+    {
+     "criterio": "Relaciona ao ponto flutuante e ao número limitado de bits",
+     "peso": 1
+    },
+    {
+     "criterio": "Propõe uma solução adequada (inteiros em centavos ou tipo decimal)",
+     "peso": 2
+    }
+   ],
+   "explicacao": "É uma limitação da representação, não um erro de conta do processador.",
+   "conceitos": [
+    "sistema binário",
+    "bit"
+   ],
+   "bloom": "avaliar",
+   "dificuldade": 5
+  }
+ ]
+}

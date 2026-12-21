@@ -38,7 +38,7 @@
   },
   {
    "de": "matematica.algebra.expressoes_algebricas",
-   "para": "programacao.programacao.variaveis_tipos_e_operadores",
+   "para": "ti.programacao.variaveis_tipos_e_operadores",
    "tipo": "base",
    "porque": "Variável e expressão em programação seguem a mesma ideia de variável e expressão da álgebra."
   },
@@ -68,7 +68,7 @@
   },
   {
    "de": "matematica.funcoes",
-   "para": "programacao.programacao.funcoes_e_modularizacao",
+   "para": "ti.programacao.funcoes_e_modularizacao",
    "tipo": "contexto",
    "porque": "A função da programação herda a ideia matemática de entrada que gera uma saída."
   },
@@ -92,7 +92,7 @@
   },
   {
    "de": "matematica.algebra.funcoes_exponencial_e_logaritmica",
-   "para": "programacao.programacao.algoritmos_de_busca_e_ordenacao",
+   "para": "ti.programacao.algoritmos_de_busca_e_ordenacao",
    "tipo": "base",
    "porque": "A busca binária leva um tempo proporcional a log n."
   },
@@ -128,7 +128,7 @@
   },
   {
    "de": "matematica.estatistica_e_probabilidade.estatistica_descritiva",
-   "para": "programacao.computacao.inteligencia_artificial_e_aprendizado_de_maquina",
+   "para": "ti.dados_e_inteligencia_artificial.inteligencia_artificial_e_aprendizado_de_maquina",
    "tipo": "base",
    "porque": "Aprendizado de máquina começa por descrever e resumir dados."
   },
@@ -140,7 +140,7 @@
   },
   {
    "de": "matematica.estatistica_e_probabilidade.probabilidade",
-   "para": "programacao.computacao.inteligencia_artificial_e_aprendizado_de_maquina",
+   "para": "ti.dados_e_inteligencia_artificial.inteligencia_artificial_e_aprendizado_de_maquina",
    "tipo": "base",
    "porque": "Modelos de aprendizado de máquina estimam probabilidades a partir de dados."
   },
@@ -158,7 +158,7 @@
   },
   {
    "de": "matematica.calculo.derivadas",
-   "para": "programacao.computacao.inteligencia_artificial_e_aprendizado_de_maquina",
+   "para": "ti.dados_e_inteligencia_artificial.inteligencia_artificial_e_aprendizado_de_maquina",
    "tipo": "aplicacao",
    "porque": "O treino de redes neurais ajusta pesos pelo gradiente, que é feito de derivadas."
   },
@@ -614,7 +614,7 @@
   },
   {
    "de": "historia.idade_contemporanea.entreguerras_e_segunda_guerra_mundial",
-   "para": "programacao.logica.pensamento_computacional",
+   "para": "ti.logica.pensamento_computacional",
    "tipo": "contexto",
    "porque": "A máquina de Turing (1936) e o esforço de guerra (como a quebra da Enigma) aceleraram os primeiros computadores."
   },
@@ -632,7 +632,7 @@
   },
   {
    "de": "historia.idade_contemporanea.guerra_fria",
-   "para": "programacao.computacao.redes_e_internet",
+   "para": "ti.redes_e_infraestrutura.redes_e_internet",
    "tipo": "contexto",
    "porque": "A ARPANET (1969), antecessora da internet, foi financiada pelo Departamento de Defesa dos EUA."
   },
@@ -746,7 +746,7 @@
   },
   {
    "de": "filosofia.introducao.logica_e_argumentacao",
-   "para": "programacao.logica.logica_proposicional",
+   "para": "ti.logica.logica_proposicional",
    "tipo": "base",
    "porque": "A lógica proposicional formaliza conectivos e validade de argumentos."
   },
@@ -782,7 +782,7 @@
   },
   {
    "de": "filosofia.etica_e_politica.etica",
-   "para": "programacao.computacao.inteligencia_artificial_e_aprendizado_de_maquina",
+   "para": "ti.dados_e_inteligencia_artificial.inteligencia_artificial_e_aprendizado_de_maquina",
    "tipo": "contexto",
    "porque": "Vieses e responsabilidade de algoritmos são questões éticas."
   },
@@ -919,34 +919,202 @@
    "porque": "O ganho real de um investimento é o rendimento descontada a inflação."
   },
   {
-   "de": "programacao.logica.logica_proposicional",
-   "para": "programacao.programacao.estruturas_de_controle",
+   "de": "ti.logica.logica_proposicional",
+   "para": "ti.programacao.estruturas_de_controle",
    "tipo": "base",
    "porque": "As condições de um if são proposições com E, OU e NÃO."
   },
   {
-   "de": "programacao.logica.pensamento_computacional",
-   "para": "programacao.programacao.variaveis_tipos_e_operadores",
+   "de": "ti.logica.pensamento_computacional",
+   "para": "ti.programacao.variaveis_tipos_e_operadores",
    "tipo": "base",
    "porque": "Decompor um problema em passos precede escrever o código."
   },
   {
-   "de": "programacao.programacao.estruturas_de_dados",
-   "para": "programacao.computacao.bancos_de_dados_e_sql",
+   "de": "ti.programacao.estruturas_de_dados",
+   "para": "ti.dados_e_inteligencia_artificial.bancos_de_dados_e_sql",
    "tipo": "base",
    "porque": "Tabelas e índices organizam dados como as estruturas de dados."
   },
   {
-   "de": "programacao.programacao.algoritmos_de_busca_e_ordenacao",
-   "para": "programacao.computacao.inteligencia_artificial_e_aprendizado_de_maquina",
+   "de": "ti.programacao.algoritmos_de_busca_e_ordenacao",
+   "para": "ti.dados_e_inteligencia_artificial.inteligencia_artificial_e_aprendizado_de_maquina",
    "tipo": "base",
    "porque": "Treinar modelos exige pensar em custo e complexidade de algoritmos."
   },
   {
-   "de": "programacao.computacao.inteligencia_artificial_e_aprendizado_de_maquina",
+   "de": "ti.dados_e_inteligencia_artificial.inteligencia_artificial_e_aprendizado_de_maquina",
    "para": "filosofia.contemporanea.filosofia_da_mente_e_da_tecnologia",
    "tipo": "contexto",
    "porque": "A IA reabre a pergunta: uma máquina pode pensar?"
+  },
+  {
+   "de": "ti.fundamentos_da_computacao.arquitetura_de_computadores",
+   "para": "ti.sistemas.sistemas_operacionais",
+   "tipo": "base",
+   "porque": "O sistema operacional administra o processador, a memória e os dispositivos descritos pela arquitetura."
+  },
+  {
+   "de": "ti.fundamentos_da_computacao.representacao_da_informacao_bits_e_bytes",
+   "para": "ti.sistemas.armazenamento_e_sistemas_de_arquivos",
+   "tipo": "base",
+   "porque": "Tamanho de arquivo, capacidade de disco e codificação de texto se medem em bits e bytes."
+  },
+  {
+   "de": "ti.fundamentos_da_computacao.representacao_da_informacao_bits_e_bytes",
+   "para": "ti.redes_e_infraestrutura.enderecamento_ip_e_roteamento",
+   "tipo": "base",
+   "porque": "Um endereço IPv4 tem 32 bits, e a máscara de sub-rede é uma conta em binário."
+  },
+  {
+   "de": "ti.sistemas.sistemas_operacionais",
+   "para": "ti.sistemas.virtualizacao_e_conteineres",
+   "tipo": "base",
+   "porque": "Máquinas virtuais e contêineres dividem os recursos que o sistema operacional controla."
+  },
+  {
+   "de": "ti.sistemas.virtualizacao_e_conteineres",
+   "para": "ti.redes_e_infraestrutura.computacao_em_nuvem",
+   "tipo": "base",
+   "porque": "A nuvem aluga máquinas virtuais e contêineres que rodam nos data centers do provedor."
+  },
+  {
+   "de": "ti.sistemas.linha_de_comando_e_shell",
+   "para": "ti.engenharia_de_software_e_gestao_de_ti.devops_e_entrega_continua",
+   "tipo": "base",
+   "porque": "Pipelines de entrega são sequências de comandos de shell automatizadas."
+  },
+  {
+   "de": "ti.sistemas.virtualizacao_e_conteineres",
+   "para": "ti.engenharia_de_software_e_gestao_de_ti.devops_e_entrega_continua",
+   "tipo": "aplicacao",
+   "porque": "O contêiner é o pacote que o pipeline de DevOps constrói, testa e implanta."
+  },
+  {
+   "de": "ti.redes_e_infraestrutura.modelos_de_camadas_osi_e_tcp_ip",
+   "para": "ti.seguranca_da_informacao.ameacas_e_ataques_comuns",
+   "tipo": "base",
+   "porque": "Saber em que camada um ataque age (rede, transporte, aplicação) ajuda a escolher a defesa."
+  },
+  {
+   "de": "ti.seguranca_da_informacao.fundamentos_de_seguranca_da_informacao",
+   "para": "ti.seguranca_da_informacao.criptografia",
+   "tipo": "base",
+   "porque": "A criptografia é a principal ferramenta para garantir confidencialidade e integridade."
+  },
+  {
+   "de": "ti.seguranca_da_informacao.criptografia",
+   "para": "ti.redes_e_infraestrutura.computacao_em_nuvem",
+   "tipo": "aplicacao",
+   "porque": "Dados na nuvem são protegidos com criptografia em trânsito (TLS) e em repouso."
+  },
+  {
+   "de": "ti.engenharia_de_software_e_gestao_de_ti.controle_de_versao_com_git",
+   "para": "ti.engenharia_de_software_e_gestao_de_ti.devops_e_entrega_continua",
+   "tipo": "base",
+   "porque": "Cada commit enviado ao repositório é o gatilho da integração contínua."
+  },
+  {
+   "de": "ti.redes_e_infraestrutura.computacao_em_nuvem",
+   "para": "ti.dados_e_inteligencia_artificial.mlops_modelos_de_ia_em_producao",
+   "tipo": "aplicacao",
+   "porque": "Modelos de IA costumam ser treinados e servidos em plataformas de nuvem."
+  },
+  {
+   "de": "matematica.numeros_naturais",
+   "para": "ti.fundamentos_da_computacao.representacao_da_informacao_bits_e_bytes",
+   "tipo": "base",
+   "porque": "O sistema binário é a mesma ideia do sistema decimal de numeração posicional, só que com base 2."
+  },
+  {
+   "de": "ti.logica.logica_proposicional",
+   "para": "ti.fundamentos_da_computacao.logica_digital_e_portas_logicas",
+   "tipo": "base",
+   "porque": "As portas lógicas são a tabela-verdade de E, OU e NÃO feita em circuito."
+  },
+  {
+   "de": "fisica.eletromagnetismo.circuitos_eletricos",
+   "para": "ti.fundamentos_da_computacao.logica_digital_e_portas_logicas",
+   "tipo": "base",
+   "porque": "Um bit no circuito é uma tensão alta ou baixa, e as portas são feitas de transistores."
+  },
+  {
+   "de": "fisica.fisica_moderna.introducao_a_fisica_quantica",
+   "para": "ti.fundamentos_da_computacao.arquitetura_de_computadores",
+   "tipo": "contexto",
+   "porque": "O transistor e os chips de silício nasceram da física quântica dos semicondutores."
+  },
+  {
+   "de": "historia.idade_contemporanea.entreguerras_e_segunda_guerra_mundial",
+   "para": "ti.fundamentos_da_computacao.historia_da_computacao",
+   "tipo": "contexto",
+   "porque": "A quebra da Enigma e os cálculos de artilharia aceleraram computadores como o Colossus e o ENIAC."
+  },
+  {
+   "de": "historia.idade_contemporanea.guerra_fria",
+   "para": "ti.redes_e_infraestrutura.modelos_de_camadas_osi_e_tcp_ip",
+   "tipo": "contexto",
+   "porque": "O TCP/IP foi criado para a ARPANET, rede financiada pela defesa dos EUA durante a Guerra Fria."
+  },
+  {
+   "de": "historia.revolucao_industrial",
+   "para": "ti.fundamentos_da_computacao.historia_da_computacao",
+   "tipo": "contexto",
+   "porque": "O tear de Jacquard, com cartões perfurados, inspirou a máquina analítica de Babbage no século XIX."
+  },
+  {
+   "de": "ti.programacao.variaveis_tipos_e_operadores",
+   "para": "ti.fundamentos_da_computacao.representacao_da_informacao_bits_e_bytes",
+   "tipo": "aplicacao",
+   "porque": "Cada tipo de dado de uma linguagem é um jeito de guardar bits na memória, e isso explica limites como o estouro de inteiros."
+  },
+  {
+   "de": "ti.programacao.funcoes_e_modularizacao",
+   "para": "ti.engenharia_de_software_e_gestao_de_ti.testes_e_qualidade_de_software",
+   "tipo": "base",
+   "porque": "Funções pequenas, com entrada e saída claras, são as mais fáceis de testar."
+  },
+  {
+   "de": "ti.dados_e_inteligencia_artificial.bancos_de_dados_e_sql",
+   "para": "ti.seguranca_da_informacao.protecao_de_dados_e_lgpd",
+   "tipo": "aplicacao",
+   "porque": "A LGPD diz o que pode ser guardado nas tabelas de dados pessoais, por quanto tempo e com que proteção."
+  },
+  {
+   "de": "matematica.divisibilidade",
+   "para": "ti.seguranca_da_informacao.criptografia",
+   "tipo": "base",
+   "porque": "O RSA depende de multiplicar dois números primos grandes e da dificuldade de fatorar o resultado."
+  },
+  {
+   "de": "matematica.estatistica_e_probabilidade.estatistica_descritiva",
+   "para": "ti.dados_e_inteligencia_artificial.mlops_modelos_de_ia_em_producao",
+   "tipo": "base",
+   "porque": "Detectar drift é comparar as estatísticas dos dados de hoje com as do treino."
+  },
+  {
+   "de": "ti.seguranca_da_informacao.protecao_de_dados_e_lgpd",
+   "para": "filosofia.etica_e_politica.etica",
+   "tipo": "contexto",
+   "porque": "Privacidade e uso de dados pessoais são questões éticas antes de serem técnicas."
+  },
+  {
+   "de": "ti.seguranca_da_informacao.ameacas_e_ataques_comuns",
+   "para": "sociologia.temas.midia_e_sociedade_em_rede",
+   "tipo": "contexto",
+   "porque": "Golpes de phishing e engenharia social exploram a confiança nas redes sociais e nas mensagens."
+  },
+  {
+   "de": "ti.redes_e_infraestrutura.computacao_em_nuvem",
+   "para": "geografia.geopolitica.globalizacao",
+   "tipo": "contexto",
+   "porque": "Os data centers e cabos submarinos são a infraestrutura física da globalização digital."
+  },
+  {
+   "de": "historia.idade_contemporanea.entreguerras_e_segunda_guerra_mundial",
+   "para": "ti.seguranca_da_informacao.criptografia",
+   "tipo": "contexto",
+   "porque": "A Enigma alemã e a sua quebra em Bletchley Park mostram o peso da criptografia na guerra."
   }
  ]
 }

@@ -2384,48 +2384,117 @@
    ]
   },
   {
-   "id": "programacao",
-   "nome": "Lógica e Programação",
-   "icone": "💻",
-   "cor": "#334155",
+   "id": "ti",
+   "nome": "TI e Computação",
+   "icone": "🖥️",
+   "cor": "#e11d48",
    "areas": [
     {
-     "id": "programacao.logica",
+     "id": "ti.logica",
      "nome": "Lógica",
      "temas": [
       {
-       "id": "programacao.logica.logica_proposicional",
-       "titulo": "Lógica proposicional",
-       "nivel": "Básico",
-       "pre_requisitos": [],
-       "conceitos": [
-        "proposição",
-        "conectivo",
-        "tabela-verdade"
-       ]
-      },
-      {
-       "id": "programacao.logica.pensamento_computacional",
+       "id": "ti.logica.pensamento_computacional",
        "titulo": "Pensamento computacional",
        "nivel": "Fundamentos",
-       "pre_requisitos": [
-        "programacao.logica.logica_proposicional"
-       ],
+       "pre_requisitos": [],
        "conceitos": [
         "decomposição",
         "padrão",
         "abstração",
         "algoritmo"
        ]
+      },
+      {
+       "id": "ti.logica.logica_proposicional",
+       "titulo": "Lógica proposicional",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "ti.logica.pensamento_computacional"
+       ],
+       "conceitos": [
+        "proposição",
+        "conectivo",
+        "tabela-verdade"
+       ]
       }
      ]
     },
     {
-     "id": "programacao.programacao",
+     "id": "ti.fundamentos_da_computacao",
+     "nome": "Fundamentos da Computação",
+     "temas": [
+      {
+       "id": "ti.fundamentos_da_computacao.historia_da_computacao",
+       "titulo": "História da computação",
+       "nivel": "Fundamentos",
+       "pre_requisitos": [],
+       "conceitos": [
+        "ábaco",
+        "máquina analítica",
+        "máquina de Turing",
+        "ENIAC",
+        "transistor",
+        "computador pessoal"
+       ]
+      },
+      {
+       "id": "ti.fundamentos_da_computacao.representacao_da_informacao_bits_e_bytes",
+       "titulo": "Representação da informação: bits e bytes",
+       "nivel": "Fundamentos",
+       "pre_requisitos": [
+        "ti.fundamentos_da_computacao.historia_da_computacao"
+       ],
+       "conceitos": [
+        "bit",
+        "byte",
+        "sistema binário",
+        "hexadecimal",
+        "codificação de caracteres",
+        "Unicode"
+       ],
+       "licao": true
+      },
+      {
+       "id": "ti.fundamentos_da_computacao.logica_digital_e_portas_logicas",
+       "titulo": "Lógica digital e portas lógicas",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "ti.fundamentos_da_computacao.representacao_da_informacao_bits_e_bytes"
+       ],
+       "conceitos": [
+        "porta lógica",
+        "AND",
+        "OR",
+        "NOT",
+        "álgebra booleana",
+        "circuito combinacional"
+       ]
+      },
+      {
+       "id": "ti.fundamentos_da_computacao.arquitetura_de_computadores",
+       "titulo": "Arquitetura de computadores",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "ti.fundamentos_da_computacao.logica_digital_e_portas_logicas"
+       ],
+       "conceitos": [
+        "processador",
+        "memória RAM",
+        "memória cache",
+        "barramento",
+        "arquitetura de von Neumann",
+        "ciclo de instrução"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ti.programacao",
      "nome": "Programação",
      "temas": [
       {
-       "id": "programacao.programacao.variaveis_tipos_e_operadores",
+       "id": "ti.programacao.variaveis_tipos_e_operadores",
        "titulo": "Variáveis, tipos e operadores",
        "nivel": "Básico",
        "pre_requisitos": [],
@@ -2436,11 +2505,11 @@
        ]
       },
       {
-       "id": "programacao.programacao.estruturas_de_controle",
+       "id": "ti.programacao.estruturas_de_controle",
        "titulo": "Estruturas de controle",
        "nivel": "Básico",
        "pre_requisitos": [
-        "programacao.programacao.variaveis_tipos_e_operadores"
+        "ti.programacao.variaveis_tipos_e_operadores"
        ],
        "conceitos": [
         "condicional",
@@ -2449,11 +2518,11 @@
        ]
       },
       {
-       "id": "programacao.programacao.funcoes_e_modularizacao",
+       "id": "ti.programacao.funcoes_e_modularizacao",
        "titulo": "Funções e modularização",
        "nivel": "Intermediário",
        "pre_requisitos": [
-        "programacao.programacao.estruturas_de_controle"
+        "ti.programacao.estruturas_de_controle"
        ],
        "conceitos": [
         "função",
@@ -2463,11 +2532,11 @@
        ]
       },
       {
-       "id": "programacao.programacao.estruturas_de_dados",
+       "id": "ti.programacao.estruturas_de_dados",
        "titulo": "Estruturas de dados",
        "nivel": "Intermediário",
        "pre_requisitos": [
-        "programacao.programacao.funcoes_e_modularizacao"
+        "ti.programacao.funcoes_e_modularizacao"
        ],
        "conceitos": [
         "lista",
@@ -2477,11 +2546,11 @@
        ]
       },
       {
-       "id": "programacao.programacao.algoritmos_de_busca_e_ordenacao",
+       "id": "ti.programacao.algoritmos_de_busca_e_ordenacao",
        "titulo": "Algoritmos de busca e ordenação",
        "nivel": "Avançado",
        "pre_requisitos": [
-        "programacao.programacao.estruturas_de_dados"
+        "ti.programacao.estruturas_de_dados"
        ],
        "conceitos": [
         "busca binária",
@@ -2490,11 +2559,11 @@
        ]
       },
       {
-       "id": "programacao.programacao.programacao_orientada_a_objetos",
+       "id": "ti.programacao.programacao_orientada_a_objetos",
        "titulo": "Programação orientada a objetos",
        "nivel": "Avançado",
        "pre_requisitos": [
-        "programacao.programacao.algoritmos_de_busca_e_ordenacao"
+        "ti.programacao.algoritmos_de_busca_e_ordenacao"
        ],
        "conceitos": [
         "classe",
@@ -2506,11 +2575,157 @@
      ]
     },
     {
-     "id": "programacao.computacao",
-     "nome": "Computação",
+     "id": "ti.sistemas",
+     "nome": "Sistemas",
      "temas": [
       {
-       "id": "programacao.computacao.bancos_de_dados_e_sql",
+       "id": "ti.sistemas.sistemas_operacionais",
+       "titulo": "Sistemas operacionais",
+       "nivel": "Básico",
+       "pre_requisitos": [],
+       "conceitos": [
+        "kernel",
+        "processo",
+        "thread",
+        "escalonamento",
+        "memória virtual",
+        "chamada de sistema"
+       ],
+       "licao": true
+      },
+      {
+       "id": "ti.sistemas.armazenamento_e_sistemas_de_arquivos",
+       "titulo": "Armazenamento e sistemas de arquivos",
+       "nivel": "Básico",
+       "pre_requisitos": [
+        "ti.sistemas.sistemas_operacionais"
+       ],
+       "conceitos": [
+        "arquivo",
+        "diretório",
+        "HD e SSD",
+        "partição",
+        "backup"
+       ]
+      },
+      {
+       "id": "ti.sistemas.linha_de_comando_e_shell",
+       "titulo": "Linha de comando e shell",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "ti.sistemas.armazenamento_e_sistemas_de_arquivos"
+       ],
+       "conceitos": [
+        "terminal",
+        "shell",
+        "comando",
+        "permissões de arquivo",
+        "script"
+       ]
+      },
+      {
+       "id": "ti.sistemas.virtualizacao_e_conteineres",
+       "titulo": "Virtualização e contêineres",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "ti.sistemas.linha_de_comando_e_shell"
+       ],
+       "conceitos": [
+        "máquina virtual",
+        "hipervisor",
+        "contêiner",
+        "Docker",
+        "imagem de contêiner"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ti.redes_e_infraestrutura",
+     "nome": "Redes e Infraestrutura",
+     "temas": [
+      {
+       "id": "ti.redes_e_infraestrutura.redes_e_internet",
+       "titulo": "Redes e internet",
+       "nivel": "Intermediário",
+       "pre_requisitos": [],
+       "conceitos": [
+        "protocolo",
+        "IP",
+        "HTTP",
+        "DNS"
+       ]
+      },
+      {
+       "id": "ti.redes_e_infraestrutura.modelos_de_camadas_osi_e_tcp_ip",
+       "titulo": "Modelos de camadas: OSI e TCP/IP",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "ti.redes_e_infraestrutura.redes_e_internet"
+       ],
+       "conceitos": [
+        "camada de rede",
+        "encapsulamento",
+        "TCP",
+        "UDP",
+        "porta de rede"
+       ]
+      },
+      {
+       "id": "ti.redes_e_infraestrutura.enderecamento_ip_e_roteamento",
+       "titulo": "Endereçamento IP e roteamento",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "ti.redes_e_infraestrutura.modelos_de_camadas_osi_e_tcp_ip"
+       ],
+       "conceitos": [
+        "endereço IPv4",
+        "IPv6",
+        "máscara de sub-rede",
+        "roteador",
+        "NAT",
+        "DHCP"
+       ]
+      },
+      {
+       "id": "ti.redes_e_infraestrutura.computacao_em_nuvem",
+       "titulo": "Computação em nuvem",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "ti.redes_e_infraestrutura.enderecamento_ip_e_roteamento"
+       ],
+       "conceitos": [
+        "IaaS",
+        "PaaS",
+        "SaaS",
+        "elasticidade",
+        "data center",
+        "região de nuvem"
+       ]
+      },
+      {
+       "id": "ti.redes_e_infraestrutura.sistemas_distribuidos",
+       "titulo": "Sistemas distribuídos",
+       "nivel": "Especialista/Aplicado",
+       "pre_requisitos": [
+        "ti.redes_e_infraestrutura.computacao_em_nuvem"
+       ],
+       "conceitos": [
+        "escalabilidade",
+        "replicação",
+        "consistência",
+        "teorema CAP",
+        "balanceamento de carga"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ti.dados_e_inteligencia_artificial",
+     "nome": "Dados e Inteligência Artificial",
+     "temas": [
+      {
+       "id": "ti.dados_e_inteligencia_artificial.bancos_de_dados_e_sql",
        "titulo": "Bancos de dados e SQL",
        "nivel": "Avançado",
        "pre_requisitos": [],
@@ -2522,31 +2737,177 @@
        ]
       },
       {
-       "id": "programacao.computacao.redes_e_internet",
-       "titulo": "Redes e internet",
-       "nivel": "Intermediário",
-       "pre_requisitos": [
-        "programacao.computacao.bancos_de_dados_e_sql"
-       ],
-       "conceitos": [
-        "protocolo",
-        "IP",
-        "HTTP",
-        "DNS"
-       ]
-      },
-      {
-       "id": "programacao.computacao.inteligencia_artificial_e_aprendizado_de_maquina",
+       "id": "ti.dados_e_inteligencia_artificial.inteligencia_artificial_e_aprendizado_de_maquina",
        "titulo": "Inteligência artificial e aprendizado de máquina",
        "nivel": "Especialista/Aplicado",
        "pre_requisitos": [
-        "programacao.computacao.redes_e_internet"
+        "ti.dados_e_inteligencia_artificial.bancos_de_dados_e_sql"
        ],
        "conceitos": [
         "modelo",
         "treino",
         "dados",
         "generalização"
+       ]
+      },
+      {
+       "id": "ti.dados_e_inteligencia_artificial.mlops_modelos_de_ia_em_producao",
+       "titulo": "MLOps: modelos de IA em produção",
+       "nivel": "Especialista/Aplicado",
+       "pre_requisitos": [
+        "ti.dados_e_inteligencia_artificial.inteligencia_artificial_e_aprendizado_de_maquina"
+       ],
+       "conceitos": [
+        "ciclo de vida de modelo",
+        "registro de modelos",
+        "implantação de modelo",
+        "drift",
+        "monitoramento de modelo"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ti.seguranca_da_informacao",
+     "nome": "Segurança da Informação",
+     "temas": [
+      {
+       "id": "ti.seguranca_da_informacao.fundamentos_de_seguranca_da_informacao",
+       "titulo": "Fundamentos de segurança da informação",
+       "nivel": "Básico",
+       "pre_requisitos": [],
+       "conceitos": [
+        "confidencialidade",
+        "integridade",
+        "disponibilidade",
+        "autenticação",
+        "autorização"
+       ],
+       "licao": true
+      },
+      {
+       "id": "ti.seguranca_da_informacao.ameacas_e_ataques_comuns",
+       "titulo": "Ameaças e ataques comuns",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "ti.seguranca_da_informacao.fundamentos_de_seguranca_da_informacao"
+       ],
+       "conceitos": [
+        "phishing",
+        "malware",
+        "ransomware",
+        "engenharia social",
+        "vulnerabilidade"
+       ]
+      },
+      {
+       "id": "ti.seguranca_da_informacao.protecao_de_dados_e_lgpd",
+       "titulo": "Proteção de dados e LGPD",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "ti.seguranca_da_informacao.ameacas_e_ataques_comuns"
+       ],
+       "conceitos": [
+        "dado pessoal",
+        "dado pessoal sensível",
+        "consentimento",
+        "LGPD",
+        "privacidade desde a concepção"
+       ]
+      },
+      {
+       "id": "ti.seguranca_da_informacao.criptografia",
+       "titulo": "Criptografia",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "ti.seguranca_da_informacao.protecao_de_dados_e_lgpd"
+       ],
+       "conceitos": [
+        "criptografia simétrica",
+        "criptografia assimétrica",
+        "função hash",
+        "assinatura digital",
+        "certificado digital"
+       ]
+      }
+     ]
+    },
+    {
+     "id": "ti.engenharia_de_software_e_gestao_de_ti",
+     "nome": "Engenharia de Software e Gestão de TI",
+     "temas": [
+      {
+       "id": "ti.engenharia_de_software_e_gestao_de_ti.ciclo_de_vida_do_software_e_metodos_ageis",
+       "titulo": "Ciclo de vida do software e métodos ágeis",
+       "nivel": "Intermediário",
+       "pre_requisitos": [],
+       "conceitos": [
+        "requisito",
+        "ciclo de vida do software",
+        "Scrum",
+        "Kanban",
+        "sprint"
+       ]
+      },
+      {
+       "id": "ti.engenharia_de_software_e_gestao_de_ti.controle_de_versao_com_git",
+       "titulo": "Controle de versão com Git",
+       "nivel": "Intermediário",
+       "pre_requisitos": [
+        "ti.engenharia_de_software_e_gestao_de_ti.ciclo_de_vida_do_software_e_metodos_ageis"
+       ],
+       "conceitos": [
+        "repositório",
+        "commit",
+        "branch",
+        "merge",
+        "pull request"
+       ],
+       "licao": true
+      },
+      {
+       "id": "ti.engenharia_de_software_e_gestao_de_ti.testes_e_qualidade_de_software",
+       "titulo": "Testes e qualidade de software",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "ti.engenharia_de_software_e_gestao_de_ti.controle_de_versao_com_git"
+       ],
+       "conceitos": [
+        "teste unitário",
+        "teste de integração",
+        "cobertura de testes",
+        "depuração",
+        "refatoração"
+       ]
+      },
+      {
+       "id": "ti.engenharia_de_software_e_gestao_de_ti.devops_e_entrega_continua",
+       "titulo": "DevOps e entrega contínua",
+       "nivel": "Avançado",
+       "pre_requisitos": [
+        "ti.engenharia_de_software_e_gestao_de_ti.testes_e_qualidade_de_software"
+       ],
+       "conceitos": [
+        "integração contínua",
+        "entrega contínua",
+        "pipeline",
+        "infraestrutura como código",
+        "monitoramento"
+       ]
+      },
+      {
+       "id": "ti.engenharia_de_software_e_gestao_de_ti.governanca_e_gestao_de_servicos_de_ti",
+       "titulo": "Governança e gestão de serviços de TI",
+       "nivel": "Especialista/Aplicado",
+       "pre_requisitos": [
+        "ti.engenharia_de_software_e_gestao_de_ti.devops_e_entrega_continua"
+       ],
+       "conceitos": [
+        "ITIL",
+        "acordo de nível de serviço",
+        "gestão de incidentes",
+        "gestão de mudanças",
+        "COBIT"
        ]
       }
      ]
