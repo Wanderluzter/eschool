@@ -9,6 +9,7 @@ const N = require('../app/js/globo/nomes.js');
 const S = require('../app/js/globo/solar.js');
 const O = require('../app/js/globo/oceanos.js');
 const P = require('../app/js/globo/paleo.js');
+const Lg = require('../app/js/globo/ligacoes.js');
 
 // d3-geo (UMD que procura o d3-array no escopo global): carregado num contexto próprio
 const d3 = (() => {
@@ -233,6 +234,68 @@ teste('deriva: um ponto de hoje anda com a sua placa e diz desde quando existe n
   const antes = pal.pontoDeHojeEm(recife, 250);
   assert.ok(d3.geoDistance(antes.posicao, recife) * 6371 > 2000, 'na Pangeia estava longe de onde está hoje');
   assert.strictEqual(pal.pontoDeHojeEm([-30, 0], 100), null, 'no meio do Atlântico não há terra');
+});
+
+teste('ligações: dados válidos, ligados a eventos que existem, com tipos, cores e continentes conhecidos', () => {
+  const bruto = lerJSON('ligacoes.json');
+  const eventos = new Set(lerJSON('eventos.json').eventos.map(e => e.t));
+  const continentes = new Set([...lerJSON('eras.json').continentes, 'Antártida']);
+  const ids = new Set();
+  assert.ok(bruto.ligacoes.length >= 30);
+  for (const [k, ti] of Object.entries(bruto.tipos)) assert.match(ti.cor, /^#[0-9a-f]{6}$/i, `cor de ${k}`);
+  for (const l of bruto.ligacoes) {
+    assert.ok(l.id && !ids.has(l.id), `id único: ${l.id}`); ids.add(l.id);
+    assert.ok(bruto.tipos[l.k], `tipo de ${l.id}`);
+    assert.ok(l.t && l.d && l.d.length > 60, `texto de ${l.id}`);
+    assert.ok(Number.isInteger(l.de) && Number.isInteger(l.ate) && l.de <= l.ate && l.ate <= T.ANO_MAX, `datas de ${l.id}`);
+    assert.ok(l.c.length && l.c.every(c => continentes.has(c)), `continentes de ${l.id}`);
+    for (const t of l.ev || []) assert.ok(eventos.has(t), `evento "${t}" de ${l.id} existe`);
+    assert.ok(l.trechos.length && l.trechos.every(tr => tr.length >= 2), `trechos de ${l.id}`);
+    for (const tr of l.trechos) for (const p of tr) {
+      assert.ok(Math.abs(p[0]) <= 180 && Math.abs(p[1]) <= 90, `coordenada de ${l.id}`);
+      assert.ok(p.length === 2 || (p.length === 3 && typeof p[2] === 'string'), `ponto de ${l.id}`);
+    }
+    if (l.foco) assert.ok(Math.abs(l.foco[0]) <= 180 && Math.abs(l.foco[1]) <= 90);
+    // padrões do clima (correntes e ventos) só nos últimos 2 milhões de anos: antes disso o globo mostra a deriva
+    if (bruto.tipos[l.k].padrao) assert.ok(l.de >= -2000000, `${l.id} não entra no tempo da deriva`);
+    else assert.ok(l.i, `ícone de ${l.id}`);
+  }
+});
+
+teste('ligações: trajetos amostrados pelo globo, ponto a uma fração do caminho e o que vale em cada ano', () => {
+  const L = Lg.criar(lerJSON('ligacoes.json'), { geoDistance: d3.geoDistance, geoInterpolate: d3.geoInterpolate });
+  const colombo = L.porId('colombo');
+  const am = colombo.amostras[0];
+  assert.ok(d3.geoDistance(L.pontoEm(am, 0), [-6.9, 37.2]) < 1e-9, 'começo do trecho');
+  const fim = L.pontoEm(am, 1);
+  assert.ok(d3.geoDistance(fim, [-72.2, 19.7]) < 1e-6, 'fim do trecho');
+  // pontos seguidos ficam a no máximo o passo de amostragem
+  for (const l of L.lista) for (const a of l.amostras) for (let i = 1; i < a.pontos.length; i++)
+    assert.ok(d3.geoDistance(a.pontos[i - 1], a.pontos[i]) <= (Lg.PASSO_GRAUS + 0.01) * Math.PI / 180, `passo de ${l.id}`);
+  // meio do caminho: a meia distância do começo e do fim
+  const meio = L.pontoEm(am, 0.5);
+  const atePara = p => { let d = 0; for (let i = 1; i < am.pontos.length; i++) d += d3.geoDistance(am.pontos[i - 1], am.pontos[i]); return d; };
+  assert.ok(atePara() > 0 && Math.abs(am.total - atePara()) < 1e-9);
+  assert.ok(d3.geoDistance(meio, am.pontos[0]) > 0.3 && d3.geoDistance(meio, fim) > 0.3);
+  // Magalhães e Elcano cruzam a linha de data pelo caminho curto: a viagem real teve perto de 70 mil km
+  const km = l => l.amostras.reduce((s, a) => s + a.total, 0) * 6371;
+  const mag = km(L.porId('magalhaes'));
+  assert.ok(mag > 45000 && mag < 75000, `volta ao mundo com ${Math.round(mag)} km`);
+  assert.ok(km(L.porId('dia-d')) < 300, 'o Canal da Mancha é curto');
+  // no ano 1500: Cabral acontece, a Rota da Seda aparece por perto e o Katrina não aparece
+  const em1500 = L.noAno(1500, T.janela(1500));
+  const pega = id => em1500.find(x => x.lig.id === id);
+  assert.ok(pega('cabral').ativa, 'Cabral acontece em 1500');
+  assert.ok(pega('seda') && !pega('seda').ativa, 'a Rota da Seda (até 1453) aparece perto, mais apagada');
+  assert.ok(!pega('katrina') && !em1500.some(x => x.lig.padrao), 'correntes só quando pedidas');
+  assert.ok(em1500[0].ativa, 'as que acontecem no ano vêm primeiro');
+  const comPadroes = L.noAno(1500, T.janela(1500), { padroes: true, historicas: false });
+  assert.ok(comPadroes.length && comPadroes.every(x => x.lig.padrao));
+  const soOceania = L.noAno(1500, T.janela(1500), { continente: 'Oceania' });
+  assert.ok(soOceania.every(x => x.lig.c.includes('Oceania')));
+  // evento ligado ao trajeto
+  assert.deepStrictEqual(L.porEvento('Peste Negra').map(l => l.id), ['peste']);
+  assert.ok(colombo.paradas.some(p => p.nome === 'Canárias'));
 });
 
 console.log(`\n${ok} testes passaram`);

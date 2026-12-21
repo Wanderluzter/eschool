@@ -8,6 +8,8 @@
   const LS_IA = 'eschool.globo.ia';
   const LS_ANO = 'eschool.globo.ano';
   const LS_OCEANOS = 'eschool.globo.oceanos';
+  const LS_LIGACOES = 'eschool.globo.ligacoes';
+  const LS_CORRENTES = 'eschool.globo.correntes';
   const RAIO_TERRA_KM = 6371;
 
   let nomes = { nome: n => String(n || '').replace(/^\((.*)\)$/, '$1'), paisPt: p => (p && p.name) || '' };
@@ -22,7 +24,8 @@
         json('data/historia/land-110m.json'), json('data/historia/countries-110m.json'),
         json('data/historia/oceanos-continentes.json'), json('data/historia/paises-dados.json'), json('data/historia/sistema-solar.json'),
         json('data/historia/paleo-merdith2021.json').catch(() => null),
-      ]).then(([fronteiras, eras, eventos, land, paises, oc, paisesDados, solar, paleoDados]) => {
+        json('data/historia/ligacoes.json').catch(() => null),
+      ]).then(([fronteiras, eras, eventos, land, paises, oc, paisesDados, solar, paleoDados, ligacoesDados]) => {
         const topojson = window.topojson;
         const acervo = E().globoFronteiras.criar(fronteiras, topojson);
         const terra = topojson.feature(land, land.objects.land);
@@ -40,8 +43,9 @@
         nomes = E().globoNomes.criar(lista, regioes);
         const d3 = window.d3;
         const paleo = paleoDados ? E().globoPaleo.criar(paleoDados, { geoArea: d3.geoArea, geoContains: d3.geoContains }) : null;
+        const ligacoes = ligacoesDados && E().globoLigacoes ? E().globoLigacoes.criar(ligacoesDados, { geoDistance: d3.geoDistance, geoInterpolate: d3.geoInterpolate }) : null;
         return {
-          paleo, regioesOceanos: E().globoOceanos.regioes(2),
+          paleo, ligacoes, regioesOceanos: E().globoOceanos.regioes(2),
           acervo, eras, eventos: eventos.eventos, terra, paisesGeo, oceanos: oc.oceanos, continentes: oc.continentes,
           corpos: solar.corpos, notaSolar: solar.nota,
         };
@@ -94,6 +98,9 @@
       faixa: null,   // trecho da linha do tempo do ponto escolhido ({ id, rotulo, de, ate }), ou null para a história toda
       maMostrado: null, // milhões de anos atrás que os continentes estão mostrando (anima até o ano escolhido)
       girando: false, oceanos: localStorage.getItem(LS_OCEANOS) !== '0',
+      // ligações e trajetos (rotas, viagens, migrações, clima) e, à parte, as correntes e os ventos
+      ligacoes: localStorage.getItem(LS_LIGACOES) !== '0', correntes: localStorage.getItem(LS_CORRENTES) === '1',
+      ligacoesJanela: [], hoverLigacao: null,
       // sistema solar
       data: new Date(), velocidade: 7, solarAz: -30, solarElev: 55, solarZoom: 1, tocandoSolar: true, hoverCorpo: null,
     };
@@ -181,14 +188,19 @@
     const projecao = d3.geoOrthographic().clipAngle(90).precision(0.6);
     const caminho = d3.geoPath(projecao, ctx);
     const graticula = d3.geoGraticule10();
-    let largura = 0, altura = 0, raioBase = 0, centroX = 0, centroY = 0, estrelas = [], largo = true;
+    let largura = 0, altura = 0, raioBase = 0, centroX = 0, centroY = 0, estrelas = [], largo = true, dprAtual = 1;
+    // cópia do globo sem as ligações: os quadros da animação das ligações só redesenham a camada de cima
+    const base = document.createElement('canvas');
+    const bctx = base.getContext('2d');
 
     // filtros de continente (e oceanos)
     function renderFiltros() {
       view.querySelector('#globo-filtros').innerHTML = `
         <button class="chip ${!estado.continente ? 'chip-active' : ''}" data-filtro="">Todos</button>
         ${CONTINENTES.map(c => `<button class="chip ${estado.continente === c ? 'chip-active' : ''}" data-filtro="${esc(c)}">${esc(c)}</button>`).join('')}
-        <button class="chip globo-chip-oceanos ${estado.oceanos ? 'chip-active' : ''}" data-oceanos title="Mostrar os nomes dos oceanos">🌊 Oceanos</button>`;
+        <button class="chip globo-chip-oceanos ${estado.oceanos ? 'chip-active' : ''}" data-oceanos title="Mostrar os nomes dos oceanos">🌊 Oceanos</button>
+        ${dados.ligacoes ? `<button class="chip globo-chip-camada ${estado.ligacoes ? 'chip-active' : ''}" data-camada="ligacoes" aria-pressed="${estado.ligacoes}" title="Mostrar rotas, viagens, migrações, guerras, difusões e fenômenos do clima perto desta data">↗ Ligações</button>
+        <button class="chip globo-chip-camada ${estado.correntes ? 'chip-active' : ''}" data-camada="correntes" aria-pressed="${estado.correntes}" title="Mostrar as grandes correntes oceânicas e os ventos constantes (nos últimos 2 milhões de anos)">🌀 Correntes e ventos</button>` : ''}`;
     }
 
     function medir() {
@@ -202,6 +214,8 @@
       canvas.width = Math.round(largura * dpr); canvas.height = Math.round(altura * dpr);
       canvas.style.width = largura + 'px'; canvas.style.height = altura + 'px';
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      dprAtual = dpr;
+      base.width = canvas.width; base.height = canvas.height;
       // área livre: à esquerda do painel de texto, entre o topo e a linha do tempo
       const larguraLivre = largo ? largura - 400 : largura;
       const topo = largo ? 96 : 110;
@@ -230,10 +244,24 @@
       pedidoDesenho = true;
       requestAnimationFrame(() => { pedidoDesenho = false; desenhar(); });
     }
+    let ultimoDesenho = 0;
     function desenhar() {
       if (!vivo()) return;
       desenharFundo();
-      if (estado.modo === 'solar') desenharSolar(); else desenharTerra();
+      if (estado.modo === 'solar') return desenharSolar();
+      desenharTerra();
+      bctx.setTransform(1, 0, 0, 1, 0, 0); bctx.clearRect(0, 0, base.width, base.height); bctx.drawImage(canvas, 0, 0);
+      const agora = performance.now();
+      desenharLigacoes(agora);
+      desenharTerraTopo();
+      ultimoDesenho = agora;
+      animarLigacoes();
+    }
+    /** Quadro da animação das ligações: o globo guardado mais a camada de cima, sem refazer o mapa. */
+    function redesenharCamada(agora) {
+      ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.drawImage(base, 0, 0); ctx.setTransform(dprAtual, 0, 0, dprAtual, 0, 0);
+      desenharLigacoes(agora);
+      desenharTerraTopo();
     }
 
     // ---------- Terra ----------
@@ -326,7 +354,11 @@
         }
       }
       if (estado.ativas.length) desenharRotulos(centro);
+    }
 
+    /** O que fica por cima de tudo: os pontos dos eventos, o ponto escolhido e a borda do globo. */
+    function desenharTerraTopo() {
+      const centro = [-estado.rot[0], -estado.rot[1]];
       for (const ev of estado.eventosJanela) {
         if (ev.la == null || !eventoVisivel(ev)) continue;
         const pos = posEvento(ev);
@@ -369,6 +401,214 @@
         ctx.setLineDash([3, 3]); ctx.strokeStyle = `rgba(255,255,255,${0.45 * k})`; ctx.lineWidth = 0.8; ctx.stroke(); ctx.setLineDash([]);
       }
     }
+
+    // ---------- ligações e trajetos (rotas, viagens, migrações, clima, correntes e ventos) ----------
+    // Cada ligação é um traço com casca escura (para aparecer no mar e na terra), seta no fim de cada
+    // trecho e um ícone. As que acontecem no ano mostrado ganham movimento discreto: um ponto que anda
+    // pelo trajeto, o traço das correntes correndo no sentido da água, o furacão andando pela trilha e
+    // um pulso no lugar de origem. Com "menos movimento" ligado no aparelho, fica tudo parado.
+    const CASCA = 'rgba(8,13,28,0.62)';
+    const TRACOS = { migracao: [1, 6], 'corrente-quente': [9, 6], 'corrente-fria': [9, 6], vento: [3, 7] };
+    let telaLigacoes = []; // onde cada ligação ficou na tela, para o hover e o clique
+    function atualizarLigacoes() {
+      estado.ligacoesJanela = dados.ligacoes
+        ? dados.ligacoes.noAno(estado.ano, T.janela(estado.ano), { padroes: estado.correntes, historicas: estado.ligacoes, continente: estado.continente })
+        : [];
+    }
+    /** Ligações em destaque: a escolhida, ou as ligadas ao evento escolhido. */
+    function ligacoesFoco() {
+      const sel = estado.selecao;
+      if (!sel || !dados.ligacoes) return [];
+      if (sel.tipo === 'ligacao') return [sel.lig];
+      if (sel.tipo === 'evento') return dados.ligacoes.porEvento(sel.ev.t);
+      return [];
+    }
+    function ligacoesParaDesenhar() {
+      // no tempo profundo os continentes estavam em outro lugar: os trajetos de hoje não fazem sentido
+      if (!dados.ligacoes || estado.modo !== 'terra' || pesoPaleo(maAtual()) > 0) return [];
+      const lista = estado.ligacoesJanela.slice();
+      for (const l of ligacoesFoco()) if (!lista.some(x => x.lig === l)) lista.push({ lig: l, ativa: estado.ano >= l.de && estado.ano <= l.ate });
+      return lista;
+    }
+    function seta(x, y, ang, tam, corSeta) {
+      ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+      ctx.beginPath(); ctx.moveTo(tam * 0.55, 0); ctx.lineTo(-tam * 0.6, tam * 0.55); ctx.lineTo(-tam * 0.3, 0); ctx.lineTo(-tam * 0.6, -tam * 0.55); ctx.closePath();
+      ctx.setLineDash([]); ctx.lineWidth = 2.2; ctx.strokeStyle = CASCA; ctx.stroke();
+      ctx.fillStyle = corSeta; ctx.fill();
+      ctx.restore();
+    }
+    function emojiEm(x, y, emoji, corBorda, raio = 11, giro = 0) {
+      ctx.save();
+      ctx.beginPath(); ctx.arc(x, y, raio, 0, 2 * Math.PI);
+      ctx.fillStyle = 'rgba(8,13,28,0.78)'; ctx.fill();
+      ctx.setLineDash([]); ctx.lineWidth = 1.5; ctx.strokeStyle = corBorda; ctx.stroke();
+      ctx.translate(x, y); if (giro) ctx.rotate(giro);
+      ctx.font = `${Math.round(raio * 1.15)}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.globalAlpha = Math.min(1, ctx.globalAlpha + 0.2);
+      ctx.fillText(emoji, 0, 1);
+      ctx.restore();
+    }
+    function desenharLigacoes(agora) {
+      telaLigacoes = [];
+      const itens = ligacoesParaDesenhar();
+      if (!itens.length) return;
+      const L = dados.ligacoes;
+      const centro = [-estado.rot[0], -estado.rot[1]];
+      const ve = p => d3.geoDistance(p, centro) < Math.PI / 2 - 0.03;
+      const foco = ligacoesFoco();
+      const anim = !reduzirMovimento;
+      const t = agora / 1000;
+      // as apagadas por baixo; a escolhida e a do mouse por cima
+      const peso = x => (foco.includes(x.lig) ? 3 : estado.hoverLigacao === x.lig ? 2 : x.ativa && !x.lig.padrao ? 1 : 0);
+      const ordem = itens.slice().sort((a, b) => peso(a) - peso(b));
+      ctx.save();
+      ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+      const rotulos = [];
+      for (const { lig, ativa } of ordem) {
+        const emFoco = foco.includes(lig), hover = estado.hoverLigacao === lig;
+        let alfa = lig.padrao ? 0.7 : ativa ? 0.95 : 0.42;
+        if (foco.length && !emFoco) alfa *= 0.35;
+        if (emFoco || hover) alfa = 1;
+        const w = emFoco ? 3.2 : hover ? 2.8 : lig.padrao ? 1.7 : ativa ? 2.2 : 1.5;
+        const vivoAgora = anim && (ativa || emFoco);
+        ctx.globalAlpha = alfa;
+        const traco = TRACOS[lig.k] || null;
+        const somaTraco = traco ? traco[0] + traco[1] : 1;
+        ctx.setLineDash(traco || []);
+        ctx.lineDashOffset = traco && vivoAgora ? -((t * (lig.padrao ? 9 : 14)) % somaTraco) : 0;
+        ctx.beginPath(); caminho({ type: 'MultiLineString', coordinates: lig.amostras.map(a => a.pontos) });
+        ctx.strokeStyle = CASCA; ctx.lineWidth = w + 2.4; ctx.stroke();
+        ctx.strokeStyle = lig.cor; ctx.lineWidth = w; ctx.stroke();
+        ctx.setLineDash([]);
+
+        const info = { lig, linhas: [], icone: null };
+        lig.amostras.forEach((am, k) => {
+          // a linha na tela (só a parte da frente do globo), para o mouse
+          let linha = [];
+          for (const p of am.pontos) {
+            if (ve(p)) linha.push(projecao(p));
+            else if (linha.length) { info.linhas.push(linha); linha = []; }
+          }
+          if (linha.length) info.linhas.push(linha);
+          // setas: no fim de cada trecho (e no começo, se é de ida e volta); nas correntes e ventos, e com
+          // menos movimento, também no meio, para mostrar o sentido
+          const d = Math.min(0.08, 0.05 / Math.max(0.05, am.total));
+          const pontas = [[1, 1 - d]];
+          if (lig.sentido === 'ida-volta') pontas.push([0, d]);
+          if (lig.padrao) pontas.push([0.5, 0.5 - d], [0.25, 0.25 - d], [0.75, 0.75 - d]);
+          else if (!anim && am.total > 0.2) pontas.push([0.5, 0.5 - d]);
+          for (const [f, f0] of pontas) {
+            const p1 = L.pontoEm(am, f), p0 = L.pontoEm(am, f0);
+            if (!ve(p1) || !ve(p0)) continue;
+            const [x1, y1] = projecao(p1), [x0, y0] = projecao(p0);
+            if (Math.hypot(x1 - x0, y1 - y0) < 0.5) continue;
+            seta(x1, y1, Math.atan2(y1 - y0, x1 - x0), 7 + w * 1.6, lig.cor);
+          }
+          // o que anda pelo trajeto
+          if (vivoAgora && !lig.padrao && !lig.movel && am.total > 0) {
+            const dur = 3 + am.total * 2.2;
+            let f = ((t / dur) + k * 0.37 + lig.n * 0.11) % 1;
+            if (lig.sentido === 'ida-volta') f = f < 0.5 ? f * 2 : 2 - f * 2;
+            const p = L.pontoEm(am, f);
+            if (ve(p)) {
+              const [x, y] = projecao(p);
+              ctx.beginPath(); ctx.arc(x, y, 3.6, 0, 2 * Math.PI);
+              ctx.fillStyle = '#fff'; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = lig.cor; ctx.stroke();
+            }
+          }
+        });
+
+        // ícone: no meio do trajeto; o furacão anda pela trilha (e gira devagar)
+        if (!lig.padrao && (ativa || emFoco || hover)) {
+          let pos = lig.meio, giro = 0;
+          if (lig.movel && vivoAgora) {
+            const am = lig.amostras[0];
+            pos = L.pontoEm(am, (t / (4 + am.total * 6)) % 1);
+            giro = -t * 2.2;
+          }
+          if (ve(pos)) {
+            const [x, y] = projecao(pos);
+            emojiEm(x, y, lig.i || '•', lig.cor, emFoco ? 13 : 11, giro);
+            info.icone = [x, y];
+          }
+        }
+        // pulso no lugar de onde o efeito se espalha (vulcão, acidente, foco de doença)
+        if (lig.foco && (ativa || emFoco) && ve(lig.foco)) {
+          const [x, y] = projecao(lig.foco);
+          ctx.setLineDash([]);
+          if (anim) {
+            for (const fase of [0, 0.5]) {
+              const ph = ((t / 2.4) + fase) % 1;
+              ctx.globalAlpha = alfa * (1 - ph) * 0.9;
+              ctx.beginPath(); ctx.arc(x, y, 5 + ph * 22, 0, 2 * Math.PI);
+              ctx.lineWidth = 2; ctx.strokeStyle = lig.cor; ctx.stroke();
+            }
+          } else {
+            ctx.globalAlpha = alfa * 0.8;
+            for (const r of [7, 13]) { ctx.beginPath(); ctx.arc(x, y, r, 0, 2 * Math.PI); ctx.lineWidth = 1.6; ctx.strokeStyle = lig.cor; ctx.stroke(); }
+          }
+          ctx.globalAlpha = alfa;
+        }
+        // trajeto escolhido: os pontos do caminho com os nomes
+        if (emFoco) for (const pa of lig.paradas) if (ve(pa.pos)) rotulos.push({ ...pa, cor: lig.cor });
+        telaLigacoes.push(info);
+      }
+      ctx.globalAlpha = 1;
+      if (rotulos.length) {
+        ctx.font = '600 11px -apple-system, Segoe UI, Roboto, sans-serif';
+        ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        const usados = [];
+        for (const r of rotulos) {
+          const [x, y] = projecao(r.pos);
+          ctx.beginPath(); ctx.arc(x, y, 3.4, 0, 2 * Math.PI);
+          ctx.fillStyle = r.cor; ctx.fill(); ctx.lineWidth = 1.4; ctx.strokeStyle = '#0f172a'; ctx.stroke();
+          const wTexto = ctx.measureText(r.nome).width;
+          const caixa = [x + 6, y - 8, x + 10 + wTexto, y + 8];
+          if (usados.some(u => !(caixa[2] < u[0] || caixa[0] > u[2] || caixa[3] < u[1] || caixa[1] > u[3]))) continue;
+          usados.push(caixa);
+          ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(8,13,28,0.85)'; ctx.strokeText(r.nome, x + 8, y);
+          ctx.fillStyle = '#f8fafc'; ctx.fillText(r.nome, x + 8, y);
+        }
+      }
+      ctx.restore();
+    }
+    /** A ligação embaixo do mouse (ícone primeiro, depois o traço), ou null. */
+    function ligacaoEm(x, y) {
+      for (let i = telaLigacoes.length - 1; i >= 0; i--) {
+        const c = telaLigacoes[i].icone;
+        if (c && Math.hypot(c[0] - x, c[1] - y) < 13) return telaLigacoes[i].lig;
+      }
+      let melhor = null, menor = 6;
+      for (let i = telaLigacoes.length - 1; i >= 0; i--) {
+        for (const linha of telaLigacoes[i].linhas) for (let k = 1; k < linha.length; k++) {
+          const [ax, ay] = linha[k - 1], [bx, by] = linha[k];
+          const dx = bx - ax, dy = by - ay, l2 = dx * dx + dy * dy;
+          const u = l2 ? Math.max(0, Math.min(1, ((x - ax) * dx + (y - ay) * dy) / l2)) : 0;
+          const d = Math.hypot(x - (ax + u * dx), y - (ay + u * dy));
+          if (d < menor) { menor = d; melhor = telaLigacoes[i].lig; }
+        }
+      }
+      return melhor;
+    }
+    // laço da animação: ~30 quadros por segundo, só enquanto há algo com movimento na tela
+    let quadroLigacoes = null, ultimoQuadroLigacoes = 0;
+    function precisaAnimar() {
+      if (reduzirMovimento || !vivo() || estado.modo !== 'terra') return false;
+      const foco = ligacoesFoco();
+      return ligacoesParaDesenhar().some(x => x.ativa || foco.includes(x.lig));
+    }
+    function animarLigacoes() {
+      if (quadroLigacoes || !precisaAnimar()) return;
+      const passo = agora => {
+        quadroLigacoes = null;
+        if (!precisaAnimar()) return;
+        // se o globo acabou de ser desenhado inteiro (girando, arrastando), este quadro já está feito
+        if (agora - ultimoQuadroLigacoes >= 33 && agora - ultimoDesenho > 25) { ultimoQuadroLigacoes = agora; redesenharCamada(agora); }
+        quadroLigacoes = requestAnimationFrame(passo);
+      };
+      quadroLigacoes = requestAnimationFrame(passo);
+    }
+    const periodoLigacao = l => (l.padrao ? 'Padrão do clima' : l.de === l.ate ? anoCurto(l.de) : `${anoCurto(l.de)} a ${anoCurto(l.ate)}`);
 
     // ---------- deriva dos continentes ----------
     const reduzirMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -591,7 +831,7 @@
         lista = [{ pos: 0, rotulo: T.formatar(f.de) }];
         const hist = estado.selecao?.historia?.trechos || [];
         if (f.id !== 'terra') for (const t of hist) if (t.de > f.de && t.de < f.ate) lista.push({ pos: posDoAno(t.de), rotulo: t.nome, dica: `${t.nome}: ${anoCurto(t.de)} a ${anoCurto(t.ate)}` });
-        if (['terra', 'origem', 'evento'].includes(f.id)) for (const s of T.SEGMENTOS) { const y = s.y0; if (y > f.de && y < f.ate) lista.push({ pos: posDoAno(y), rotulo: s.rotulo }); }
+        if (['terra', 'origem', 'evento', 'ligacao'].includes(f.id)) for (const s of T.SEGMENTOS) { const y = s.y0; if (y > f.de && y < f.ate) lista.push({ pos: posDoAno(y), rotulo: s.rotulo }); }
         lista.push({ pos: 1, rotulo: f.ate >= T.ANO_MAX ? 'Hoje' : T.formatar(f.ate), fim: true });
       }
       // rótulos só onde há espaço; os outros ficam como tracinho (com o nome ao passar o mouse)
@@ -630,6 +870,7 @@
       estado.ativas = dados.acervo.ativas(y);
       const j = T.janela(y);
       estado.eventosJanela = dados.eventos.filter(ev => ev.a >= j.de && ev.a <= j.ate).sort((a, b) => Math.abs(a.a - y) - Math.abs(b.a - y));
+      atualizarLigacoes();
       if (estado.destaque?.entidade && !estado.ativas.includes(estado.destaque.entidade)) estado.destaque = null;
       view.querySelector('#globo-ano').innerHTML = `<strong>${esc(T.formatar(y))}</strong><span>${esc(eraDoAno(y).nome)}</span>`;
       const aviso = view.querySelector('#globo-aviso');
@@ -690,7 +931,8 @@
               <strong>${esc(ev.t)}</strong><small>${esc(ev.l)}</small>
             </button>`).join('')}</div>` : '<p class="hint">Nenhum evento do acervo nesta faixa de tempo.</p>'}
         </section>
-        <p class="globo-fontes">Fronteiras: Cliopatria (Seshat, CC BY 4.0), aproximadas e com lacunas. População e PIB: Banco Mundial (CC BY 4.0). Bandeiras: flag-icons (MIT). Litoral: Natural Earth. Deriva dos continentes: modelo de placas de Merdith et al. 2021 (CC BY 4.0). Eras, eventos e fichas de oceanos e continentes: Eschool.</p>`;
+        ${dados.ligacoes ? blocoLigacoes(c) : ''}
+        <p class="globo-fontes">Fronteiras: Cliopatria (Seshat, CC BY 4.0), aproximadas e com lacunas. População e PIB: Banco Mundial (CC BY 4.0). Bandeiras: flag-icons (MIT). Litoral: Natural Earth. Deriva dos continentes: modelo de placas de Merdith et al. 2021 (CC BY 4.0). Eras, eventos e fichas de oceanos e continentes: Eschool. Ligações, trajetos, correntes e ventos: Eschool, com trajetos aproximados.</p>`;
       painel.querySelectorAll('[data-ent]').forEach(b => b.addEventListener('click', () => {
         const e = dados.acervo.entidades[Number(b.dataset.ent)];
         selecionar({ tipo: 'lugar', hoje: e.centro, preferida: e });
@@ -699,6 +941,42 @@
         selecionar({ tipo: 'evento', ev: dados.eventos[Number(b.dataset.ev)] });
       }));
       painel.querySelectorAll('[data-ficha-continente]').forEach(b => b.addEventListener('click', () => selecionar({ tipo: 'continente', nome: b.dataset.fichaContinente })));
+      ligarBotoesLigacao(painel);
+    }
+    function ligarBotoesLigacao(alvo) {
+      alvo.querySelectorAll('[data-lig]').forEach(b => b.addEventListener('click', () => {
+        const lig = dados.ligacoes.porId(b.dataset.lig);
+        if (lig) selecionar({ tipo: 'ligacao', lig });
+      }));
+    }
+    function botaoLigacao({ lig, ativa }) {
+      return `<button class="globo-evento globo-ligacao${ativa ? ' ativa' : ''}" data-lig="${esc(lig.id)}">
+        <span class="globo-evento-ano">${esc(periodoLigacao(lig))}${ativa && !lig.padrao ? ' · acontecendo' : ''}</span>
+        <strong><i class="globo-cor" style="background:${lig.cor}"></i>${lig.i ? `${esc(lig.i)} ` : ''}${esc(lig.t)}</strong><small>${esc(lig.tipo.nome)}</small>
+      </button>`;
+    }
+    /** Bloco do painel com as ligações e trajetos perto da data (e as correntes e ventos, se ligados). */
+    function blocoLigacoes(c) {
+      const historicas = estado.ligacoesJanela.filter(x => !x.lig.padrao);
+      const padroes = estado.ligacoesJanela.filter(x => x.lig.padrao);
+      const profundo = pesoPaleo(maDoAno(estado.ano)) > 0;
+      let corpo;
+      if (profundo) corpo = '<p class="hint">Nesta época os continentes estavam em outro lugar, então o globo não mostra rotas nem correntes de hoje.</p>';
+      else if (!estado.ligacoes && !estado.correntes) corpo = '<p class="hint">Ligue ↗ Ligações, em cima do globo, para ver rotas, viagens, migrações, guerras e fenômenos do clima desenhados no mapa.</p>';
+      else {
+        corpo = '';
+        if (estado.ligacoes) corpo += historicas.length
+          ? `<p class="hint">Com seta no sentido do trajeto. As que acontecem neste ano aparecem mais fortes e com movimento. Clique numa delas, aqui ou no globo, para ver o caminho com os nomes.</p>
+            <div class="globo-eventos">${historicas.slice(0, 14).map(botaoLigacao).join('')}</div>`
+          : '<p class="hint">Nenhuma ligação do acervo nesta faixa de tempo.</p>';
+        if (estado.correntes && padroes.length) corpo += `<div class="globo-rotulo globo-rotulo-sub">Correntes e ventos no mapa</div><div class="globo-eventos">${padroes.map(botaoLigacao).join('')}</div>`;
+      }
+      return `<section class="globo-bloco">
+          <div class="globo-rotulo">Ligações e trajetos${c ? ` · ${esc(c)}` : ''}</div>
+          ${corpo}
+          <div class="globo-legenda">${Object.entries(dados.ligacoes.tipos).filter(([, ti]) => ti.padrao ? estado.correntes : estado.ligacoes)
+            .map(([, ti]) => `<span><i class="globo-cor" style="background:${ti.cor}"></i>${esc(ti.nome)}</span>`).join('')}</div>
+        </section>`;
     }
 
     function renderPainelSolar() {
@@ -738,7 +1016,7 @@
       renderMarcas();
       if (estado.modo === 'terra') slider.value = Math.round(posDoAno(estado.ano) * 10000);
       renderSelecao({ auto: true, nova: true });
-      const foco = posSelecao() || (sel.tipo === 'continente' && dados.continentes[sel.nome]?.centro) || null;
+      const foco = posSelecao() || (sel.tipo === 'continente' && dados.continentes[sel.nome]?.centro) || (sel.tipo === 'ligacao' && sel.lig.meio) || null;
       if (foco && estado.modo === 'terra') girarPara(foco);
       if (!largo) painel.scrollIntoView({ behavior: reduzirMovimento ? 'auto' : 'smooth', block: 'start' });
     }
@@ -782,6 +1060,7 @@
       if (sel.tipo === 'oceano') return sel.oceano.nome;
       if (sel.tipo === 'continente') return sel.nome;
       if (sel.tipo === 'corpo') return sel.corpo.nome;
+      if (sel.tipo === 'ligacao') return sel.lig.t;
       const pais = paisEm(sel.hoje);
       return pais ? nomes.paisPt(pais.info) : 'este ponto';
     }
@@ -795,6 +1074,7 @@
       if (sel.tipo === 'oceano') return abrirFichaOceano(sel.oceano);
       if (sel.tipo === 'continente') return abrirFichaContinente(sel.nome);
       if (sel.tipo === 'evento') return abrirFichaEvento(sel.ev);
+      if (sel.tipo === 'ligacao') return abrirFichaLigacao(sel.lig);
       // lugar: quem estava ali neste ano e, no tempo profundo, onde aquela terra estava
       const maAno = maDoAno(estado.ano);
       const pais = paisEm(sel.hoje);
@@ -897,6 +1177,15 @@
       if (sel.tipo === 'oceano' && sel.oceano.origem) {
         out.push({ id: 'origem', de: sel.oceano.origem.ano, ate, rotulo: `Desde que o oceano se forma (${T.formatar(sel.oceano.origem.ano)}, aproximado)` });
       }
+      if (sel.tipo === 'ligacao') {
+        const l = sel.lig;
+        if (l.padrao) out.push({ id: 'ligacao', de: l.de, ate, rotulo: 'Nos últimos 2 milhões de anos' });
+        else {
+          let de = l.de, fim = l.ate;
+          if (fim - de < 20) { de -= 10; fim += 10; }
+          out.push({ id: 'ligacao', de: Math.max(T.ANO_MIN, de), ate: Math.min(T.ANO_MAX, fim), rotulo: `Durante o trajeto (${periodoLigacao(l)})` });
+        }
+      }
       if (sel.tipo === 'continente') {
         const primeiro = dados.acervo.entidades.reduce((m, e) => (e.continente === sel.nome && e.de < m ? e.de : m), Infinity);
         if (Number.isFinite(primeiro)) out.push({ id: 'estados', de: primeiro, ate, rotulo: `Desde os primeiros Estados registrados (${anoCurto(primeiro)})` });
@@ -915,7 +1204,7 @@
       const lugar = sel.tipo === 'lugar' || (sel.tipo === 'evento' && sel.ev.la != null);
       const y = estado.ano;
       alvo.innerHTML = `
-        <div class="globo-rotulo">Linha do tempo ${sel.tipo === 'oceano' ? 'deste oceano' : sel.tipo === 'continente' ? 'deste continente' : 'deste ponto'}</div>
+        <div class="globo-rotulo">Linha do tempo ${sel.tipo === 'oceano' ? 'deste oceano' : sel.tipo === 'continente' ? 'deste continente' : sel.tipo === 'ligacao' ? 'deste trajeto' : 'deste ponto'}</div>
         ${faixas.length ? `<div class="globo-faixas">
           <button class="chip ${!atual ? 'chip-active' : ''}" data-faixa="">A história toda</button>
           ${faixas.map((f, i) => `<button class="chip ${atual && atual.id === f.id ? 'chip-active' : ''}" data-faixa="${i}">${esc(f.rotulo)}</button>`).join('')}
@@ -931,7 +1220,7 @@
       alvo.querySelectorAll('[data-ir]').forEach(b => b.addEventListener('click', () => definirAno(Number(b.dataset.ir))));
     }
 
-    function mostrarFicha({ rotulo, titulo, bandeira, legendaBandeira, imagemCor, dadosFicha = {}, texto, secoes = {}, ia, acoes = '' }) {
+    function mostrarFicha({ rotulo, titulo, bandeira, legendaBandeira, imagemCor, dadosFicha = {}, texto, secoes = {}, ia, acoes = '', nota = '' }) {
       const id = {};
       fichaAtual = id;
       const nova = opcoesFicha.nova;
@@ -951,6 +1240,7 @@
           `<div><dt>${esc(k)}</dt><dd>${v && v.html ? v.html : esc(v)}</dd></div>`).join('')}</dl>` : ''}
         ${Object.keys(secoes).length ? `<div class="globo-ficha-secoes">${Object.entries(secoes).map(([k, v]) =>
           `<section><h3>${esc(k)}</h3><p>${esc(v)}</p></section>`).join('')}</div>` : ''}
+        ${nota ? `<p class="hint globo-ficha-nota">${esc(nota)}</p>` : ''}
         ${ia ? `<div class="globo-ficha-ia-titulo">${esc(ia.titulo)}</div><div class="globo-ficha-ia" id="globo-ficha-ia"></div>` : ''}
         <div class="globo-acoes">${acoes}</div>
         ${estado.selecao && estado.selecao.tipo !== 'corpo' ? '<section class="globo-ponto-tempo" id="globo-ponto-tempo"></section>' : ''}
@@ -1125,8 +1415,34 @@
       mostrarFicha({
         rotulo: `Evento · ${T.formatar(ev.a)}`, titulo: ev.t, texto: ev.d,
         dadosFicha: { 'Onde': ev.l, 'Continente': ev.c === 'Global' ? 'O planeta todo' : ev.c },
-        acoes: '<button class="secondary-btn" data-chat="evento">💬 Conversar sobre isso</button>',
+        acoes: `${(dados.ligacoes ? dados.ligacoes.porEvento(ev.t) : []).map(l =>
+          `<button class="secondary-btn" data-lig="${esc(l.id)}">${esc(l.i || '↗')} Ver no mapa: ${esc(l.t)}</button>`).join('')}
+          <button class="secondary-btn" data-chat="evento">💬 Conversar sobre isso</button>`,
       });
+      ligarBotoesLigacao(painel);
+    }
+
+    let fichaLigacaoAtual = null;
+    function abrirFichaLigacao(lig) {
+      estado.destaque = null;
+      fichaLugarAtual = null; fichaEventoAtual = null; fichaLigacaoAtual = lig;
+      pedirDesenho();
+      const y = estado.ano;
+      const quando = lig.padrao ? 'Nos últimos 2 milhões de anos, e hoje' : lig.de === lig.ate ? T.formatar(lig.de) : `${T.formatar(lig.de)} a ${T.formatar(lig.ate)}`;
+      const nomesParadas = [...new Set(lig.paradas.map(p => p.nome))];
+      const dadosFicha = { 'Quando': quando, 'Tipo': lig.tipo.nome };
+      if (nomesParadas.length && !lig.padrao) dadosFicha['Passa por'] = nomesParadas.slice(0, 14).join(', ') + (nomesParadas.length > 14 ? '…' : '');
+      const fora = !lig.padrao && (y < lig.de || y > lig.ate);
+      const eventos = lig.ev.map(t => dados.eventos.find(e => e.t === t)).filter(Boolean);
+      mostrarFicha({
+        rotulo: `${lig.i ? lig.i + ' ' : ''}${lig.tipo.nome}`, titulo: lig.t, texto: lig.d, dadosFicha,
+        nota: 'Trajeto aproximado, escrito para o Eschool: liga alguns lugares conhecidos por arcos do globo, sem seguir o caminho exato. A seta mostra o sentido.',
+        acoes: `${fora ? `<button class="primary-btn" data-ir-ano="${lig.de}">⏩ Ir para ${esc(anoCurto(lig.de))}</button>` : ''}
+          ${eventos.map(e => `<button class="secondary-btn" data-ev-ficha="${e.id}">📍 ${esc(e.t)}</button>`).join('')}
+          <button class="secondary-btn" data-chat="ligacao">💬 Conversar sobre isso</button>`,
+      });
+      painel.querySelectorAll('[data-ir-ano]').forEach(b => b.addEventListener('click', () => definirAno(Number(b.dataset.irAno))));
+      painel.querySelectorAll('[data-ev-ficha]').forEach(b => b.addEventListener('click', () => selecionar({ tipo: 'evento', ev: dados.eventos[Number(b.dataset.evFicha)] })));
     }
 
     function abrirFichaCorpo(c) {
@@ -1143,6 +1459,7 @@
     function abrirChat(tipo) {
       let contexto;
       if (tipo === 'corpo') contexto = `O usuário está vendo o Sistema Solar no Eschool e abriu a ficha de ${fichaLugarAtual}.`;
+      else if (tipo === 'ligacao' && fichaLigacaoAtual) contexto = `O usuário está no Globo da história e abriu o trajeto "${fichaLigacaoAtual.t}" (${periodoLigacao(fichaLigacaoAtual)}, ${fichaLigacaoAtual.tipo.nome}): ${fichaLigacaoAtual.d}`;
       else if (tipo === 'evento' && fichaEventoAtual) contexto = `O usuário está no Globo da história e abriu o evento "${fichaEventoAtual.t}" (${T.formatar(fichaEventoAtual.a)}, ${fichaEventoAtual.l}): ${fichaEventoAtual.d}`;
       else contexto = `O usuário está no Globo da história, no ano ${T.formatar(estado.ano)}${fichaLugarAtual ? `, vendo ${fichaLugarAtual}` : ''}.`;
       E().chat.openChat({ agentId: 'historia', context: contexto });
@@ -1240,6 +1557,8 @@
       }
       const evento = eventoEm(x, y);
       if (evento) return selecionar({ tipo: 'evento', ev: evento });
+      const lig = ligacaoEm(x, y);
+      if (lig) return selecionar({ tipo: 'ligacao', lig });
       const p = pontoNoGlobo(x, y);
       if (!p) return;
       if (modoPaleo()) {
@@ -1255,7 +1574,7 @@
     });
     canvas.addEventListener('pointerleave', () => {
       tooltip.classList.add('hidden');
-      if (estado.hover || estado.hoverCorpo) { estado.hover = null; estado.hoverCorpo = null; pedirDesenho(); }
+      if (estado.hover || estado.hoverCorpo || estado.hoverLigacao) { estado.hover = null; estado.hoverCorpo = null; estado.hoverLigacao = null; pedirDesenho(); }
     });
     function aplicarZoom(f) {
       if (estado.modo === 'solar') estado.solarZoom = Math.max(0.5, Math.min(25, estado.solarZoom * f));
@@ -1277,9 +1596,12 @@
         estado.hoverCorpo = c;
       } else {
         const evento = eventoEm(x, y);
-        const p = evento ? null : pontoNoGlobo(x, y);
+        const lig = evento ? null : ligacaoEm(x, y);
+        const p = evento || lig ? null : pontoNoGlobo(x, y);
         const e = p ? entidadeEm(p) : null;
+        if (lig !== estado.hoverLigacao) { estado.hoverLigacao = lig; pedirDesenho(); }
         if (evento) texto = `${evento.t} · ${T.formatar(evento.a)}`;
+        else if (lig) texto = `${lig.i ? lig.i + ' ' : ''}${lig.t} · ${periodoLigacao(lig)}`;
         else if (e) texto = limparNome(e.nome);
         else if (p && modoPaleo()) {
           const antigo = lugarAntigo(p);
@@ -1288,7 +1610,7 @@
           if (emTerra(p)) { const pais = paisEm(p); texto = pais ? nomes.paisPt(pais.info) : ''; }
           else { const o = oceanoNo(p); texto = o ? o.nome : ''; }
         }
-        apontar = !!(evento || (p && (!modoPaleo() || texto)));
+        apontar = !!(evento || lig || (p && (!modoPaleo() || texto)));
         if (e !== estado.hover) { estado.hover = e; pedirDesenho(); }
       }
       if (texto) {
@@ -1319,10 +1641,17 @@
       if (b.hasAttribute('data-oceanos')) {
         estado.oceanos = !estado.oceanos;
         try { localStorage.setItem(LS_OCEANOS, estado.oceanos ? '1' : '0'); } catch (e) { /* ignora */ }
+      } else if (b.dataset.camada) {
+        const chave = b.dataset.camada; // 'ligacoes' ou 'correntes'
+        estado[chave] = !estado[chave];
+        try { localStorage.setItem(chave === 'ligacoes' ? LS_LIGACOES : LS_CORRENTES, estado[chave] ? '1' : '0'); } catch (e) { /* ignora */ }
+        atualizarLigacoes();
+        if (!estado.selecao) renderPainel();
       } else {
         estado.continente = b.dataset.filtro || null;
         const c = estado.continente && dados.continentes[estado.continente];
         if (c) girarPara(c.centro);
+        atualizarLigacoes();
         renderPainel();
       }
       renderFiltros(); pedirDesenho();
