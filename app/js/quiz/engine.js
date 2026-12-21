@@ -138,7 +138,12 @@
     if (!a) return null;
     const nivelDif = { 'Fundamentos': 1, 'Básico': 2, 'Intermediário': 3, 'Avançado': 4, 'Especialista/Aplicado': 5 }[a.nivel] || 3;
     if (a.tipo === 'multipla_escolha' && Array.isArray(a.opcoes)) {
-      return normalizeQuestion({ tipo: 'multipla_escolha', enunciado: a.enunciado, opcoes: a.opcoes, correta: a.resposta, explicacao: a.explicacao, dificuldade: nivelDif, bloom: 'compreender' }, { temaId });
+      // No formato antigo, "resposta" é o texto da alternativa certa. Procura o texto primeiro,
+      // para que uma resposta como "7" seja a alternativa "7", e não o índice 7.
+      const texto = String(a.resposta == null ? '' : a.resposta).trim();
+      let correta = a.opcoes.findIndex(o => String(o).trim() === texto);
+      if (correta < 0) correta = a.resposta;
+      return normalizeQuestion({ tipo: 'multipla_escolha', enunciado: a.enunciado, opcoes: a.opcoes, correta, explicacao: a.explicacao, dificuldade: nivelDif, bloom: 'compreender' }, { temaId });
     }
     if (a.resposta) {
       return normalizeQuestion({ tipo: 'resposta_curta', enunciado: a.enunciado, resposta_esperada: a.resposta, explicacao: a.explicacao, dificuldade: nivelDif, bloom: a.tipo === 'problema' ? 'aplicar' : 'compreender' }, { temaId });
