@@ -67,9 +67,9 @@ app/
       fronteiras.js        decodifica as fronteiras históricas e diz quais existiam em cada ano
       nomes.js             nomes em português para os Estados (dicionário + Intl.DisplayNames)
       solar.js             posição dos planetas numa data (elementos keplerianos do JPL)
-      oceanos.js           diz em que oceano fica um ponto de água (para o clique no globo)
+      oceanos.js           diz em que oceano fica um ponto de água (para o clique no globo) e monta as regiões de cada oceano
       paleo.js             deriva dos continentes: leva o litoral de cada pedaço para onde estava na época
-      view.js              aba Globo: globo 3D em tela cheia, linha do tempo, fichas, Sistema Solar e IA
+      view.js              aba Globo: globo 3D em tela cheia, linha do tempo, ponto escolhido com ficha no painel e linha do tempo própria, Sistema Solar e IA
     tools/
       calculator.js       calculadora
       worldmap.js          mapa mundi navegável (SVG real, gerado a partir do Natural Earth)

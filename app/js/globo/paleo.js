@@ -120,13 +120,47 @@
       return paraLonLat(girar(rotacao(r, ma), paraVetor(ev.lo, ev.la)));
     }
 
+    // caixa (lon, lat) de cada pedaço hoje, para descartar rápido quem não contém o ponto
+    for (const p of pecas) {
+      let x0 = 180, x1 = -180, y0 = 90, y1 = -90;
+      for (const [lo, la] of p.hoje) { x0 = Math.min(x0, lo); x1 = Math.max(x1, lo); y0 = Math.min(y0, la); y1 = Math.max(y1, la); }
+      p.caixa = x1 - x0 > 180 ? null : [x0, y0, x1, y1]; // atravessa a linha de data: sem caixa
+      p.featureHoje = { type: 'Feature', geometry: { type: 'Polygon', coordinates: [p.hoje] } };
+    }
+    function pecasComPontoDeHoje(hoje) {
+      const [lo, la] = hoje;
+      return pecas.filter(p => (!p.caixa || (lo >= p.caixa[0] && lo <= p.caixa[2] && la >= p.caixa[1] && la <= p.caixa[3]))
+        && geoContains(p.featureHoje, hoje));
+    }
+
+    /** Onde um ponto de hoje [lon, lat] estava a ma milhões de anos atrás (null se a terra dele não aparece no modelo). */
+    function pontoDeHojeEm(hoje, ma) {
+      const m = limitar(ma);
+      let melhor = null, area = Infinity;
+      for (const p of pecasComPontoDeHoje(hoje)) {
+        if (!existe(p, m)) continue;
+        if (p.area == null) p.area = geoArea(p.featureHoje);
+        if (p.area < area) { area = p.area; melhor = p; }
+      }
+      if (!melhor) return null;
+      const posicao = paraLonLat(girar(rotacao(melhor.r, m), paraVetor(hoje[0], hoje[1])));
+      return { peca: melhor, posicao, latitude: posicao[1] };
+    }
+
+    /** Desde quando (milhões de anos atrás, no máximo 1000) a terra de um ponto de hoje aparece no modelo. */
+    function desdeQuando(hoje) {
+      let ini = null;
+      for (const p of pecasComPontoDeHoje(hoje)) ini = Math.max(ini == null ? 0 : ini, Math.min(MAX, p.ini));
+      return ini;
+    }
+
     /** Opacidade dos continentes: cheia até 1 bilhão de anos, depois vai apagando (não há modelo aceito). */
     function opacidade(ma) {
       if (ma <= MAX) return 1;
       return Math.max(APAGADO, 1 - (1 - APAGADO) * (ma - MAX) / 150);
     }
 
-    return { MAX_MA: MAX, pecas, rotacao, pecasEm, geometria, noPonto, posicaoEvento, opacidade, existe };
+    return { MAX_MA: MAX, pecas, rotacao, pecasEm, geometria, noPonto, posicaoEvento, opacidade, existe, pontoDeHojeEm, desdeQuando };
   }
 
   const api = { criar, peso, slerp, girar, paraVetor, paraLonLat, MA_INICIO, MA_CHEIO };

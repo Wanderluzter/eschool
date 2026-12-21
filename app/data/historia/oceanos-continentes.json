@@ -1,8 +1,9 @@
 {
- "nota": "Textos escritos para o Eschool, com números arredondados de fontes de referência (atlas e organismos internacionais). Descrevem o mundo de hoje.",
+ "nota": "Textos escritos para o Eschool, com números arredondados de fontes de referência (atlas e organismos internacionais). Descrevem o mundo de hoje. A origem de cada oceano é uma data aproximada, usada na linha do tempo do oceano no Globo.",
  "oceanos": [
   {
    "id": "pacifico",
+   "origem": { "ano": -750000000, "texto": "Herdeiro da Panthalassa, o oceano que cercava a Pangeia; ela se abriu com a quebra da Rodínia, há cerca de 750 milhões de anos." },
    "nome": "Oceano Pacífico",
    "rotulo": [
     -160,
@@ -35,6 +36,7 @@
   },
   {
    "id": "atlantico",
+   "origem": { "ano": -180000000, "texto": "Começa a se abrir há cerca de 180 milhões de anos, quando a América do Norte se separa da África; o Atlântico Sul vem depois, por volta de 130 milhões de anos atrás." },
    "nome": "Oceano Atlântico",
    "rotulo": [
     -35,
@@ -67,6 +69,7 @@
   },
   {
    "id": "indico",
+   "origem": { "ano": -150000000, "texto": "Nasce com a quebra do Gondwana: a Índia, a Antártida e a Austrália se afastam da África a partir de cerca de 150 milhões de anos atrás." },
    "nome": "Oceano Índico",
    "rotulo": [
     78,
@@ -95,6 +98,7 @@
   },
   {
    "id": "artico",
+   "origem": { "ano": -130000000, "texto": "A bacia principal se abre por volta de 130 milhões de anos atrás." },
    "nome": "Oceano Ártico",
    "rotulo": [
     0,
@@ -123,6 +127,7 @@
   },
   {
    "id": "austral",
+   "origem": { "ano": -34000000, "texto": "Ganha a forma atual há cerca de 34 milhões de anos, quando a Passagem de Drake se abre e a corrente em volta da Antártida começa." },
    "nome": "Oceano Austral",
    "rotulo": [
     30,
@@ -155,6 +160,7 @@
   },
   {
    "id": "caspio",
+   "origem": { "ano": -5500000, "texto": "Resto de um mar antigo (o Paratétis); fica isolado do oceano há cerca de 5,5 milhões de anos." },
    "nome": "Mar Cáspio",
    "rotulo": [
     51,

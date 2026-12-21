@@ -41,7 +41,7 @@
         const d3 = window.d3;
         const paleo = paleoDados ? E().globoPaleo.criar(paleoDados, { geoArea: d3.geoArea, geoContains: d3.geoContains }) : null;
         return {
-          paleo,
+          paleo, regioesOceanos: E().globoOceanos.regioes(2),
           acervo, eras, eventos: eventos.eventos, terra, paisesGeo, oceanos: oc.oceanos, continentes: oc.continentes,
           corpos: solar.corpos, notaSolar: solar.nota,
         };
@@ -90,6 +90,8 @@
       modo: 'terra',
       ano: Number.isFinite(anoRota) ? T.arredondar(anoRota) : (Number.isFinite(anoSalvo) && anoSalvo ? anoSalvo : 1500),
       rot: [-15, -20], escala: 1, continente: null, ativas: [], eventosJanela: [], hover: null, destaque: null,
+      selecao: null, // ponto escolhido (lugar, evento, oceano, continente ou astro): fica até fechar ou escolher outro
+      faixa: null,   // trecho da linha do tempo do ponto escolhido ({ id, rotulo, de, ate }), ou null para a história toda
       maMostrado: null, // milhões de anos atrás que os continentes estão mostrando (anima até o ano escolhido)
       girando: false, oceanos: localStorage.getItem(LS_OCEANOS) !== '0',
       // sistema solar
@@ -124,6 +126,7 @@
               <button class="secondary-btn" type="submit">Ir</button>
             </form>
           </div>
+          <div class="globo-faixa hidden" id="globo-faixa"></div>
           <div class="globo-trilho">
             <input type="range" id="globo-slider" min="0" max="10000" step="1" aria-label="Linha do tempo" />
             <div class="globo-marcas" id="globo-marcas"></div>
@@ -144,9 +147,6 @@
         <div id="globo-aviso" class="globo-aviso hidden"></div>
         <div id="globo-tooltip" class="globo-tooltip hidden"></div>
         <div id="globo-carregando" class="globo-carregando">Carregando mapas históricos…</div>
-        <div class="globo-ficha-fundo hidden" id="globo-ficha-fundo">
-          <div class="globo-ficha" id="globo-ficha" role="dialog" aria-modal="true"></div>
-        </div>
       </div>
     `;
 
@@ -156,12 +156,8 @@
     const slider = view.querySelector('#globo-slider');
     const painel = view.querySelector('#globo-painel');
     const tooltip = view.querySelector('#globo-tooltip');
-    const fichaFundo = view.querySelector('#globo-ficha-fundo');
-    const ficha = view.querySelector('#globo-ficha');
     const vivo = () => document.body.contains(canvas);
 
-    view.querySelector('#globo-marcas').innerHTML = T.SEGMENTOS.map(s =>
-      `<span class="globo-marca" style="left:${s.p0 * 100}%"><i></i>${esc(s.rotulo)}</span>`).join('');
     const ATALHOS = [
       ['Formação da Terra', T.ANO_MIN], ['Primeira vida', -3480000000], ['Dinossauros', -150000000], ['Fim dos dinossauros', -66000000],
       ['Homo sapiens', -300000], ['Agricultura', -9500], ['Escrita', -3300], ['Roma e Han', 100], ['Islã e Tang', 750],
@@ -259,9 +255,7 @@
       g.addColorStop(0, profundo ? '#3b6f8f' : '#4f8fcf');
       g.addColorStop(1, profundo ? '#13324a' : '#173f72');
       ctx.beginPath(); caminho({ type: 'Sphere' }); ctx.fillStyle = g; ctx.fill();
-      if (estado.destaque?.oceano) {
-        ctx.beginPath(); caminho({ type: 'Sphere' }); ctx.fillStyle = 'rgba(125,211,252,0.18)'; ctx.fill();
-      }
+      desenharOceanos();
       ctx.beginPath(); caminho(graticula); ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 0.6; ctx.stroke();
 
       // terra: o litoral de hoje e, no tempo profundo, os continentes na posição da época (deriva)
@@ -343,7 +337,37 @@
         ctx.fillStyle = sel ? '#f59e0b' : '#ef4444'; ctx.fill();
         ctx.lineWidth = 1.5; ctx.strokeStyle = '#fff'; ctx.stroke();
       }
+      const marca = posSelecao();
+      if (marca && d3.geoDistance(marca, centro) < Math.PI / 2 - 0.02) {
+        const [x, y] = projecao(marca);
+        ctx.beginPath(); ctx.arc(x, y, 11, 0, 2 * Math.PI);
+        ctx.lineWidth = 3; ctx.strokeStyle = 'rgba(15,23,42,0.55)'; ctx.stroke();
+        ctx.lineWidth = 2; ctx.strokeStyle = '#f59e0b'; ctx.stroke();
+        ctx.beginPath(); ctx.arc(x, y, 3.5, 0, 2 * Math.PI); ctx.fillStyle = '#f59e0b'; ctx.fill();
+        ctx.lineWidth = 1.2; ctx.strokeStyle = '#fff'; ctx.stroke();
+      }
       ctx.beginPath(); caminho({ type: 'Sphere' }); ctx.strokeStyle = 'rgba(15,23,42,0.4)'; ctx.lineWidth = 1; ctx.stroke();
+    }
+
+    // cada oceano com sua cor quando o filtro Oceanos está ligado, e o oceano escolhido em destaque
+    // (no tempo profundo os oceanos de hoje não existiam, então não pinta)
+    const CORES_OCEANOS = { pacifico: '96,165,250', atlantico: '34,211,238', indico: '52,211,153', artico: '224,242,254', austral: '165,180,252', caspio: '252,211,77' };
+    function desenharOceanos() {
+      const w = pesoPaleo(maAtual());
+      if (w >= 0.5 || !dados.regioesOceanos) return;
+      const escolhido = estado.destaque?.oceano;
+      if (!estado.oceanos && !escolhido) return;
+      const k = 1 - 2 * w;
+      for (const [id, coords] of Object.entries(dados.regioesOceanos.regioes)) {
+        const sel = escolhido && escolhido.id === id;
+        if (!estado.oceanos && !sel) continue;
+        ctx.beginPath(); caminho({ type: 'MultiPolygon', coordinates: coords });
+        ctx.fillStyle = `rgba(${CORES_OCEANOS[id] || '125,211,252'},${(sel ? 0.34 : escolhido ? 0.1 : 0.18) * k})`; ctx.fill();
+      }
+      if (estado.oceanos) {
+        ctx.beginPath(); caminho({ type: 'MultiLineString', coordinates: dados.regioesOceanos.limites });
+        ctx.setLineDash([3, 3]); ctx.strokeStyle = `rgba(255,255,255,${0.45 * k})`; ctx.lineWidth = 0.8; ctx.stroke(); ctx.setLineDash([]);
+      }
     }
 
     // ---------- deriva dos continentes ----------
@@ -518,8 +542,9 @@
 
     function trocarModo(modo) {
       estado.modo = modo;
-      fecharFicha();
+      estado.selecao = null; estado.faixa = null; fichaAtual = null;
       estado.destaque = null;
+      renderMarcas();
       pararPlay();
       pagina.classList.toggle('modo-solar', modo === 'solar');
       view.querySelectorAll('[data-modo]').forEach(b => b.classList.toggle('ativo', b.dataset.modo === modo));
@@ -533,14 +558,75 @@
       } else definirAno(estado.ano);
     }
 
+    // ---------- linha do tempo (inteira ou só o trecho do ponto escolhido) ----------
+    function limitesFaixa() {
+      if (!estado.faixa) return [0, 1];
+      return [T.posicaoDe(estado.faixa.de), T.posicaoDe(estado.faixa.ate)];
+    }
+    /** Ano numa posição v (0 a 1) do controle deslizante. */
+    function anoDaPos(v) {
+      const [p0, p1] = limitesFaixa();
+      return T.anoEm(p0 + Math.min(1, Math.max(0, v)) * (p1 - p0));
+    }
+    /** Posição (0 a 1) de um ano no controle deslizante. */
+    function posDoAno(y) {
+      const [p0, p1] = limitesFaixa();
+      return Math.min(1, Math.max(0, (T.posicaoDe(y) - p0) / Math.max(1e-9, p1 - p0)));
+    }
+    const anoMin = () => (estado.faixa ? estado.faixa.de : T.ANO_MIN);
+    const anoMax = () => (estado.faixa ? estado.faixa.ate : T.ANO_MAX);
+    /** Próximo ano ao tocar ou usar as setas: cerca de 0,2% da barra (ou 0,4% do trecho do ponto). */
+    function proximoAno(y, sentido = 1) {
+      if (!estado.faixa) return T.proximo(y, sentido);
+      let n = anoDaPos(posDoAno(y) + sentido * 0.004);
+      if (n === y) n = T.arredondar(y + sentido);
+      return Math.min(anoMax(), Math.max(anoMin(), n));
+    }
+    function renderMarcas() {
+      const marcas = view.querySelector('#globo-marcas');
+      const f = estado.faixa;
+      let lista;
+      if (!f) lista = T.SEGMENTOS.map(s => ({ pos: s.p0, rotulo: s.rotulo }));
+      else {
+        lista = [{ pos: 0, rotulo: T.formatar(f.de) }];
+        const hist = estado.selecao?.historia?.trechos || [];
+        if (f.id !== 'terra') for (const t of hist) if (t.de > f.de && t.de < f.ate) lista.push({ pos: posDoAno(t.de), rotulo: t.nome, dica: `${t.nome}: ${anoCurto(t.de)} a ${anoCurto(t.ate)}` });
+        if (['terra', 'origem', 'evento'].includes(f.id)) for (const s of T.SEGMENTOS) { const y = s.y0; if (y > f.de && y < f.ate) lista.push({ pos: posDoAno(y), rotulo: s.rotulo }); }
+        lista.push({ pos: 1, rotulo: f.ate >= T.ANO_MAX ? 'Hoje' : T.formatar(f.ate), fim: true });
+      }
+      // rótulos só onde há espaço; os outros ficam como tracinho (com o nome ao passar o mouse)
+      let ultimo = -1;
+      marcas.innerHTML = lista.map(m => {
+        const cabe = m.fim ? m.pos - ultimo > 0.12 : m.pos - ultimo > 0.1;
+        if (cabe) ultimo = m.pos;
+        const estilo = m.fim ? `right:0;left:auto` : `left:${m.pos * 100}%`;
+        return `<span class="globo-marca${m.fim ? ' globo-marca-fim' : ''}" style="${estilo}"${m.dica ? ` title="${esc(m.dica)}"` : ''}><i></i>${cabe ? esc(m.rotulo) : ''}</span>`;
+      }).join('');
+      const ind = view.querySelector('#globo-faixa');
+      ind.classList.toggle('hidden', !f);
+      if (f) {
+        ind.innerHTML = `<span>🔍 ${esc(tituloSelecao())}: ${esc(f.rotulo)}</span><button class="link-btn" data-faixa-sair>Ver a história toda</button>`;
+        ind.querySelector('[data-faixa-sair]').addEventListener('click', () => usarFaixa(null));
+      }
+    }
+    function usarFaixa(f) {
+      estado.faixa = f;
+      renderMarcas();
+      const y = f ? Math.min(f.ate, Math.max(f.de, estado.ano)) : estado.ano;
+      definirAno(y);
+      if (estado.selecao) renderTempoPonto();
+    }
+
     // ---------- ano ----------
     function eraDoAno(y) {
       return dados.eras.eras.find(e => y >= e.de && y < e.ate) || dados.eras.eras[dados.eras.eras.length - 1];
     }
     function definirAno(y, { mover = true } = {}) {
       y = Math.min(T.ANO_MAX, Math.max(T.ANO_MIN, T.arredondar(y)));
+      // um ano fora do trecho do ponto (atalho, "ir para o ano") volta para a história toda
+      if (estado.faixa && (y < estado.faixa.de || y > estado.faixa.ate)) { estado.faixa = null; renderMarcas(); if (estado.selecao) renderTempoPonto(); }
       estado.ano = y;
-      if (mover) slider.value = Math.round(T.posicaoDe(y) * 10000);
+      if (mover) slider.value = Math.round(posDoAno(y) * 10000);
       estado.ativas = dados.acervo.ativas(y);
       const j = T.janela(y);
       estado.eventosJanela = dados.eventos.filter(ev => ev.a >= j.de && ev.a <= j.ate).sort((a, b) => Math.abs(a.a - y) - Math.abs(b.a - y));
@@ -556,7 +642,7 @@
       else if (y < dados.acervo.primeiroAno) txt = 'Os registros de Estados e fronteiras começam em 3400 a.C. Antes disso, os pontos vermelhos mostram aldeias, achados e eventos.';
       aviso.textContent = txt; aviso.classList.toggle('hidden', !txt || estado.modo !== 'terra');
       salvarAnoDepois();
-      renderPainel();
+      if (estado.selecao) agendarSelecao(); else renderPainel();
       acompanharAno();
       pedirDesenho();
     }
@@ -607,14 +693,12 @@
         <p class="globo-fontes">Fronteiras: Cliopatria (Seshat, CC BY 4.0), aproximadas e com lacunas. População e PIB: Banco Mundial (CC BY 4.0). Bandeiras: flag-icons (MIT). Litoral: Natural Earth. Deriva dos continentes: modelo de placas de Merdith et al. 2021 (CC BY 4.0). Eras, eventos e fichas de oceanos e continentes: Eschool.</p>`;
       painel.querySelectorAll('[data-ent]').forEach(b => b.addEventListener('click', () => {
         const e = dados.acervo.entidades[Number(b.dataset.ent)];
-        girarPara(e.centro); abrirFichaLugar(e, paisEm(e.centro));
+        selecionar({ tipo: 'lugar', hoje: e.centro, preferida: e });
       }));
       painel.querySelectorAll('[data-ev]').forEach(b => b.addEventListener('click', () => {
-        const ev = dados.eventos[Number(b.dataset.ev)];
-        if (ev.la != null) girarPara(posEvento(ev));
-        abrirFichaEvento(ev);
+        selecionar({ tipo: 'evento', ev: dados.eventos[Number(b.dataset.ev)] });
       }));
-      painel.querySelectorAll('[data-ficha-continente]').forEach(b => b.addEventListener('click', () => abrirFichaContinente(b.dataset.fichaContinente)));
+      painel.querySelectorAll('[data-ficha-continente]').forEach(b => b.addEventListener('click', () => selecionar({ tipo: 'continente', nome: b.dataset.fichaContinente })));
     }
 
     function renderPainelSolar() {
@@ -635,28 +719,225 @@
             </button>`).join('')}</div>
         </section>
         <p class="globo-fontes">${esc(dados.notaSolar)}</p>`;
-      painel.querySelectorAll('[data-corpo]').forEach(b => b.addEventListener('click', () => abrirFichaCorpo(corpos.find(c => c.id === b.dataset.corpo))));
+      painel.querySelectorAll('[data-corpo]').forEach(b => b.addEventListener('click', () => selecionar({ tipo: 'corpo', corpo: corpos.find(c => c.id === b.dataset.corpo) })));
     }
 
-    // ---------- fichas (janela ao clicar) ----------
+    // ---------- ponto escolhido: a ficha fica no painel lateral e acompanha a linha do tempo ----------
     let fichaAtual = null, fichaLugarAtual = null, fichaEventoAtual = null;
-    function fecharFicha() {
-      fichaFundo.classList.add('hidden');
-      fichaAtual = null;
-      if (estado.destaque) { estado.destaque = null; pedirDesenho(); }
+    let opcoesFicha = { auto: true, nova: true };
+
+    /** Escolhe um ponto: foca nele, mostra a ficha no painel e mantém até fechar ou escolher outro. */
+    function selecionar(sel) {
+      estado.selecao = sel;
+      estado.faixa = null;
+      if (sel.tipo === 'lugar') {
+        const e = sel.preferida || entidadeEm(sel.hoje);
+        if (e) sel.entidadeNome = e.nome;
+        calcularHistoria(sel, sel.hoje);
+      } else if (sel.tipo === 'evento' && sel.ev.la != null) calcularHistoria(sel, [sel.ev.lo, sel.ev.la]);
+      renderMarcas();
+      if (estado.modo === 'terra') slider.value = Math.round(posDoAno(estado.ano) * 10000);
+      renderSelecao({ auto: true, nova: true });
+      const foco = posSelecao() || (sel.tipo === 'continente' && dados.continentes[sel.nome]?.centro) || null;
+      if (foco && estado.modo === 'terra') girarPara(foco);
+      if (!largo) painel.scrollIntoView({ behavior: reduzirMovimento ? 'auto' : 'smooth', block: 'start' });
     }
-    fichaFundo.addEventListener('click', ev => { if (ev.target === fichaFundo) fecharFicha(); });
+    function limparSelecao() {
+      if (!estado.selecao && !estado.faixa) return;
+      estado.selecao = null; estado.destaque = null; fichaAtual = null;
+      estado.faixa = null; renderMarcas();
+      slider.value = Math.round(posDoAno(estado.ano) * 10000);
+      if (estado.modo === 'solar') renderPainelSolar(); else renderPainel();
+      pedirDesenho();
+    }
     const aoTeclar = ev => {
       if (!vivo()) return document.removeEventListener('keydown', aoTeclar);
-      if (ev.key === 'Escape' && fichaAtual) fecharFicha();
+      if (ev.key === 'Escape' && estado.selecao && !(ev.target.closest && ev.target.closest('input, textarea'))) limparSelecao();
     };
     document.addEventListener('keydown', aoTeclar);
+
+    let timerSelecao = null;
+    /** Ao arrastar a linha do tempo, refaz a ficha do ponto (sem pedir texto novo à IA sozinho). */
+    function agendarSelecao() {
+      clearTimeout(timerSelecao);
+      timerSelecao = setTimeout(() => { if (vivo() && estado.selecao) renderSelecao({ auto: false, nova: false }); }, 110);
+    }
+
+    /** Onde o ponto escolhido está no globo na época mostrada (anda com o continente no tempo profundo). */
+    function posSelecao() {
+      const sel = estado.selecao;
+      if (!sel) return null;
+      if (sel.tipo === 'evento') return sel.ev.la != null ? posEvento(sel.ev) : null;
+      if (sel.tipo !== 'lugar') return null;
+      const ma = maAtual();
+      if (pesoPaleo(ma) < 0.5) return sel.hoje;
+      const r = dados.paleo.pontoDeHojeEm(sel.hoje, ma);
+      return r ? r.posicao : null;
+    }
+
+    function tituloSelecao() {
+      const sel = estado.selecao;
+      if (!sel) return '';
+      if (sel.tipo === 'evento') return sel.ev.t;
+      if (sel.tipo === 'oceano') return sel.oceano.nome;
+      if (sel.tipo === 'continente') return sel.nome;
+      if (sel.tipo === 'corpo') return sel.corpo.nome;
+      const pais = paisEm(sel.hoje);
+      return pais ? nomes.paisPt(pais.info) : 'este ponto';
+    }
+
+    /** Refaz a ficha do ponto escolhido para o ano atual. */
+    function renderSelecao(opcoes) {
+      const sel = estado.selecao;
+      if (!sel) return;
+      opcoesFicha = opcoes;
+      if (sel.tipo === 'corpo') return abrirFichaCorpo(sel.corpo);
+      if (sel.tipo === 'oceano') return abrirFichaOceano(sel.oceano);
+      if (sel.tipo === 'continente') return abrirFichaContinente(sel.nome);
+      if (sel.tipo === 'evento') return abrirFichaEvento(sel.ev);
+      // lugar: quem estava ali neste ano e, no tempo profundo, onde aquela terra estava
+      const maAno = maDoAno(estado.ano);
+      const pais = paisEm(sel.hoje);
+      let entidade = null, antigo = null;
+      if (pesoPaleo(maAno) >= 0.5) {
+        const r = dados.paleo.pontoDeHojeEm(sel.hoje, maAno);
+        antigo = r ? { peca: r.peca, latitude: r.latitude } : { ausente: true };
+      } else {
+        entidade = entidadeEm(sel.hoje);
+        if (!entidade && sel.preferida && estado.ativas.includes(sel.preferida) && entidadeVisivel(sel.preferida)) entidade = sel.preferida;
+      }
+      abrirFichaLugar(entidade, pais, antigo);
+    }
+
+    // Quem esteve neste ponto ao longo da história (fronteiras do Cliopatria), calculado aos poucos
+    // para não travar a tela. Usa uma caixa e um teste no plano (lon, lat), rápidos; polígonos que
+    // atravessam a linha de data usam o teste esférico do d3.
+    function caixaDe(e) {
+      if (e._caixa !== undefined) return e._caixa;
+      const f = dados.acervo.feature(e);
+      if (!f.geometry) return (e._caixa = null);
+      let x0 = 180, x1 = -180, y0 = 90, y1 = -90;
+      const polis = f.geometry.type === 'Polygon' ? [f.geometry.coordinates] : f.geometry.coordinates;
+      for (const pol of polis) for (const [lo, la] of pol[0]) { if (lo < x0) x0 = lo; if (lo > x1) x1 = lo; if (la < y0) y0 = la; if (la > y1) y1 = la; }
+      return (e._caixa = [x0, y0, x1, y1]);
+    }
+    function contemNoPlano(geometria, [x, y]) {
+      const polis = geometria.type === 'Polygon' ? [geometria.coordinates] : geometria.coordinates;
+      let dentro = false;
+      for (const pol of polis) for (const anel of pol) {
+        for (let i = 0, j = anel.length - 1; i < anel.length; j = i++) {
+          const [xi, yi] = anel[i], [xj, yj] = anel[j];
+          if ((yi > y) !== (yj > y) && x < (xj - xi) * (y - yi) / (yj - yi) + xi) dentro = !dentro;
+        }
+      }
+      return dentro;
+    }
+    function calcularHistoria(sel, ponto) {
+      sel.historia = { carregando: true, trechos: [] };
+      const ents = dados.acervo.entidades;
+      const achados = [];
+      let i = 0;
+      const lote = () => {
+        if (estado.selecao !== sel || !vivo()) return;
+        const fim = Math.min(ents.length, i + 1500);
+        for (; i < fim; i++) {
+          const e = ents[i], c = caixaDe(e);
+          if (!c || ponto[1] < c[1] || ponto[1] > c[3]) continue;
+          const largo180 = c[2] - c[0] > 180;
+          if (!largo180 && (ponto[0] < c[0] || ponto[0] > c[2])) continue;
+          const g = dados.acervo.feature(e).geometry;
+          if (largo180 ? d3.geoContains(dados.acervo.feature(e), ponto) : contemNoPlano(g, ponto)) achados.push(e);
+        }
+        if (i < ents.length) return setTimeout(lote, 0);
+        // junta os registros seguidos de uma mesma entidade em um trecho só
+        const porNome = new Map();
+        for (const e of achados.sort((a, b) => a.de - b.de)) {
+          const lista = porNome.get(e.nome) || [];
+          const ult = lista[lista.length - 1];
+          if (ult && e.de <= ult.ate + 1) ult.ate = Math.max(ult.ate, e.ate);
+          else lista.push({ nome: limparNome(e.nome), de: e.de, ate: e.ate });
+          porNome.set(e.nome, lista);
+        }
+        sel.historia = { carregando: false, trechos: [...porNome.values()].flat().sort((a, b) => a.de - b.de) };
+        if (estado.selecao === sel) { renderTempoPonto(); renderMarcas(); }
+      };
+      setTimeout(lote, 0);
+    }
+
+    /** Trechos da linha do tempo que fazem sentido para o ponto escolhido. */
+    function faixasDaSelecao() {
+      const sel = estado.selecao;
+      if (!sel) return [];
+      const out = [];
+      const ate = T.ANO_MAX;
+      const lugar = sel.tipo === 'lugar' ? sel.hoje : (sel.tipo === 'evento' && sel.ev.la != null ? [sel.ev.lo, sel.ev.la] : null);
+      if (sel.tipo === 'evento') {
+        const p = T.posicaoDe(sel.ev.a);
+        out.push({ id: 'evento', rotulo: 'Perto do evento', de: T.anoEm(Math.max(0, p - 0.04)), ate: T.anoEm(Math.min(1, p + 0.04)) });
+      }
+      if (lugar && dados.paleo) {
+        const desde = dados.paleo.desdeQuando(lugar);
+        if (desde) {
+          const de = T.arredondar(T.PRESENTE - desde * 1e6);
+          out.push({ id: 'terra', de, ate, rotulo: desde >= dados.paleo.MAX_MA ? 'Desde 1 bilhão de anos atrás (início do modelo de placas)' : `Desde que esta terra aparece no modelo de placas (${T.formatar(de)})` });
+        }
+      }
+      const trechos = sel.historia?.trechos || [];
+      if (lugar && trechos.length) {
+        out.push({ id: 'estados', de: trechos[0].de, ate, rotulo: `Estados neste lugar (de ${anoCurto(trechos[0].de)} a hoje)` });
+      }
+      if (sel.tipo === 'lugar' && sel.entidadeNome) {
+        const hist = dados.acervo.historico(sel.entidadeNome);
+        if (hist.length) {
+          let de = hist[0].de, fim = hist[hist.length - 1].ate;
+          if (fim - de < 20) { de -= 10; fim += 10; }
+          out.push({ id: 'entidade', de, ate: Math.min(T.ANO_MAX, fim), rotulo: `${limparNome(sel.entidadeNome)} (de ${anoCurto(hist[0].de)} a ${anoCurto(hist[hist.length - 1].ate)})` });
+        }
+      }
+      if (sel.tipo === 'oceano' && sel.oceano.origem) {
+        out.push({ id: 'origem', de: sel.oceano.origem.ano, ate, rotulo: `Desde que o oceano se forma (${T.formatar(sel.oceano.origem.ano)}, aproximado)` });
+      }
+      if (sel.tipo === 'continente') {
+        const primeiro = dados.acervo.entidades.reduce((m, e) => (e.continente === sel.nome && e.de < m ? e.de : m), Infinity);
+        if (Number.isFinite(primeiro)) out.push({ id: 'estados', de: primeiro, ate, rotulo: `Desde os primeiros Estados registrados (${anoCurto(primeiro)})` });
+      }
+      return out;
+    }
+
+    /** Bloco "linha do tempo deste ponto" da ficha: trechos para ajustar a barra e quem esteve ali. */
+    function renderTempoPonto() {
+      const alvo = painel.querySelector('#globo-ponto-tempo');
+      const sel = estado.selecao;
+      if (!alvo || !sel || sel.tipo === 'corpo') return;
+      const faixas = faixasDaSelecao();
+      const atual = estado.faixa;
+      const hist = sel.historia;
+      const lugar = sel.tipo === 'lugar' || (sel.tipo === 'evento' && sel.ev.la != null);
+      const y = estado.ano;
+      alvo.innerHTML = `
+        <div class="globo-rotulo">Linha do tempo ${sel.tipo === 'oceano' ? 'deste oceano' : sel.tipo === 'continente' ? 'deste continente' : 'deste ponto'}</div>
+        ${faixas.length ? `<div class="globo-faixas">
+          <button class="chip ${!atual ? 'chip-active' : ''}" data-faixa="">A história toda</button>
+          ${faixas.map((f, i) => `<button class="chip ${atual && atual.id === f.id ? 'chip-active' : ''}" data-faixa="${i}">${esc(f.rotulo)}</button>`).join('')}
+        </div>` : ''}
+        ${lugar ? (hist && hist.carregando ? '<p class="hint">Procurando quem esteve aqui…</p>'
+          : hist && hist.trechos.length ? `<p class="hint">Estados e povos com fronteira registrada neste ponto. Clique num deles para ir à época.</p>
+            <div class="globo-trechos">${hist.trechos.map(t => `
+              <button class="globo-trecho ${y >= t.de && y <= t.ate ? 'ativo' : ''}" data-ir="${t.de}">
+                <span>${esc(anoCurto(t.de))} a ${esc(anoCurto(t.ate))}</span><strong>${esc(t.nome)}</strong>
+              </button>`).join('')}</div>`
+          : '<p class="hint">Nenhum Estado com fronteira registrada neste ponto. Isso não quer dizer que não havia gente.</p>') : ''}`;
+      alvo.querySelectorAll('[data-faixa]').forEach(b => b.addEventListener('click', () => usarFaixa(b.dataset.faixa === '' ? null : faixas[Number(b.dataset.faixa)])));
+      alvo.querySelectorAll('[data-ir]').forEach(b => b.addEventListener('click', () => definirAno(Number(b.dataset.ir))));
+    }
 
     function mostrarFicha({ rotulo, titulo, bandeira, legendaBandeira, imagemCor, dadosFicha = {}, texto, secoes = {}, ia, acoes = '' }) {
       const id = {};
       fichaAtual = id;
-      ficha.innerHTML = `
-        <button class="globo-ficha-fechar" title="Fechar" aria-label="Fechar">✕</button>
+      const nova = opcoesFicha.nova;
+      painel.innerHTML = `
+        <div class="globo-ficha globo-ficha-painel">
+        <button class="globo-ficha-fechar" title="Fechar (Esc)" aria-label="Fechar">✕</button>
         <div class="globo-ficha-cabeca">
           ${bandeira ? `<figure class="globo-bandeira"><img src="${esc(bandeira)}" alt="Bandeira" />${legendaBandeira ? `<figcaption>${esc(legendaBandeira)}</figcaption>` : ''}</figure>` : ''}
           ${imagemCor ? `<span class="globo-ficha-astro" style="background:radial-gradient(circle at 35% 35%, #fff 0%, ${imagemCor} 35%, #111 100%)"></span>` : ''}
@@ -671,13 +952,15 @@
         ${Object.keys(secoes).length ? `<div class="globo-ficha-secoes">${Object.entries(secoes).map(([k, v]) =>
           `<section><h3>${esc(k)}</h3><p>${esc(v)}</p></section>`).join('')}</div>` : ''}
         ${ia ? `<div class="globo-ficha-ia-titulo">${esc(ia.titulo)}</div><div class="globo-ficha-ia" id="globo-ficha-ia"></div>` : ''}
-        <div class="globo-acoes">${acoes}</div>`;
-      fichaFundo.classList.remove('hidden');
-      ficha.scrollTop = 0;
-      ficha.querySelector('.globo-ficha-fechar').addEventListener('click', fecharFicha);
-      ficha.querySelectorAll('[data-chat]').forEach(b => b.addEventListener('click', () => abrirChat(b.dataset.chat)));
-      ficha.querySelectorAll('[data-voltar-terra]').forEach(b => b.addEventListener('click', () => trocarModo('terra')));
-      if (ia) prepararIA(ia, id);
+        <div class="globo-acoes">${acoes}</div>
+        ${estado.selecao && estado.selecao.tipo !== 'corpo' ? '<section class="globo-ponto-tempo" id="globo-ponto-tempo"></section>' : ''}
+        </div>`;
+      if (nova) painel.scrollTop = 0;
+      painel.querySelector('.globo-ficha-fechar').addEventListener('click', limparSelecao);
+      painel.querySelectorAll('[data-chat]').forEach(b => b.addEventListener('click', () => abrirChat(b.dataset.chat)));
+      painel.querySelectorAll('[data-voltar-terra]').forEach(b => b.addEventListener('click', () => trocarModo('terra')));
+      renderTempoPonto();
+      if (ia) prepararIA(ia, id, opcoesFicha.auto);
     }
 
     // seções que a IA preenche, por tipo de lugar e época
@@ -688,13 +971,19 @@
     }
     const faixa = y => (T.PRESENTE - y > 20000 ? T.arredondar(y) : y < 1500 ? Math.round(y / 25) * 25 : Math.round(y / 5) * 5);
 
-    function prepararIA(ia, id) {
-      const alvo = ficha.querySelector('#globo-ficha-ia');
+    function prepararIA(ia, id, auto = true) {
+      const alvo = painel.querySelector('#globo-ficha-ia');
       const cache = lerCacheIA()[ia.chave];
       if (cache) return mostrarSecoesIA(alvo, cache);
       if (!E().ui.temChave()) {
         alvo.innerHTML = E().ui.avisoChave(`Para ver ${ia.campos.slice(0, 4).join(', ').toLowerCase()} e mais desta época, configure sua chave da OpenRouter.`);
         E().ui.ligarAvisos(alvo);
+        return;
+      }
+      // ao arrastar a linha do tempo não gera sozinho (seria um pedido à IA a cada ano): espera o clique
+      if (!auto) {
+        alvo.innerHTML = `<button class="secondary-btn" id="globo-ia-gerar">✨ Gerar com IA</button>`;
+        alvo.querySelector('#globo-ia-gerar').addEventListener('click', () => gerarIA(ia, alvo, id));
         return;
       }
       gerarIA(ia, alvo, id);
@@ -755,9 +1044,10 @@
     function abrirFichaLugar(entidade, pais, antigo = null) {
       const y = estado.ano;
       const quando = T.formatar(y);
-      estado.destaque = { entidade, pais, peca: antigo ? antigo.peca : null };
+      estado.destaque = { entidade, pais, peca: antigo && antigo.peca ? antigo.peca : null };
       pedirDesenho();
       const paisNome = pais ? nomes.paisPt(pais.info) : null;
+      const semPais = !entidade && !pais;
       const moderno = !!(entidade && pais && limparNome(entidade.nome) === paisNome);
       const dadosFicha = {};
       let titulo, rotulo, texto = '';
@@ -772,23 +1062,25 @@
         if (pais && !moderno) dadosFicha['Onde hoje fica'] = { html: `${pais.info.iso2 ? `<img class="globo-bandeira-mini" src="${esc(bandeiraUrl(pais.info))}" alt="" />` : ''}${esc(paisNome)}` };
         if (moderno) Object.assign(dadosFicha, dadosDoPaisAtual(pais, y));
       } else {
-        titulo = paisNome;
-        rotulo = `Região em ${quando}`;
+        titulo = semPais ? 'Este ponto' : paisNome;
+        rotulo = `${semPais ? 'Ponto' : 'Região'} em ${quando}`;
         texto = y < dados.acervo.primeiroAno ? 'Nesta época ainda não há registros de Estados.' : 'Nenhum Estado com fronteira registrada aqui neste ano. Isso não quer dizer que não havia gente: muitos povos não formaram Estados ou não têm mapa conhecido.';
-        dadosFicha['Continente'] = pais.info.continent || '—';
-        if (antigo) dadosFicha['Latitude nesta época'] = latitudeTexto(antigo.latitude);
+        if (antigo && antigo.ausente) texto = 'Nesta época, a terra deste ponto ainda não aparece no modelo de placas, então não dá para dizer onde ela estava.';
+        dadosFicha['Continente'] = semPais ? '—' : (pais.info.continent || '—');
+        if (antigo && !antigo.ausente) dadosFicha[dados.paleo && maDoAno(y) > dados.paleo.MAX_MA ? 'Latitude há 1 bilhão de anos' : 'Latitude nesta época'] = latitudeTexto(antigo.latitude);
         if (y >= 1960) Object.assign(dadosFicha, dadosDoPaisAtual(pais, y));
       }
       const usarBandeira = !!(pais && pais.info.iso2 && (moderno || (!entidade && y >= 1900)));
       const lugar = entidade
         ? `${titulo} (${entidade.continente || '?'}${pais && !moderno ? `, na região onde hoje fica ${paisNome}` : ''})`
+        : semPais ? `o ponto de latitude ${estado.selecao?.hoje ? latitudeTexto(estado.selecao.hoje[1]) : '?'} e longitude ${estado.selecao?.hoje ? Math.round(estado.selecao.hoje[0]) : '?'}° (coordenadas de hoje)`
         : `a região onde hoje fica ${paisNome} (${pais.info.continent || '?'})`;
       fichaLugarAtual = lugar;
       mostrarFicha({
         rotulo, titulo, texto, dadosFicha,
         bandeira: usarBandeira ? bandeiraUrl(pais.info) : null,
         legendaBandeira: usarBandeira && !moderno ? 'Bandeira atual' : '',
-        ia: { titulo: `Como era em ${quando}`, chave: `ficha|lugar|${lugar}|${faixa(y)}`, campos: secoesIA(y, 'lugar'), pedido: `Época: ${quando} (${eraDoAno(y).nome}). Lugar: ${lugar}.${antigo ? ` Pela reconstrução das placas, nessa época essa região estava a ${latitudeTexto(antigo.latitude)}.` : ''}` },
+        ia: { titulo: `Como era em ${quando}`, chave: `ficha|lugar|${lugar}|${faixa(y)}`, campos: secoesIA(y, 'lugar'), pedido: `Época: ${quando} (${eraDoAno(y).nome}). Lugar: ${lugar}.${antigo && !antigo.ausente ? ` Pela reconstrução das placas, ${dados.paleo && maDoAno(y) > dados.paleo.MAX_MA ? 'há 1 bilhão de anos (a época mais antiga do modelo)' : 'nessa época'} essa região estava a ${latitudeTexto(antigo.latitude)}.` : ''}` },
         acoes: `<button class="secondary-btn" data-chat="lugar">💬 Conversar sobre isso</button>
           ${entidade && entidade.wikipedia ? `<a class="secondary-btn" href="https://en.wikipedia.org/wiki/${encodeURIComponent(entidade.wikipedia.replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikipedia (inglês)</a>` : ''}`,
       });
@@ -800,8 +1092,10 @@
       estado.destaque = { oceano: o };
       pedirDesenho();
       fichaLugarAtual = `o ${o.nome}`;
+      const antes = o.origem && y < o.origem.ano;
       mostrarFicha({
         rotulo: `${o.nome.startsWith('Mar') ? 'Mar' : 'Oceano'} · como é hoje`, titulo: o.nome, dadosFicha: o.dados, secoes: o.secoes,
+        texto: o.origem ? `${antes ? `Em ${quando} este oceano ainda não existia. ` : ''}Origem: ${o.origem.texto}` : '',
         ia: y < 1950 ? { titulo: `Como era em ${quando}`, chave: `ficha|oceano|${o.id}|${faixa(y)}`, campos: secoesIA(y, 'oceano'), pedido: `Época: ${quando} (${eraDoAno(y).nome}). Lugar: ${o.nome}. Diga como era esse oceano (ou a região dele) nessa época: forma e posição, clima, vida e, se havia gente, como era usado.` } : null,
         acoes: '<button class="secondary-btn" data-chat="lugar">💬 Conversar sobre isso</button>',
       });
@@ -810,6 +1104,7 @@
     function abrirFichaContinente(nome) {
       const c = dados.continentes[nome];
       if (!c) return;
+      estado.destaque = null;
       const y = estado.ano;
       const quando = T.formatar(y);
       fichaLugarAtual = `o continente ${nome}`;
@@ -940,23 +1235,23 @@
       const x = ev.offsetX, y = ev.offsetY;
       if (estado.modo === 'solar') {
         const c = corpoEm(x, y);
-        if (c) abrirFichaCorpo(c);
+        if (c) selecionar({ tipo: 'corpo', corpo: c });
         return;
       }
       const evento = eventoEm(x, y);
-      if (evento) return abrirFichaEvento(evento);
+      if (evento) return selecionar({ tipo: 'evento', ev: evento });
       const p = pontoNoGlobo(x, y);
       if (!p) return;
       if (modoPaleo()) {
         // tempo profundo: o mar de hoje não existia; na terra, abre a região de hoje que estava ali
         const antigo = lugarAntigo(p);
-        if (antigo && antigo.pais) abrirFichaLugar(null, antigo.pais, antigo);
+        if (antigo) selecionar({ tipo: 'lugar', hoje: antigo.hoje });
         return;
       }
       const entidade = entidadeEm(p);
       const pais = paisEm(p);
-      if (entidade || pais) return abrirFichaLugar(entidade, pais);
-      if (!emTerra(p)) { const o = oceanoNo(p); if (o) abrirFichaOceano(o); }
+      if (entidade || pais) return selecionar({ tipo: 'lugar', hoje: p, preferida: entidade });
+      if (!emTerra(p)) { const o = oceanoNo(p); if (o) selecionar({ tipo: 'oceano', oceano: o }); }
     });
     canvas.addEventListener('pointerleave', () => {
       tooltip.classList.add('hidden');
@@ -1034,11 +1329,11 @@
     });
 
     // linha do tempo
-    slider.addEventListener('input', () => definirAno(T.anoEm(Number(slider.value) / 10000), { mover: false }));
+    slider.addEventListener('input', () => definirAno(anoDaPos(Number(slider.value) / 10000), { mover: false }));
     slider.addEventListener('keydown', ev => {
       if (['ArrowRight', 'ArrowUp', 'ArrowLeft', 'ArrowDown'].includes(ev.key)) {
         ev.preventDefault();
-        definirAno(T.proximo(estado.ano, ev.key === 'ArrowRight' || ev.key === 'ArrowUp' ? 1 : -1));
+        definirAno(proximoAno(estado.ano, ev.key === 'ArrowRight' || ev.key === 'ArrowUp' ? 1 : -1));
       }
     });
     view.querySelector('#globo-atalhos').addEventListener('click', ev => {
@@ -1056,11 +1351,11 @@
     function pararPlay() { clearInterval(timerPlay); timerPlay = null; play.textContent = '▶'; }
     play.addEventListener('click', () => {
       if (timerPlay) return pararPlay();
-      if (estado.ano >= T.ANO_MAX) definirAno(T.ANO_MIN);
+      if (estado.ano >= anoMax()) definirAno(anoMin());
       play.textContent = '❚❚';
       timerPlay = setInterval(() => {
-        if (!vivo() || estado.ano >= T.ANO_MAX || estado.modo !== 'terra') return pararPlay();
-        definirAno(T.proximo(estado.ano, 1));
+        if (!vivo() || estado.ano >= anoMax() || estado.modo !== 'terra') return pararPlay();
+        definirAno(proximoAno(estado.ano, 1));
       }, 120);
     });
 
@@ -1082,6 +1377,7 @@
     const aoRedimensionar = () => { if (!vivo()) return window.removeEventListener('resize', aoRedimensionar); medir(); pedirDesenho(); };
     window.addEventListener('resize', aoRedimensionar);
     renderFiltros();
+    renderMarcas();
     medir();
     definirAno(estado.ano);
   }
