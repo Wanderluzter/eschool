@@ -1,6 +1,6 @@
 # Eschool — enciclopédia de estudo e teste de conhecimento
 
-O Eschool é um ambiente pessoal de aprendizado: uma enciclopédia com 14 matérias e 171 temas, lição por tema, testes com perguntas geradas por IA (múltipla escolha, várias corretas, verdadeiro ou falso, resposta curta e dissertativa) e uma análise do que você sabe em cinco camadas. Continua tendo o chat com agentes de IA, glossário, trilhas e as ferramentas de apoio (calculadora, mapa mundi, tabela periódica).
+O Eschool é um ambiente pessoal de aprendizado: uma enciclopédia com 14 matérias e 171 temas, lição por tema, testes com perguntas geradas por IA (múltipla escolha, várias corretas, verdadeiro ou falso, resposta curta e dissertativa) e uma análise do que você sabe em cinco camadas. Tem um agente de IA especialista para cada matéria, coordenados por um Orquestrador, trilhas em forma de linha do tempo (por matéria e uma geral, com as ligações entre matérias), glossário e as ferramentas de apoio (calculadora, mapa mundi, tabela periódica).
 
 Este app é **estático** (HTML/CSS/JS puro, sem build step) e roda inteiramente no seu navegador.
 
@@ -52,13 +52,14 @@ app/
     data.js              carrega catálogo, lições e bancos de perguntas
     markdown.js          renderizador de Markdown seguro para as lições
     ui.js                pequenos componentes visuais compartilhados
-    agents.js            prompts de sistema do orquestrador + agentes especialistas
+    agents.js            orquestrador, agente de glossário e um agente especialista por matéria (prompts montados de data/agentes.json)
+    orquestrador.js      roteamento das perguntas, base de conhecimento de cada agente e respostas conjuntas
     openrouter.js        integração client-side com a API da OpenRouter
     chat.js              painel de chat global
     notepad.js            bloco de notas on-demand (persistente)
     settings.js           painel de configurações (chave de API)
     glossary.js           telas do glossário (lista + página por termo)
-    trilhas.js            telas de trilhas (grafo de pré-requisitos + atividades)
+    trilhas.js            linhas do tempo: geral (uma linha por matéria, com ligações entre matérias) e por matéria (uma linha por área)
     globo/
       tempo.js             escala da linha do tempo (log no tempo profundo, linear na história)
       fronteiras.js        decodifica as fronteiras históricas e diz quais existiam em cada ano
@@ -73,7 +74,10 @@ app/
   data/
     catalogo.json         matérias, áreas e temas (gerado por scripts/gen_catalogo.py)
     licoes/<tema>.json     lições escritas e revisadas, com banco de perguntas
-    trilhas.json          grafo de temas das 3 áreas piloto (Matemática, História, Filosofia)
+    trilhas.json          objetivos de aprendizagem antigos de 24 temas das 3 áreas piloto (mostrados no detalhe do tema)
+    conexoes.json         ligações entre temas: é base para, é aplicado em, dá contexto a (gerado por scripts/gen_conexoes.py)
+    agentes.json          o agente de cada matéria: persona, metodologia, regras, quando chamar outro agente e palavras-chave
+    textos-materias.json  texto de apresentação de cada matéria e de cada área, com obras de referência
     glossario.json         verbetes do glossário, com referências visuais
     atividades.json        banco de atividades por tema
     countries.json         dados de ~170 países (continente, capital, idioma, moeda)
@@ -107,27 +111,50 @@ app/
 
 ### Como adicionar conteúdo
 
+- **Ligações entre temas:** edite a lista em `scripts/gen_conexoes.py` e rode `python3 scripts/gen_conexoes.py app/data/catalogo.json app/data/conexoes.json` (o script recusa ids que não existem).
+- **Agentes e textos das matérias:** `scripts/gen_agentes.py` e `scripts/gen_textos_materias.py`, do mesmo jeito.
 - **Temas novos:** edite a lista em `scripts/gen_catalogo.py` e rode `python3 scripts/gen_catalogo.py app/data/catalogo.json`. Os ids dos temas existentes não mudam.
 - **Lição escrita à mão:** crie `app/data/licoes/<id-do-tema>.json` seguindo o formato das lições que já existem (`secoes` em Markdown, `conceitos`, `erros_comuns`, `conexoes`, `questoes`) e rode o gerador de novo para marcar o tema como "lição pronta".
-- **Testes automáticos:** `node tests/globo.test.js` confere a linha do tempo, as fronteiras, os nomes e os dados do Globo. `node tests/motor.test.js` confere todas as perguntas das lições, a correção, a rubrica, a calibração e a revisão espaçada.
+- **Testes automáticos:** `node tests/conteudo.test.js` confere as ligações das linhas do tempo, os agentes, os textos das matérias e o roteamento do Orquestrador. `node tests/globo.test.js` confere a linha do tempo, as fronteiras, os nomes e os dados do Globo. `node tests/motor.test.js` confere todas as perguntas das lições, a correção, a rubrica, a calibração e a revisão espaçada.
 - **Formato das perguntas:** veja `FORMATO_QUESTOES` em `app/js/ia.js`. Todo item tem `tipo`, `enunciado`, `explicacao`, `conceitos`, `bloom` e `dificuldade` (1 a 5); dissertativas têm `resposta_esperada` e `rubrica`.
 
 ## O que já funciona
 
 - Enciclopédia, testes, análise em camadas, progresso e revisões (seção acima).
-- Chat com 4 agentes (Orquestrador + Matemática + História + Filosofia), acessível em qualquer tela via botão flutuante 💬.
+- Chat com 16 agentes: o Orquestrador, um especialista para cada uma das 14 matérias e o agente de Glossário, acessível em qualquer tela via botão flutuante 💬 (ver "Como funcionam os agentes").
 - Modo socrático (padrão) vs. modo direto, alternável no próprio painel de chat.
 - Bloco de notas pessoal (📝), salvo automaticamente no navegador.
 - Glossário com página própria por termo (16 verbetes nas 3 áreas piloto), com imagens de referência histórica/visual quando disponíveis.
-- Trilhas com grafo de pré-requisitos (8 temas por área) e atividades práticas por tema.
+- Trilhas em linha do tempo (`#/trilhas`): a linha do tempo geral tem uma linha por matéria, do nível Fundamentos ao Especialista, com 128 ligações entre matérias (por exemplo, Revolução Industrial dá contexto às leis da termodinâmica; função exponencial é base para juros compostos e pH). Clique num tema para destacar o que leva até ele e o que ele abre, com alcance ajustável. Cada matéria tem a sua linha do tempo (`#/trilhas/<matéria>`), com uma linha por área, os temas na ordem de estudo, as ligações entre áreas e as pontes que chegam de outras matérias e saem para elas. Temas já testados mostram o seu domínio.
+- Texto de apresentação em cada matéria (o que é, por que estudar, como estudar, obras de referência, texto de cada área) e um quadro do que a matéria já tem e do que falta.
 - Calculadora científica básica.
 - Mapa mundi real e navegável em 2D (clique em qualquer país para ver capital, continente, idioma e moeda).
 - Tabela periódica interativa com os 118 elementos.
 - **Globo da história** (aba Globo, `#/globo`): o planeta em 3D que você gira e aproxima, com uma linha do tempo arrastável da formação da Terra (4,54 bilhões de anos atrás) até 2024. Ao arrastar, o globo e o painel mudam na hora, do macro ao micro: a era do planeta, o panorama de cada continente, os Estados e povos com fronteira registrada naquele ano (de 3400 a.C. em diante) e os eventos com lugar no mapa. A página inteira é o globo, com a linha do tempo flutuando embaixo e o texto à direita. Dá para filtrar por continente e mostrar os nomes dos oceanos. Clique num Estado, país, oceano, continente ou ponto vermelho para abrir uma ficha: bandeira, população e PIB do ano (Banco Mundial, de 1960 em diante), capital, moeda e idiomas e, com a chave da OpenRouter, clima, população, fauna, flora, economia, governo e política daquele lugar naquela época (marcado como texto da IA e guardado no navegador). O botão **Sistema solar** mostra o Sol e os oito planetas em visão heliocêntrica, com as órbitas reais (elípticas e inclinadas) e a posição de cada planeta na data, que você pode acelerar; clique num planeta para ver gravidade, atmosfera, temperatura, luas e mais.
 
+## Como funcionam os agentes
+
+- **Onde rodam:** no seu navegador. O app chama a API da OpenRouter direto do navegador, com a sua chave (⚙️ Configurações). Não há servidor do Eschool no meio.
+- **Qual modelo:** o que você escolher em Configurações (padrão `openai/gpt-4o-mini`). Todos os agentes usam o mesmo modelo; o que muda é a especialização.
+- **Como cada agente é "treinado":** não há ajuste fino de modelo (isso pediria um servidor, uma base de exemplos e custo de treino). Cada especialista é especializado por instruções e por uma base de conhecimento montada do próprio Eschool a cada pergunta:
+  1. a definição dele em `data/agentes.json` (persona, metodologia, regras, o que nunca fazer, quando pedir apoio a outro agente);
+  2. o mapa da matéria (áreas, temas na ordem da trilha e conceitos), o texto da matéria e as pontes com outras matérias;
+  3. o seu progresso nos testes daquela matéria (domínio médio, temas fracos e fortes);
+  4. trechos das lições dos temas mais ligados à pergunta (as lições escritas ou as geradas por IA e salvas no navegador).
+  A mesma persona também é usada quando a IA gera a lição, as perguntas e a correção de um tema daquela matéria.
+- **Orquestrador:** escolha "🧭 Orquestrador (automático)" no chat. Ele pontua a pergunta pelas palavras-chave de cada agente e pelos títulos e conceitos dos temas, sem custo. Se a pergunta não ficar clara, faz uma chamada curta à IA para classificar. Com uma matéria, o especialista responde. Com duas ou três, cada especialista escreve a sua parte em paralelo e o Orquestrador junta tudo numa resposta só, dizendo de que matéria vem cada parte. A rota aparece acima da resposta (por exemplo, "🧭 → 📐 Matemática + 💰 Educação Financeira").
+- **Custo:** uma pergunta a um especialista é uma chamada à OpenRouter; uma pergunta que cruza matérias custa uma chamada por especialista mais a de integração (e, às vezes, uma chamada curta de roteamento).
+- **Sem chave:** o roteamento local funciona, mas as respostas precisam da chave.
+
+## Conferência do conteúdo
+
+`node scripts/conferir_conteudo.js docs/conferencia-conteudo.md` gera um relatório do que cada matéria tem (texto, áreas, agente, lições escritas, atividades, glossário, ligações) e do que falta. O relatório atual está em `docs/conferencia-conteudo.md`.
+
 ## O que ainda não existe (próximos passos)
 
 - Lições escritas e revisadas para todos os 171 temas (hoje são 6; os demais usam lição gerada por IA).
+- Glossário e atividades prontas nas 11 matérias que ainda não têm (hoje só Matemática, História e Filosofia).
+- Linha do tempo histórica do conhecimento (quando cada ideia surgiu), ligada ao Globo da história.
 - Diagnóstico inicial que posiciona você em cada matéria antes do primeiro tema.
 - Globo da história, próximas versões: posição real dos continentes no tempo profundo (reconstruções paleogeográficas, como GPlates/PALEOMAP), relevo e textura em WebGL, luas e planetas anões no Sistema Solar, população histórica antes de 1960 com fonte citável, muito mais eventos locais (por exemplo, importados do Wikidata) e fronteiras de povos sem Estado.
 - Backend/persistência em nuvem (hoje tudo fica local no navegador via `localStorage`).

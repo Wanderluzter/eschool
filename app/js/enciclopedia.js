@@ -2,7 +2,6 @@
 (function () {
   const E = window.Eschool;
   const esc = s => E.md.esc(s);
-  const TRILHAS_PILOTO = { matematica: 'Matemática', historia: 'História', filosofia: 'Filosofia' };
 
   function consolidado() { return E.analise.consolidar(E.store.progresso().tentativas); }
 
@@ -56,18 +55,21 @@
     const cons = consolidado();
     const estados = E.store.progresso().temas;
     const gerados = id => !!E.store.licaoGerada(id);
+    const texto = (E.data.textosMaterias || {})[m.id];
     view.innerHTML = `
       <div class="page-header">
         <a class="back-link" href="#/enciclopedia">← Enciclopédia</a>
         <h1 style="color:${m.cor}">${m.icone} ${esc(m.nome)}</h1>
         <div class="acoes-linha">
           <button class="secondary-btn" id="mat-tutor">💬 Estudar ${esc(m.nome)} com o tutor</button>
-          ${TRILHAS_PILOTO[m.id] ? `<a class="secondary-btn" href="#/trilhas/${encodeURIComponent(TRILHAS_PILOTO[m.id])}">🗺️ Grafo de pré-requisitos</a>` : ''}
+          <a class="secondary-btn" href="#/trilhas/${encodeURIComponent(m.id)}">🗺️ Linha do tempo da matéria</a>
         </div>
       </div>
+      ${textoMateria(m)}
       ${m.areas.map(a => `
         <section class="area-bloco">
           <h2>${esc(a.nome)}</h2>
+          ${texto && texto.areas && texto.areas[a.id] ? `<p class="area-intro">${esc(texto.areas[a.id])}</p>` : ''}
           <div class="temas-lista">
             ${a.temas.map((t, i) => {
               const st = cons.temas[t.id];
@@ -89,6 +91,45 @@
       agentId: E.ui.agenteDaMateria(m),
       context: `O usuário quer estudar ${m.nome}. Áreas disponíveis na enciclopédia: ${m.areas.map(a => a.nome).join(', ')}.`,
     }));
+  }
+
+  /** O que a matéria já tem no Eschool e o que ainda falta. */
+  function cobertura(m) {
+    const temas = m.areas.flatMap(a => a.temas);
+    const escritas = temas.filter(t => t.licao).length;
+    const ia = temas.filter(t => !t.licao && E.store.licaoGerada(t.id)).length;
+    const atividades = temas.filter(t => ((E.data.atividades || {})[t.id] || []).length).length;
+    const verbetes = (E.data.glossario || []).filter(g => g.area === m.nome).length;
+    const lig = ((E.data.conexoes && E.data.conexoes.ligacoes) || []);
+    const pontes = lig.filter(l => (l.de.split('.')[0] === m.id) !== (l.para.split('.')[0] === m.id)).length;
+    const agente = !!E.AGENTS[m.id];
+    const item = (ok, txt) => `<span class="${ok ? '' : 'falta'}">${ok ? '✓' : '○'} ${esc(txt)}</span>`;
+    return `<div class="cobertura">
+      ${item(agente, agente ? `agente de ${m.nome}` : 'sem agente próprio')}
+      ${item(escritas === temas.length, `${escritas} de ${temas.length} lições escritas`)}
+      ${ia ? item(true, `${ia} lição(ões) gerada(s) por IA neste navegador`) : ''}
+      ${item(atividades > 0, `${atividades} tema(s) com atividade pronta`)}
+      ${item(verbetes > 0, `${verbetes} verbete(s) no glossário`)}
+      ${item(pontes > 0, `${pontes} ligações com outras matérias`)}
+    </div>`;
+  }
+
+  function textoMateria(m) {
+    const t = (E.data.textosMaterias || {})[m.id];
+    if (!t) return `<section class="materia-texto">${cobertura(m)}</section>`;
+    return `
+      <section class="materia-texto" style="border-top:4px solid ${m.cor}">
+        <p><strong>${esc(t.resumo)}</strong></p>
+        <p>${esc(t.apresentacao)}</p>
+        <details>
+          <summary>Por que estudar e como estudar ${esc(m.nome)}</summary>
+          <h2>Por que estudar</h2><p>${esc(t.por_que)}</p>
+          <h2>Como estudar</h2><p>${esc(t.como_estudar)}</p>
+          ${(t.referencias || []).length ? `<h2>Obras de referência</h2><ul>${t.referencias.map(r => `<li>${esc(r)}</li>`).join('')}</ul>` : ''}
+        </details>
+        <h2>O que já tem nesta matéria</h2>
+        ${cobertura(m)}
+      </section>`;
   }
 
   function renderLicao(licao) {

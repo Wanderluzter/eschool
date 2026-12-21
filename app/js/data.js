@@ -8,26 +8,33 @@ window.Eschool.data = {
   atividades: null,
   countries: null,
   periodicTable: null,
+  conexoes: null,       // ligações entre temas (dentro e entre matérias), para as linhas do tempo
+  agentes: null,        // definição do agente especialista de cada matéria
+  textosMaterias: null, // texto de apresentação de cada matéria e de suas áreas
   indice: {}, // temaId -> { tema, materia, area, ordem }
   ready: null,
 };
 
 window.Eschool.data.ready = (async function loadAll() {
   const D = window.Eschool.data;
-  const [catalogo, trilhas, glossario, atividades, countries, periodicTable] = await Promise.all([
+  const [catalogo, trilhas, glossario, atividades, countries, periodicTable, conexoes, agentes, textosMaterias] = await Promise.all([
     fetch('data/catalogo.json').then(r => r.json()),
     fetch('data/trilhas.json').then(r => r.json()),
     fetch('data/glossario.json').then(r => r.json()),
     fetch('data/atividades.json').then(r => r.json()),
     fetch('data/countries.json').then(r => r.json()),
     fetch('data/periodic-table.json').then(r => r.json()),
+    fetch('data/conexoes.json').then(r => r.json()),
+    fetch('data/agentes.json').then(r => r.json()),
+    fetch('data/textos-materias.json').then(r => r.json()),
   ]);
-  Object.assign(D, { catalogo, trilhas, glossario, atividades, countries, periodicTable });
+  Object.assign(D, { catalogo, trilhas, glossario, atividades, countries, periodicTable, conexoes, agentes, textosMaterias: textosMaterias.materias || {} });
   catalogo.materias.forEach(materia => {
     materia.areas.forEach(area => {
       area.temas.forEach((tema, ordem) => { D.indice[tema.id] = { tema, materia, area, ordem }; });
     });
   });
+  if (window.Eschool.agentes) window.Eschool.agentes.registrar(D);
   return D;
 })();
 

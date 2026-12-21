@@ -112,7 +112,9 @@
           <li><strong>Correção</strong>: objetivas na hora; abertas corrigidas por IA com critérios (rubrica) ou por autoavaliação guiada.</li>
           <li><strong>Análise em camadas</strong>: nota, domínio por conceito, nível de raciocínio (taxonomia de Bloom), confiança x acerto e evolução com revisão espaçada.</li>
           <li><strong>Progresso</strong> salvo neste navegador, com backup para exportar e importar.</li>
-          <li>Chat com tutores, glossário, trilhas com grafo de pré-requisitos, calculadora, mapa mundi e tabela periódica.</li>
+          <li><strong>Trilhas</strong> como linhas do tempo: uma linha por matéria, com as áreas e os temas na ordem de estudo, e uma linha do tempo geral com as ligações entre matérias, mostrando onde um conhecimento sustenta, é aplicado ou dá contexto a outro.</li>
+          <li><strong>Agentes</strong>: um especialista por matéria (14) e um Orquestrador que escolhe o especialista certo ou junta vários quando a pergunta cruza matérias.</li>
+          <li>Glossário, calculadora, mapa mundi e tabela periódica.</li>
         </ul>
         <h2>Próximos passos</h2>
         <ul>
@@ -153,9 +155,9 @@
     } else if (parts[0] === 'trilhas' && parts.length === 1) {
       setActiveNav('trilhas');
       window.Eschool.trilhasView.renderList(view);
-    } else if (parts[0] === 'trilhas' && parts.length === 2) {
+    } else if (parts[0] === 'trilhas' && parts.length <= 3) {
       setActiveNav('trilhas');
-      window.Eschool.trilhasView.renderArea(view, parts[1]);
+      window.Eschool.trilhasView.renderArea(view, parts[1], parts[2]);
     } else if (parts[0] === 'glossario' && parts.length === 1) {
       setActiveNav('glossario');
       window.Eschool.glossaryView.renderList(view);
