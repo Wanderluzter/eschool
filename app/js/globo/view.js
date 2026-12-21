@@ -21,7 +21,8 @@
         json('data/historia/fronteiras.json'), json('data/historia/eras.json'), json('data/historia/eventos.json'),
         json('data/historia/land-110m.json'), json('data/historia/countries-110m.json'),
         json('data/historia/oceanos-continentes.json'), json('data/historia/paises-dados.json'), json('data/historia/sistema-solar.json'),
-      ]).then(([fronteiras, eras, eventos, land, paises, oc, paisesDados, solar]) => {
+        json('data/historia/paleo-merdith2021.json').catch(() => null),
+      ]).then(([fronteiras, eras, eventos, land, paises, oc, paisesDados, solar, paleoDados]) => {
         const topojson = window.topojson;
         const acervo = E().globoFronteiras.criar(fronteiras, topojson);
         const terra = topojson.feature(land, land.objects.land);
@@ -37,7 +38,10 @@
         let regioes = null;
         try { regioes = new Intl.DisplayNames(['pt-BR'], { type: 'region' }); } catch (e) { regioes = null; }
         nomes = E().globoNomes.criar(lista, regioes);
+        const d3 = window.d3;
+        const paleo = paleoDados ? E().globoPaleo.criar(paleoDados, { geoArea: d3.geoArea, geoContains: d3.geoContains }) : null;
         return {
+          paleo,
           acervo, eras, eventos: eventos.eventos, terra, paisesGeo, oceanos: oc.oceanos, continentes: oc.continentes,
           corpos: solar.corpos, notaSolar: solar.nota,
         };
@@ -86,6 +90,7 @@
       modo: 'terra',
       ano: Number.isFinite(anoRota) ? T.arredondar(anoRota) : (Number.isFinite(anoSalvo) && anoSalvo ? anoSalvo : 1500),
       rot: [-15, -20], escala: 1, continente: null, ativas: [], eventosJanela: [], hover: null, destaque: null,
+      maMostrado: null, // milhões de anos atrás que os continentes estão mostrando (anima até o ano escolhido)
       girando: false, oceanos: localStorage.getItem(LS_OCEANOS) !== '0',
       // sistema solar
       data: new Date(), velocidade: 7, solarAz: -30, solarElev: 55, solarZoom: 1, tocandoSolar: true, hoverCorpo: null,
@@ -259,16 +264,36 @@
       }
       ctx.beginPath(); caminho(graticula); ctx.strokeStyle = 'rgba(255,255,255,0.10)'; ctx.lineWidth = 0.6; ctx.stroke();
 
-      ctx.beginPath(); caminho(dados.terra);
-      ctx.fillStyle = profundo ? 'rgba(196,178,140,0.6)' : (semEstados ? '#cdbf9c' : '#d9d2bd');
-      ctx.fill();
-      ctx.strokeStyle = 'rgba(60,50,30,0.35)'; ctx.lineWidth = 0.5; ctx.stroke();
+      // terra: o litoral de hoje e, no tempo profundo, os continentes na posição da época (deriva)
+      const ma = maAtual();
+      const w = pesoPaleo(ma);
+      if (w < 1) {
+        ctx.globalAlpha = 1 - w;
+        ctx.beginPath(); caminho(dados.terra);
+        ctx.fillStyle = profundo ? 'rgba(196,178,140,0.6)' : (semEstados ? '#cdbf9c' : '#d9d2bd');
+        ctx.fill();
+        ctx.strokeStyle = 'rgba(60,50,30,0.35)'; ctx.lineWidth = 0.5; ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
+      if (w > 0) {
+        ctx.globalAlpha = w * dados.paleo.opacidade(ma);
+        ctx.beginPath(); caminho(dados.paleo.geometria(ma));
+        ctx.fillStyle = 'rgba(196,178,140,0.72)'; ctx.fill();
+        ctx.strokeStyle = 'rgba(60,50,30,0.16)'; ctx.lineWidth = 0.4; ctx.stroke();
+        ctx.globalAlpha = 1;
+      }
 
       // filtro de continente: escurece a terra dos outros continentes
       if (estado.continente) {
-        ctx.beginPath();
-        for (const f of dados.paisesGeo) if (f.info.continent !== estado.continente) caminho(f);
-        ctx.fillStyle = 'rgba(15,23,42,0.5)'; ctx.fill();
+        if (w < 0.5) {
+          ctx.beginPath();
+          for (const f of dados.paisesGeo) if (f.info.continent !== estado.continente) caminho(f);
+        } else {
+          ctx.beginPath();
+          for (const x of dados.paleo.pecasEm(ma)) if (continenteDaPeca(x.peca) !== estado.continente) caminho(x.feature);
+          ctx.globalAlpha = dados.paleo.opacidade(ma);
+        }
+        ctx.fillStyle = 'rgba(15,23,42,0.5)'; ctx.fill(); ctx.globalAlpha = 1;
       }
 
       for (const e of estado.ativas) {
@@ -287,7 +312,10 @@
       };
       if (estado.hover) contorno(dados.acervo.feature(estado.hover), 1.6, 'rgba(15,23,42,0.7)');
       if (estado.destaque?.entidade) contorno(dados.acervo.feature(estado.destaque.entidade), 2.6, '#0f172a');
-      if (estado.destaque?.pais) contorno(estado.destaque.pais, 1.6, '#0f172a', true);
+      if (estado.destaque?.peca) {
+        const x = dados.paleo.pecasEm(ma).find(p => p.peca === estado.destaque.peca);
+        if (x) contorno(x.feature, 1.6, '#0f172a', true);
+      } else if (estado.destaque?.pais) contorno(estado.destaque.pais, 1.6, '#0f172a', true);
 
       const s = ctx.createRadialGradient(cx - r * 0.4, cy - r * 0.45, r * 0.2, cx, cy, r * 1.02);
       s.addColorStop(0, 'rgba(255,255,255,0.10)'); s.addColorStop(0.7, 'rgba(0,0,0,0)'); s.addColorStop(1, 'rgba(0,0,0,0.38)');
@@ -307,8 +335,9 @@
 
       for (const ev of estado.eventosJanela) {
         if (ev.la == null || !eventoVisivel(ev)) continue;
-        if (d3.geoDistance([ev.lo, ev.la], centro) > Math.PI / 2 - 0.02) continue;
-        const [x, y] = projecao([ev.lo, ev.la]);
+        const pos = posEvento(ev);
+        if (d3.geoDistance(pos, centro) > Math.PI / 2 - 0.02) continue;
+        const [x, y] = projecao(pos);
         const sel = estado.destaque?.evento === ev;
         ctx.beginPath(); ctx.arc(x, y, sel ? 7 : 5, 0, 2 * Math.PI);
         ctx.fillStyle = sel ? '#f59e0b' : '#ef4444'; ctx.fill();
@@ -316,6 +345,73 @@
       }
       ctx.beginPath(); caminho({ type: 'Sphere' }); ctx.strokeStyle = 'rgba(15,23,42,0.4)'; ctx.lineWidth = 1; ctx.stroke();
     }
+
+    // ---------- deriva dos continentes ----------
+    const reduzirMovimento = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const maDoAno = y => Math.max(0, (T.PRESENTE - y) / 1e6);
+    /** Milhões de anos atrás que o globo mostra agora (corre atrás do ano escolhido, para a transição ser suave). */
+    function maAtual() { return estado.maMostrado == null ? maDoAno(estado.ano) : estado.maMostrado; }
+    function pesoPaleo(ma) { return dados.paleo ? E().globoPaleo.peso(ma) : 0; }
+    const modoPaleo = () => pesoPaleo(maAtual()) >= 0.5;
+    /** Onde o evento estava na época mostrada (os eventos antigos andam junto com o continente). */
+    function posEvento(ev) {
+      const ma = maAtual();
+      return pesoPaleo(ma) > 0 ? dados.paleo.posicaoEvento(ev, ma) : [ev.lo, ev.la];
+    }
+    let animacaoDeriva = null, ultimoQuadroDeriva = 0;
+    function acompanharAno() {
+      const alvo = maDoAno(estado.ano);
+      const atual = estado.maMostrado;
+      // sem animação quando não há deriva visível nos dois lados, ou se a pessoa pediu menos movimento
+      if (atual == null || reduzirMovimento || (pesoPaleo(alvo) === 0 && pesoPaleo(atual) === 0)) {
+        estado.maMostrado = alvo; cancelAnimationFrame(animacaoDeriva); animacaoDeriva = null; return;
+      }
+      if (animacaoDeriva) return;
+      ultimoQuadroDeriva = performance.now();
+      const passo = agora => {
+        if (!vivo()) return;
+        const alvoAgora = maDoAno(estado.ano);
+        const dt = Math.min(100, agora - ultimoQuadroDeriva); ultimoQuadroDeriva = agora;
+        // aproxima em escala logarítmica, como a linha do tempo: um salto de 1 bilhão de anos leva ~0,8 s
+        const de = Math.log(1 + estado.maMostrado), para = Math.log(1 + alvoAgora);
+        const k = 1 - Math.exp(-dt / 160);
+        const novo = de + (para - de) * k;
+        estado.maMostrado = Math.abs(para - novo) < 0.0005 ? alvoAgora : Math.exp(novo) - 1;
+        desenhar();
+        if (estado.maMostrado !== alvoAgora) animacaoDeriva = requestAnimationFrame(passo);
+        else animacaoDeriva = null;
+      };
+      animacaoDeriva = requestAnimationFrame(passo);
+    }
+    // continente (de hoje) de cada pedaço, para o filtro: calculado só quando o filtro é usado no tempo profundo
+    const continentes = new Map();
+    let caixasPaises = null;
+    function continenteDaPeca(peca) {
+      if (continentes.has(peca)) return continentes.get(peca);
+      if (!caixasPaises) caixasPaises = dados.paisesGeo.map(f => [f, d3.geoBounds(f)]);
+      const c = d3.geoCentroid({ type: 'Polygon', coordinates: [peca.hoje] });
+      const dentro = ([lon, lat], [[x0, y0], [x1, y1]]) => lat >= y0 - 1 && lat <= y1 + 1 && (x0 <= x1 ? lon >= x0 - 1 && lon <= x1 + 1 : lon >= x0 - 1 || lon <= x1 + 1);
+      let pais = null;
+      for (const [f, b] of caixasPaises) if (dentro(c, b) && d3.geoContains(f, c)) { pais = f; break; }
+      // pedaço fora de qualquer país (ilha pequena, terreno que hoje está no mar): o país mais perto
+      if (!pais) {
+        let menor = Infinity;
+        for (const [f, b] of caixasPaises) {
+          const dist = d3.geoDistance(c, [(b[0][0] + b[1][0]) / 2, (b[0][1] + b[1][1]) / 2]);
+          if (dist < menor) { menor = dist; pais = f; }
+        }
+      }
+      const nome = pais ? pais.info.continent : null;
+      continentes.set(peca, nome);
+      return nome;
+    }
+    /** O que há num ponto do globo na época mostrada: pedaço de continente (e onde fica hoje) ou mar. */
+    function lugarAntigo(p) {
+      const achado = dados.paleo.noPonto(p, maAtual());
+      if (!achado) return null;
+      return { ...achado, pais: paisEm(achado.hoje) };
+    }
+    const latitudeTexto = lat => `cerca de ${Math.round(Math.abs(lat))}° ${lat >= 0 ? 'N' : 'S'}`;
 
     function desenharRotulos(centro) {
       const candidatos = [];
@@ -452,12 +548,16 @@
       view.querySelector('#globo-ano').innerHTML = `<strong>${esc(T.formatar(y))}</strong><span>${esc(eraDoAno(y).nome)}</span>`;
       const aviso = view.querySelector('#globo-aviso');
       let txt = '';
-      if (y < -200000000) txt = 'Os continentes estavam em outras posições (a Pangeia existiu de cerca de 335 a 200 milhões de anos atrás). O litoral mostrado é o de hoje, só como referência.';
+      const maAno = maDoAno(y);
+      if (dados.paleo && maAno > dados.paleo.MAX_MA) txt = 'Antes de 1 bilhão de anos atrás não há reconstrução aceita das placas. O mapa apagado mostra os continentes de 1 bilhão de anos atrás, só como referência.';
+      else if (pesoPaleo(maAno) > 0) txt = 'Continentes na posição da época, pelo modelo de placas de Merdith et al. (2021). Cada pedaço tem o litoral de hoje, levado para onde estava, então a forma é aproximada.';
+      else if (y < -200000000) txt = 'Os continentes estavam em outras posições (a Pangeia existiu de cerca de 335 a 200 milhões de anos atrás). O litoral mostrado é o de hoje, só como referência.';
       else if (y < -10000) txt = 'O litoral mostrado é o de hoje, só como referência. Ainda não havia Estados: os pontos vermelhos são achados e eventos.';
       else if (y < dados.acervo.primeiroAno) txt = 'Os registros de Estados e fronteiras começam em 3400 a.C. Antes disso, os pontos vermelhos mostram aldeias, achados e eventos.';
       aviso.textContent = txt; aviso.classList.toggle('hidden', !txt || estado.modo !== 'terra');
       salvarAnoDepois();
       renderPainel();
+      acompanharAno();
       pedirDesenho();
     }
     let timerSalvar = null;
@@ -504,14 +604,14 @@
               <strong>${esc(ev.t)}</strong><small>${esc(ev.l)}</small>
             </button>`).join('')}</div>` : '<p class="hint">Nenhum evento do acervo nesta faixa de tempo.</p>'}
         </section>
-        <p class="globo-fontes">Fronteiras: Cliopatria (Seshat, CC BY 4.0), aproximadas e com lacunas. População e PIB: Banco Mundial (CC BY 4.0). Bandeiras: flag-icons (MIT). Litoral: Natural Earth. Eras, eventos e fichas de oceanos e continentes: Eschool.</p>`;
+        <p class="globo-fontes">Fronteiras: Cliopatria (Seshat, CC BY 4.0), aproximadas e com lacunas. População e PIB: Banco Mundial (CC BY 4.0). Bandeiras: flag-icons (MIT). Litoral: Natural Earth. Deriva dos continentes: modelo de placas de Merdith et al. 2021 (CC BY 4.0). Eras, eventos e fichas de oceanos e continentes: Eschool.</p>`;
       painel.querySelectorAll('[data-ent]').forEach(b => b.addEventListener('click', () => {
         const e = dados.acervo.entidades[Number(b.dataset.ent)];
         girarPara(e.centro); abrirFichaLugar(e, paisEm(e.centro));
       }));
       painel.querySelectorAll('[data-ev]').forEach(b => b.addEventListener('click', () => {
         const ev = dados.eventos[Number(b.dataset.ev)];
-        if (ev.la != null) girarPara([ev.lo, ev.la]);
+        if (ev.la != null) girarPara(posEvento(ev));
         abrirFichaEvento(ev);
       }));
       painel.querySelectorAll('[data-ficha-continente]').forEach(b => b.addEventListener('click', () => abrirFichaContinente(b.dataset.fichaContinente)));
@@ -652,10 +752,10 @@
       return d;
     }
 
-    function abrirFichaLugar(entidade, pais) {
+    function abrirFichaLugar(entidade, pais, antigo = null) {
       const y = estado.ano;
       const quando = T.formatar(y);
-      estado.destaque = { entidade, pais };
+      estado.destaque = { entidade, pais, peca: antigo ? antigo.peca : null };
       pedirDesenho();
       const paisNome = pais ? nomes.paisPt(pais.info) : null;
       const moderno = !!(entidade && pais && limparNome(entidade.nome) === paisNome);
@@ -676,6 +776,7 @@
         rotulo = `Região em ${quando}`;
         texto = y < dados.acervo.primeiroAno ? 'Nesta época ainda não há registros de Estados.' : 'Nenhum Estado com fronteira registrada aqui neste ano. Isso não quer dizer que não havia gente: muitos povos não formaram Estados ou não têm mapa conhecido.';
         dadosFicha['Continente'] = pais.info.continent || '—';
+        if (antigo) dadosFicha['Latitude nesta época'] = latitudeTexto(antigo.latitude);
         if (y >= 1960) Object.assign(dadosFicha, dadosDoPaisAtual(pais, y));
       }
       const usarBandeira = !!(pais && pais.info.iso2 && (moderno || (!entidade && y >= 1900)));
@@ -687,7 +788,7 @@
         rotulo, titulo, texto, dadosFicha,
         bandeira: usarBandeira ? bandeiraUrl(pais.info) : null,
         legendaBandeira: usarBandeira && !moderno ? 'Bandeira atual' : '',
-        ia: { titulo: `Como era em ${quando}`, chave: `ficha|lugar|${lugar}|${faixa(y)}`, campos: secoesIA(y, 'lugar'), pedido: `Época: ${quando} (${eraDoAno(y).nome}). Lugar: ${lugar}.` },
+        ia: { titulo: `Como era em ${quando}`, chave: `ficha|lugar|${lugar}|${faixa(y)}`, campos: secoesIA(y, 'lugar'), pedido: `Época: ${quando} (${eraDoAno(y).nome}). Lugar: ${lugar}.${antigo ? ` Pela reconstrução das placas, nessa época essa região estava a ${latitudeTexto(antigo.latitude)}.` : ''}` },
         acoes: `<button class="secondary-btn" data-chat="lugar">💬 Conversar sobre isso</button>
           ${entidade && entidade.wikipedia ? `<a class="secondary-btn" href="https://en.wikipedia.org/wiki/${encodeURIComponent(entidade.wikipedia.replace(/ /g, '_'))}" target="_blank" rel="noopener">Wikipedia (inglês)</a>` : ''}`,
       });
@@ -768,8 +869,10 @@
     function eventoEm(x, y) {
       const centro = [-estado.rot[0], -estado.rot[1]];
       for (const ev of estado.eventosJanela) {
-        if (ev.la == null || !eventoVisivel(ev) || d3.geoDistance([ev.lo, ev.la], centro) > Math.PI / 2) continue;
-        const p = projecao([ev.lo, ev.la]);
+        if (ev.la == null || !eventoVisivel(ev)) continue;
+        const pos = posEvento(ev);
+        if (d3.geoDistance(pos, centro) > Math.PI / 2) continue;
+        const p = projecao(pos);
         if (p && Math.hypot(p[0] - x, p[1] - y) < 9) return ev;
       }
       return null;
@@ -844,6 +947,12 @@
       if (evento) return abrirFichaEvento(evento);
       const p = pontoNoGlobo(x, y);
       if (!p) return;
+      if (modoPaleo()) {
+        // tempo profundo: o mar de hoje não existia; na terra, abre a região de hoje que estava ali
+        const antigo = lugarAntigo(p);
+        if (antigo && antigo.pais) abrirFichaLugar(null, antigo.pais, antigo);
+        return;
+      }
       const entidade = entidadeEm(p);
       const pais = paisEm(p);
       if (entidade || pais) return abrirFichaLugar(entidade, pais);
@@ -877,11 +986,14 @@
         const e = p ? entidadeEm(p) : null;
         if (evento) texto = `${evento.t} · ${T.formatar(evento.a)}`;
         else if (e) texto = limparNome(e.nome);
-        else if (p) {
+        else if (p && modoPaleo()) {
+          const antigo = lugarAntigo(p);
+          texto = antigo && antigo.pais ? `Onde hoje fica ${nomes.paisPt(antigo.pais.info)}` : '';
+        } else if (p) {
           if (emTerra(p)) { const pais = paisEm(p); texto = pais ? nomes.paisPt(pais.info) : ''; }
           else { const o = oceanoNo(p); texto = o ? o.nome : ''; }
         }
-        apontar = !!(evento || p);
+        apontar = !!(evento || (p && (!modoPaleo() || texto)));
         if (e !== estado.hover) { estado.hover = e; pedirDesenho(); }
       }
       if (texto) {

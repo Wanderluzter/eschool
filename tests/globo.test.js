@@ -8,6 +8,16 @@ const topojson = require('../app/vendor/topojson-client.min.js');
 const N = require('../app/js/globo/nomes.js');
 const S = require('../app/js/globo/solar.js');
 const O = require('../app/js/globo/oceanos.js');
+const P = require('../app/js/globo/paleo.js');
+
+// d3-geo (UMD que procura o d3-array no escopo global): carregado num contexto próprio
+const d3 = (() => {
+  const vm = require('vm');
+  const ctx = {};
+  vm.createContext(ctx);
+  for (const f of ['d3-array', 'd3-geo']) vm.runInContext(fs.readFileSync(path.join(__dirname, `../app/vendor/${f}.min.js`), 'utf8'), ctx);
+  return ctx.d3;
+})();
 
 let ok = 0;
 function teste(nome, fn) { fn(); ok++; console.log('ok -', nome); }
@@ -140,6 +150,63 @@ teste('dados dos países: população e PIB do Banco Mundial e bandeiras', () =>
   assert.ok(Object.keys(pd.paises).length > 150);
   const bandeiras = path.join(__dirname, '../app/assets/bandeiras');
   assert.ok(fs.existsSync(path.join(bandeiras, 'br.svg')) && fs.existsSync(path.join(bandeiras, 'jp.svg')));
+});
+
+teste('deriva: rotações e pedaços de continente do modelo de Merdith et al. (2021)', () => {
+  const dados = lerJSON('paleo-merdith2021.json');
+  assert.strictEqual(dados.licenca, 'CC BY 4.0');
+  assert.strictEqual(dados.maxMa, 1000);
+  const pal = P.criar(dados, { geoArea: d3.geoArea, geoContains: d3.geoContains });
+  // hoje (0 milhões de anos) as rotações são a identidade: tudo fica onde está
+  for (let r = 0; r < dados.rotacoes.length; r++) {
+    if (dados.rotacoes[r].de !== 0) continue;
+    const q = pal.rotacao(r, 0);
+    assert.ok(Math.abs(Math.abs(q[0]) - 1) < 1e-3, `rotação ${r} em 0 Ma`);
+  }
+  // terra: perto de 29% do globo hoje, e nenhum anel invertido (um anel invertido cobriria o globo todo)
+  for (const ma of [0, 250, 600, 1000]) {
+    let area = 0;
+    for (const x of pal.pecasEm(ma)) {
+      const a = d3.geoArea(x.feature);
+      assert.ok(a < 2 * Math.PI, `anel invertido em ${ma} Ma`);
+      area += a;
+    }
+    if (ma === 0) assert.ok(area / (4 * Math.PI) > 0.22 && area / (4 * Math.PI) < 0.32, 'área de terra hoje');
+  }
+  // quatérnio e slerp: girar e voltar devolve o mesmo ponto
+  const v = P.paraVetor(-47.9, -15.8);
+  const q = pal.rotacao(dados.pecas[0].r, 237);
+  const ida = P.girar(q, v), volta = P.girar([q[0], -q[1], -q[2], -q[3]], ida);
+  assert.ok(Math.hypot(volta[0] - v[0], volta[1] - v[1], volta[2] - v[2]) < 1e-9);
+});
+
+teste('deriva: a América do Sul encosta na África na Pangeia e se afasta hoje', () => {
+  const pal = P.criar(lerJSON('paleo-merdith2021.json'), { geoArea: d3.geoArea, geoContains: d3.geoContains });
+  // dois pontos de hoje: Recife (América do Sul) e Lagos (África)
+  const achar = (lon, lat) => pal.noPonto([lon, lat], 0);
+  const recife = achar(-34.9, -8.05), lagos = achar(3.4, 6.5);
+  assert.ok(recife && lagos, 'os dois pontos ficam em terra hoje');
+  const onde = (x, ma) => P.paraLonLat(P.girar(pal.rotacao(x.peca.r, ma), P.paraVetor(x.hoje[0], x.hoje[1])));
+  const hoje = d3.geoDistance(onde(recife, 0), onde(lagos, 0)) * 6371;
+  const pangeia = d3.geoDistance(onde(recife, 250), onde(lagos, 250)) * 6371;
+  assert.ok(hoje > 3500, `hoje ficam longe (${Math.round(hoje)} km)`);
+  assert.ok(pangeia < hoje - 2000, `na Pangeia ficam bem mais perto (${Math.round(pangeia)} km)`);
+  // noPonto na época devolve o lugar de hoje
+  const pos = onde(recife, 250);
+  const volta = pal.noPonto(pos, 250);
+  assert.ok(volta && d3.geoDistance(volta.hoje, [-34.9, -8.05]) * 6371 < 5, 'o clique na época volta para Recife');
+  assert.ok(P.peso(0) === 0 && P.peso(10) === 1 && P.peso(4) > 0 && P.peso(4) < 1);
+});
+
+teste('deriva: eventos antigos têm placa e os recentes ficam onde estão', () => {
+  const dados = lerJSON('paleo-merdith2021.json');
+  const pal = P.criar(dados, { geoArea: d3.geoArea, geoContains: d3.geoContains });
+  const eventos = lerJSON('eventos.json').eventos;
+  const antigos = eventos.filter(e => e.la != null && e.a < -1e6);
+  const comPlaca = antigos.filter(e => dados.eventos[`${e.la},${e.lo}`] != null);
+  assert.ok(comPlaca.length >= antigos.length * 0.8, 'quase todo evento antigo tem placa');
+  const recente = eventos.find(e => e.la != null && e.a > 0);
+  assert.deepStrictEqual(pal.posicaoEvento(recente, 300), [recente.lo, recente.la]);
 });
 
 console.log(`\n${ok} testes passaram`);

@@ -68,6 +68,7 @@ app/
       nomes.js             nomes em português para os Estados (dicionário + Intl.DisplayNames)
       solar.js             posição dos planetas numa data (elementos keplerianos do JPL)
       oceanos.js           diz em que oceano fica um ponto de água (para o clique no globo)
+      paleo.js             deriva dos continentes: leva o litoral de cada pedaço para onde estava na época
       view.js              aba Globo: globo 3D em tela cheia, linha do tempo, fichas, Sistema Solar e IA
     tools/
       calculator.js       calculadora
@@ -93,6 +94,7 @@ app/
       paises-dados.json    população e PIB por país e ano, de 1960 em diante (Banco Mundial; scripts/gen_globo_paises.js)
       oceanos-continentes.json   fichas dos oceanos e continentes (texto do Eschool)
       sistema-solar.json   dados dos planetas (NASA) e elementos das órbitas (JPL)
+      paleo-merdith2021.json   deriva dos continentes de 1 bilhão de anos atrás até hoje (Merdith et al. 2021; scripts/gen_paleo.py)
   vendor/                  d3-array, d3-geo e topojson-client (ISC), ver LICENCAS.md
   assets/
     bandeiras/<iso2>.svg   bandeiras dos países (flag-icons, MIT)
@@ -168,6 +170,7 @@ A especificação completa do produto (visão, arquitetura de agentes, modelo de
 
 - **Fronteiras:** [Cliopatria](https://github.com/Seshat-Global-History-Databank/cliopatria), do Seshat Global History Databank, licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Alterações feitas aqui: só entidades do tipo POLITY, geometria simplificada (1%) e codificação compacta própria. Cobre de 3400 a.C. a 2024; as fronteiras antigas são aproximadas e nem todo povo aparece.
 - **Litoral e países atuais:** [world-atlas](https://github.com/topojson/world-atlas) (ISC), derivado do Natural Earth (domínio público).
+- **Deriva dos continentes:** modelo de placas de Merdith, A. S. et al. (2021), "Extending full-plate tectonic models into deep time: Linking the Neoproterozoic and the Phanerozoic", *Earth-Science Reviews* 214, 103477, [doi:10.1016/j.earscirev.2020.103477](https://doi.org/10.1016/j.earscirev.2020.103477). Dados em [doi:10.5281/zenodo.4485738](https://doi.org/10.5281/zenodo.4485738), licença [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Alterações feitas aqui: só o arquivo de litoral (`shapes_coastlines_Merdith_et_al_v2`) e as rotações, litoral simplificado (Douglas-Peucker, 0,12°), ilhas menores que ~1.600 km² retiradas, rotações guardadas de 10 em 10 milhões de anos e interpoladas no navegador. Cobre de 1 bilhão de anos atrás até hoje; antes disso o globo mostra, apagado, o mapa de 1 bilhão de anos atrás. Os contornos são os litorais de hoje levados para onde estavam (não o litoral da época), então a forma é aproximada; o modelo usa um referencial paleomagnético, então as latitudes valem mais que as longitudes.
 - **Bibliotecas:** d3-array, d3-geo e topojson-client (ISC), copiadas em `app/vendor/` (ver `app/vendor/LICENCAS.md`).
 - **Eras, panoramas e eventos:** escritos para o Eschool, com datas aproximadas para os tempos antigos.
 - **População e PIB:** [Banco Mundial](https://data.worldbank.org/) (indicadores SP.POP.TOTL e NY.GDP.MKTP.CD, licença [CC BY 4.0](https://datacatalog.worldbank.org/public-licenses)), baixados dos pacotes [datasets/population](https://github.com/datasets/population) e [datasets/gdp](https://github.com/datasets/gdp). O PIB está em dólares correntes de cada ano.
@@ -180,6 +183,13 @@ Para regenerar `app/data/historia/fronteiras.json` a partir do arquivo original 
 ```bash
 npm install --no-save mapshaper d3-geo topojson-client world-atlas
 node scripts/gen_historia_fronteiras.js caminho/para/cliopatria.geojson
+```
+
+Para regenerar `app/data/historia/paleo-merdith2021.json` (precisa do [pygplates](https://pypi.org/project/pygplates/) e de três arquivos do modelo: `1000_0_rotfile_Merdith_et_al.rot`, `shapes_coastlines_Merdith_et_al_v2.gpmlz` e `shapes_static_polygons_Merdith_et_al.gpmlz`, do zip do Zenodo ou da pasta `django/GWS/data/deprecated/MODELS/MERDITH2021/` do repositório público [GPlates/gplates-web-service](https://github.com/GPlates/gplates-web-service)):
+
+```bash
+pip install pygplates
+python3 scripts/gen_paleo.py caminho/para/a/pasta/do/modelo
 ```
 
 Para regenerar `app/data/historia/paises-dados.json` e as bandeiras (CSVs `data/population.csv` e `data/gdp.csv` dos repositórios datasets/population e datasets/gdp):
