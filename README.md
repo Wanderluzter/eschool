@@ -19,6 +19,10 @@ Depois abra **http://localhost:8000** no navegador.
 
 Alternativas: `npx serve .` (Node) ou a extensão "Live Server" do VS Code.
 
+## Publicação na Vercel
+
+O app fica na pasta `app/`, não na raiz do repositório. O `vercel.json` na raiz faz a Vercel servir o conteúdo de `app/` no endereço principal (por exemplo, `/` abre `app/index.html` e `/css/style.css` abre `app/css/style.css`). Não há etapa de build: no projeto da Vercel, o Framework Preset fica em "Other" e o Root Directory fica vazio (raiz do repositório).
+
 ## Configurando a IA (OpenRouter)
 
 O chat com os agentes, a geração de lições, a geração de perguntas e a correção das respostas abertas usam a API da **OpenRouter**. Sem chave, o app continua funcionando: as lições prontas e o banco de perguntas ficam disponíveis, e as respostas abertas são corrigidas por autoavaliação com a rubrica.
