@@ -179,6 +179,7 @@
           <div class="acoes-linha">
             <a class="primary-btn" href="#/teste/${encodeURIComponent(temaId)}">📝 Testar meu conhecimento</a>
             <button class="secondary-btn" id="tema-tutor">💬 Tirar dúvidas com o tutor</button>
+            <button class="secondary-btn" id="tema-anotar">✍️ Anotar sobre este tema</button>
           </div>
           <p class="tema-banco">${banco.length} pergunta(s) no banco deste tema${E.ui.temChave() ? ' · a IA pode gerar perguntas novas a cada teste' : ''}.</p>
         </header>
@@ -208,6 +209,7 @@
       agentId: E.ui.agenteDaMateria(materia),
       context: `O usuário está estudando o tema "${tema.titulo}" (${materia.nome} › ${area.nome}, nível ${tema.nivel}). Conceitos-chave: ${tema.conceitos.join(', ')}.${cons ? ` Domínio atual medido nos testes: ${E.ui.pct(cons.dominio)}.` : ''}`,
     }));
+    view.querySelector('#tema-anotar').addEventListener('click', () => E.caderno.open({ contexto: E.caderno.contextoAtual() }));
     const lida = view.querySelector('#marcar-lida');
     if (lida) lida.addEventListener('click', () => { E.store.marcarLicaoLida(temaId); renderTema(view, temaId); });
 

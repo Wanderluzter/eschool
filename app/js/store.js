@@ -71,10 +71,11 @@
     return {
       app: 'eschool', formato: 1, exportado_em: new Date().toISOString(),
       progresso: progresso(), licoes: licoesGeradas(), banco: ler(K.banco, {}),
+      caderno: window.Eschool.caderno ? window.Eschool.caderno.exportarBackup() : [],
     };
   }
 
-  /** Importa um backup. Mescla tentativas (sem duplicar), lições e banco. */
+  /** Importa um backup. Mescla tentativas (sem duplicar), lições, banco e páginas do caderno. */
   function importar(dados) {
     if (!dados || dados.app !== 'eschool') throw new Error('Arquivo não parece um backup do Eschool.');
     const p = progresso();
@@ -95,6 +96,7 @@
       banco[temaId] = atual.slice(-MAX_BANCO_POR_TEMA);
     });
     gravar(K.banco, banco);
+    if (Array.isArray(dados.caderno) && window.Eschool.caderno) window.Eschool.caderno.importarBackup(dados.caderno);
   }
 
   function apagarProgresso() { localStorage.removeItem(K.progresso); }

@@ -58,7 +58,7 @@
       </div>`}
 
       <section class="camada"><h2>Backup</h2>
-        <p class="hint">Seu progresso, as lições geradas por IA e as perguntas geradas ficam só neste navegador. Exporte um backup para não perder e para levar para outro computador.</p>
+        <p class="hint">Seu progresso, as lições geradas por IA, as perguntas geradas e as páginas do caderno ficam só neste navegador. Exporte um backup para não perder e para levar para outro computador.</p>
         <div class="acoes-linha">
           <button class="secondary-btn" id="exportar">⬇️ Exportar backup</button>
           <label class="secondary-btn arquivo-btn">⬆️ Importar backup<input type="file" id="importar" accept="application/json,.json" hidden/></label>
